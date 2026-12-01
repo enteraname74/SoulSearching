@@ -77,6 +77,10 @@
     <string name="player_swipe_title">Faire glisser la couverture de la musique pour avancer ou reculer dans la liste jouée</string>
     <string name="player_rewind_title">Rembobiner la musique courante avant de jouer la précédente</string>
     <string name="player_minimised_progression_title">Afficher la progression de la musique sur le lecteur minimisé</string>
+    <string name="player_grey_out_past_songs">Griser les musiques déjà jouées</string>
+    <string name="player_initial_launch_position">Position de la vue du lecteur au lancement d'une musique</string>
+    <string name="player_minimised_position">Réduite</string>
+    <string name="player_maximised_position">Étendue</string>
     <string name="soul_mix_settings_title">Total de musiques récupérées de chaque dossier pour le Soul Mix</string>
     <string name="searching_songs_from_your_device">Recherche de musiques sur votre appareil…</string>
     <string name="search_for_musics">Rechercher une musique</string>

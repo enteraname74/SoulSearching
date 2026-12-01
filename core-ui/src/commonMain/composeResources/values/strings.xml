@@ -87,6 +87,10 @@
     <string name="player_swipe_title">Swipe the song cover to move forward or backward in the played list</string>
     <string name="player_rewind_title">Rewind the current song before playing the previous one</string>
     <string name="player_minimised_progression_title">Show the current song progression on the minimized player view</string>
+    <string name="player_grey_out_past_songs">Grey out past played songs</string>
+    <string name="player_initial_launch_position">Initial player view launch position</string>
+    <string name="player_minimised_position">Minimised</string>
+    <string name="player_maximised_position">Expanded</string>
     <string name="soul_mix_settings_title">Total of songs fetched from each folder for the Soul Mix</string>
     <string name="searching_songs_from_your_device">Searching songs from your device…</string>
     <string name="search_for_musics">Search a song</string>

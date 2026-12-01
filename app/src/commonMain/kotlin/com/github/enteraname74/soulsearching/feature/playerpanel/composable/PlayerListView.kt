@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FixedThreshold
@@ -43,22 +42,25 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.github.enteraname74.soulsearching.domain.model.Music
-import com.github.enteraname74.soulsearching.domain.model.Scope
-import com.github.enteraname74.soulsearching.domain.model.player.PlayedListScope
-import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.composables.MusicItemComposable
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulButton
 import com.github.enteraname74.soulsearching.coreui.button.SoulButtonColors
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.current_song
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_delete_filled
 import com.github.enteraname74.soulsearching.coreui.ext.blend
 import com.github.enteraname74.soulsearching.coreui.ext.toDp
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.utils.getNavigationBarPadding
 import com.github.enteraname74.soulsearching.di.injectElement
+import com.github.enteraname74.soulsearching.domain.model.Music
+import com.github.enteraname74.soulsearching.domain.model.Scope
+import com.github.enteraname74.soulsearching.domain.model.player.PlayedListScope
+import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.feature.multiselection.composable.SoulSelectedIconColors
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import com.github.enteraname74.soulsearching.feature.player.domain.state.UserTag
@@ -71,9 +73,6 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.current_song
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 
 @Composable
 fun PlayerListView(
@@ -89,6 +88,7 @@ fun PlayerListView(
     buttonColors: SoulButtonColors,
     multiSelectionState: MultiSelectionState,
     selectedIconColors: SoulSelectedIconColors,
+    greyOutPastSongs: Boolean,
     playedListScope: PlayedListScope,
     getUserTag: (musicId: Uuid) -> UserTag?,
     workDispatcher: WorkDispatcher = injectElement(),
@@ -167,10 +167,13 @@ fun PlayerListView(
             )
         ) {
             items(
-                items = uiList,
-                key = { it.musicId },
+                count = uiList.size,
+                key = { uiList[it].musicId },
                 contentType = { PLAYER_LIST_CONTENT_TYPE }
-            ) { elt ->
+            ) { index ->
+                val elt = uiList[index]
+                val isBelowPlayedSong = index < currentMusicIndex
+
                 ReorderableItem(
                     state = reorderableLazyListState,
                     key = elt.musicId
@@ -215,7 +218,8 @@ fun PlayerListView(
                                 isSelected = multiSelectionState.selectedIds.contains(elt.musicId.toString()),
                                 isSelectionModeOn = multiSelectionState.totalSelected > 0,
                                 selectedIconColors = selectedIconColors,
-                                userTag = getUserTag(elt.musicId)
+                                userTag = getUserTag(elt.musicId),
+                                disabledLook = isBelowPlayedSong && greyOutPastSongs,
                             )
                         }
                     }

@@ -79,6 +79,10 @@
     <string name="player_swipe_title">노래 커버를 스와이프하여 재생 대기열에서 앞뒤로 이동</string>
     <string name="player_rewind_title">이전 노래를 재생하기 전에 현재 노래를 처음부터 재생</string>
     <string name="player_minimised_progression_title">최소화된 플레이어에 현재 노래 진행 상태 표시</string>
+    <string name="player_grey_out_past_songs">이미 재생한 노래를 회색으로 표시</string>
+    <string name="player_initial_launch_position">노래 재생 시작 시 플레이어 화면 위치</string>
+    <string name="player_minimised_position">최소화</string>
+    <string name="player_maximised_position">확장</string>
     <string name="soul_mix_settings_title">Soul Mix에서 폴더별로 가져올 노래 수</string>
     <string name="searching_songs_from_your_device">기기에서 노래를 검색하는 중…</string>
     <string name="search_for_musics">노래 검색</string>

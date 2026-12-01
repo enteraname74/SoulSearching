@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Przesuń okładkę utworu, aby przejść dalej lub cofnąć się w kolejce odtwarzania</string>
     <string name="player_rewind_title">Przewiń bieżący utwór do początku przed odtworzeniem poprzedniego</string>
     <string name="player_minimised_progression_title">Pokaż postęp bieżącego utworu w zminimalizowanym odtwarzaczu</string>
+    <string name="player_grey_out_past_songs">Wyszarz już odtworzone utwory</string>
+    <string name="player_initial_launch_position">Widok odtwarzacza po uruchomieniu utworu</string>
+    <string name="player_minimised_position">Zminimalizowany</string>
+    <string name="player_maximised_position">Rozwinięty</string>
     <string name="soul_mix_settings_title">Liczba utworów pobieranych z każdego folderu do Soul Mix</string>
     <string name="searching_songs_from_your_device">Wyszukiwanie utworów na urządzeniu…</string>
     <string name="search_for_musics">Szukaj utworu</string>

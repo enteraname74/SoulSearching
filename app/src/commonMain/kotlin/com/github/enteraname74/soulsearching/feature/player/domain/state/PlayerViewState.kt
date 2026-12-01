@@ -25,6 +25,7 @@ sealed interface PlayerViewState {
         val playedListScope: PlayedListScope,
         val sharedListState: SharedListState?,
         val dialog: SoulDialog?,
+        val greyOutPastSongs: Boolean,
     ) : PlayerViewState {
 
         fun getUserTag(

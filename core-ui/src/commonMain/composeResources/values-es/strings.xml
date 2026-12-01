@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Desliza la portada de la canción para avanzar o retroceder en la lista en reproducción</string>
     <string name="player_rewind_title">Reiniciar la canción actual antes de reproducir la anterior</string>
     <string name="player_minimised_progression_title">Mostrar el progreso de la canción actual en el reproductor minimizado</string>
+    <string name="player_grey_out_past_songs">Atenuar las canciones ya reproducidas</string>
+    <string name="player_initial_launch_position">Posición del reproductor al iniciar una canción</string>
+    <string name="player_minimised_position">Minimizado</string>
+    <string name="player_maximised_position">Expandido</string>
     <string name="soul_mix_settings_title">Número de canciones obtenidas de cada carpeta para el Soul Mix</string>
     <string name="searching_songs_from_your_device">Buscando canciones en tu dispositivo…</string>
     <string name="search_for_musics">Buscar una canción</string>

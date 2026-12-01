@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Über das Cover wischen, um in der Warteschlange vor- oder zurückzuspringen</string>
     <string name="player_rewind_title">Aktuellen Titel zurückspulen, bevor der vorherige abgespielt wird</string>
     <string name="player_minimised_progression_title">Fortschritt des aktuellen Titels im minimierten Player anzeigen</string>
+    <string name="player_grey_out_past_songs">Bereits gespielte Titel ausgrauen</string>
+    <string name="player_initial_launch_position">Ansicht des Players beim Start eines Titels</string>
+    <string name="player_minimised_position">Minimiert</string>
+    <string name="player_maximised_position">Erweitert</string>
     <string name="soul_mix_settings_title">Anzahl der Titel pro Ordner für den Soul Mix</string>
     <string name="searching_songs_from_your_device">Titel auf Ihrem Gerät werden gesucht…</string>
     <string name="search_for_musics">Titel suchen</string>

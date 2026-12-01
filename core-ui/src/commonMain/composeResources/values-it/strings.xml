@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Scorri sulla copertina per andare avanti o indietro nella lista in riproduzione</string>
     <string name="player_rewind_title">Riavvolgi il brano attuale prima di riprodurre quello precedente</string>
     <string name="player_minimised_progression_title">Mostra l'avanzamento del brano attuale nel lettore ridotto</string>
+    <string name="player_grey_out_past_songs">Oscura i brani già riprodotti</string>
+    <string name="player_initial_launch_position">Posizione del lettore all'avvio di un brano</string>
+    <string name="player_minimised_position">Ridotto</string>
+    <string name="player_maximised_position">Espanso</string>
     <string name="soul_mix_settings_title">Numero di brani recuperati da ogni cartella per il Soul Mix</string>
     <string name="searching_songs_from_your_device">Ricerca dei brani sul dispositivo…</string>
     <string name="search_for_musics">Cerca un brano</string>

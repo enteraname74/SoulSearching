@@ -2,6 +2,8 @@ package com.github.enteraname74.soulsearching.domain.model.settings
 
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -22,6 +24,7 @@ data class CloudSoulSearchingSettings(
     @Serializable
     data class SortSetup(val type: SortType, val direction: SortDirection)
 
+    @OptIn(ExperimentalSerializationApi::class)
     @Serializable
     data class PlayerSettings(
         val isPlayerSwipeEnabled: Boolean,
@@ -29,6 +32,12 @@ data class CloudSoulSearchingSettings(
         val isRewindEnabled: Boolean,
         val isMinimisedSongProgressionShown: Boolean,
         val isRemoteLyricsFetchEnabled: Boolean,
+        // Defaults let older cloud payloads (without these fields) deserialize.
+        // @EncodeDefault ensures they are always sent, even when equal to the default.
+        @EncodeDefault
+        val launchInitialPosition: PlayerViewLaunchInitialPosition = PlayerViewLaunchInitialPosition.Expanded,
+        @EncodeDefault
+        val greyOutPastSongs: Boolean = false,
     )
 
     @Serializable
@@ -77,6 +86,8 @@ fun SoulSearchingSettings.toCloud(): CloudSoulSearchingSettings = CloudSoulSearc
         isRewindEnabled = playerSettings.isRewindEnabled,
         isMinimisedSongProgressionShown = playerSettings.isMinimisedSongProgressionShown,
         isRemoteLyricsFetchEnabled = playerSettings.isRemoteLyricsFetchEnabled,
+        greyOutPastSongs = playerSettings.greyOutPastSongs,
+        launchInitialPosition = playerSettings.launchInitialPosition,
     ),
     colorTheme = CloudSoulSearchingSettings.ColorTheme(
         type = colorTheme.type,
@@ -119,6 +130,8 @@ fun SoulSearchingSettings.withCloud(settings: CloudSoulSearchingSettings): SoulS
         isRewindEnabled = settings.playerSettings.isRewindEnabled,
         isMinimisedSongProgressionShown = settings.playerSettings.isMinimisedSongProgressionShown,
         isRemoteLyricsFetchEnabled = settings.playerSettings.isRemoteLyricsFetchEnabled,
+        greyOutPastSongs = settings.playerSettings.greyOutPastSongs,
+        launchInitialPosition = settings.playerSettings.launchInitialPosition,
     ),
     colorTheme = colorTheme.copy(
         type = settings.colorTheme.type,

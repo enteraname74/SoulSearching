@@ -79,6 +79,10 @@
     <string name="player_swipe_title">滑动歌曲封面以在播放列表中切换上一首或下一首</string>
     <string name="player_rewind_title">播放上一首前先将当前歌曲重新播放</string>
     <string name="player_minimised_progression_title">在迷你播放器上显示当前歌曲的播放进度</string>
+    <string name="player_grey_out_past_songs">将已播放的歌曲显示为灰色</string>
+    <string name="player_initial_launch_position">开始播放歌曲时的播放器视图</string>
+    <string name="player_minimised_position">迷你播放器</string>
+    <string name="player_maximised_position">全屏</string>
     <string name="soul_mix_settings_title">Soul Mix 从每个文件夹获取的歌曲数量</string>
     <string name="searching_songs_from_your_device">正在搜索设备中的歌曲…</string>
     <string name="search_for_musics">搜索歌曲</string>

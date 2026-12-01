@@ -235,6 +235,7 @@ interface PlaylistDao {
         updatedAt: Long,
     )
 
+    @Transaction
     @Query(
         """
             SELECT p.* FROM RoomPlaylist p 
