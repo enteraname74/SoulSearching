@@ -407,6 +407,7 @@
     <string name="add_to_playlist_search_placeholder">Rechercher des musiques à ajouter dans la playlist</string>
     <string name="add_to_playlist_empty_title">Aucune musique</string>
     <string name="add_to_playlist_empty_text">Aucune musique trouvée à ajouter dans la playlist</string>
+    <string name="music_already_in_playlist">Déjà ajoutée</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">

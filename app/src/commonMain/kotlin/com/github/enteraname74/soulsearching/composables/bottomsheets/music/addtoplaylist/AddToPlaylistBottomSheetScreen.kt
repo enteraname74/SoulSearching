@@ -1,8 +1,5 @@
 package com.github.enteraname74.soulsearching.composables.bottomsheets.music.addtoplaylist
 
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,14 +16,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.github.enteraname74.soulsearching.composables.PlaylistSelectableComposable
+import com.github.enteraname74.soulsearching.composables.bottomsheets.music.addtoplaylist.composable.PlaylistSelectableComposable
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.composable.SoulPlayerSpacer
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.add_to_playlist
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.create_playlist_dialog_title
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_add
 import com.github.enteraname74.soulsearching.coreui.ext.clickableWithHandCursor
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBar
 import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarDefaults
@@ -67,20 +68,20 @@ fun AddToPlaylistBottomSheetScreen(
         ) {
             createPlaylistItem(onCreatePlaylistClicked = viewModel::showCreatePlaylistDialog)
             items(
-                items = state.playlistsWithMusics,
-                key = { it.playlist.playlistId },
+                items = state.playlistsHolder,
+                key = { it.playlistWithMusics.playlist.playlistId },
                 contentType = { ALL_PLAYLISTS_CONTENT_TYPE }
-            ) { playlistWithMusics ->
+            ) { holder ->
                 PlaylistSelectableComposable(
                     modifier = Modifier.animateItem(),
-                    playlistWithMusics = playlistWithMusics,
+                    playlistWithMusics = holder.playlistWithMusics,
                     onClick = {
-                        viewModel.toggleSelection(playlistId = playlistWithMusics.playlist.playlistId)
+                        viewModel.toggleSelection(playlistId = holder.playlistWithMusics.playlist.playlistId)
                     },
                     isSelected = state
                         .selectedPlaylistIds
-                        .contains(playlistWithMusics.playlist.playlistId),
-                    textColor = SoulSearchingColorTheme.colorScheme.onSecondary,
+                        .contains(holder.playlistWithMusics.playlist.playlistId),
+                    musicAlreadyIn = holder.musicAlreadyAdded,
                 )
             }
 

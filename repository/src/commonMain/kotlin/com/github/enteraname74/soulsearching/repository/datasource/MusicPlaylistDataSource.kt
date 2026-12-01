@@ -15,6 +15,8 @@ interface MusicPlaylistDataSource {
 
     suspend fun upsertAll(musicPlaylists: List<MusicPlaylist>, keepUpdatedAt: Boolean)
 
+    suspend fun setAll(musicId: Uuid, musicPlaylists: List<MusicPlaylist>)
+
     suspend fun deleteFromPlaylist(musicIds: List<Uuid>, playlistId: Uuid)
 
     /**
