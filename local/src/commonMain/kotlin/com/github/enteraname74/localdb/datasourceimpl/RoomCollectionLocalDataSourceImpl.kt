@@ -77,7 +77,7 @@ internal class RoomCollectionLocalDataSourceImpl(
         buildList {
             addAll(albums.map { CollectionElementPreview.Album(it.toAlbumPreview()) })
             addAll(artists.map { CollectionElementPreview.Artist(it.toArtistPreview()) })
-        }.sortedWith(compareBy<CollectionElementPreview> { it.name }.thenBy { it.id.toString() })
+        }.sortedWith(compareBy<CollectionElementPreview, String>(String.CASE_INSENSITIVE_ORDER) { it.name }.thenBy { it.id.toString() })
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

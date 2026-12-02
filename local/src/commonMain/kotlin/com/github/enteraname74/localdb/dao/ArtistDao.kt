@@ -62,7 +62,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomArtistPreview>
@@ -71,7 +71,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -81,7 +81,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
         """
     )
     fun getAllPagedByNameDesc(): PagingSource<Int, RoomArtistPreview>
@@ -90,7 +90,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -251,7 +251,7 @@ interface ArtistDao {
         """
             SELECT * FROM RoomArtistPreview 
             WHERE name LIKE '%' || :search || '%' COLLATE NOCASE 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun searchAll(search: String): Flow<List<RoomArtistPreview>>
@@ -261,7 +261,7 @@ interface ArtistDao {
             SELECT * FROM RoomArtist 
             WHERE instr(artistName, ',') > 0
             OR instr(artistName, '&') > 0 
-            ORDER BY artistName
+            ORDER BY artistName COLLATE NOCASE
         """
     )
     suspend fun getPotentialMultipleArtists(): List<RoomArtist>

@@ -61,7 +61,7 @@ interface AlbumDao {
             INNER JOIN RoomAlbum AS album ON album.albumId = preview.id
             WHERE album.artistId = :artistId
               AND album.scope != 'SharedPlayedList'
-            ORDER BY preview.name ASC, preview.id ASC
+            ORDER BY preview.name COLLATE NOCASE ASC, preview.id ASC
         """
     )
     fun getAlbumPreviewsFromArtist(artistId: Uuid): Flow<List<RoomAlbumPreview>>
@@ -70,7 +70,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomAlbumPreview>
@@ -79,7 +79,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -89,7 +89,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
         """
     )
     fun getAllPagedByNameDesc(): PagingSource<Int, RoomAlbumPreview>
@@ -98,7 +98,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -285,7 +285,7 @@ interface AlbumDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY preview.name ASC
+            ORDER BY preview.name COLLATE NOCASE ASC
         """
     )
     fun searchAll(search: String): Flow<List<RoomAlbumPreview>>

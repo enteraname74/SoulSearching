@@ -31,7 +31,7 @@ interface CollectionDao {
     @Query("SELECT * FROM RoomCollection WHERE name = :name LIMIT 1")
     suspend fun getFromName(name: String): RoomCollection?
 
-    @Query("SELECT * FROM RoomCollectionPreview ORDER BY name ASC, id ASC")
+    @Query("SELECT * FROM RoomCollectionPreview ORDER BY name COLLATE NOCASE ASC, id ASC")
     fun getAllPreviews(): Flow<List<RoomCollectionPreview>>
 
     @Query("SELECT * FROM RoomCollection WHERE collectionId IN (:collectionIds)")
@@ -40,10 +40,10 @@ interface CollectionDao {
     @Query("SELECT * FROM RoomCollectionPreview WHERE isInQuickAccess = 1")
     fun getAllFromQuickAccess(): Flow<List<RoomCollectionPreview>>
 
-    @Query("SELECT * FROM RoomCollectionPreview ORDER BY name ASC, id ASC")
+    @Query("SELECT * FROM RoomCollectionPreview ORDER BY name COLLATE NOCASE ASC, id ASC")
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomCollectionPreview>
 
-    @Query("SELECT * FROM RoomCollectionPreview ORDER BY name DESC, id ASC")
+    @Query("SELECT * FROM RoomCollectionPreview ORDER BY name COLLATE NOCASE DESC, id ASC")
     fun getAllPagedByNameDesc(): PagingSource<Int, RoomCollectionPreview>
 
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY addedDate ASC, id ASC")
@@ -85,7 +85,7 @@ interface CollectionDao {
             FROM RoomAlbumPreview AS preview
             INNER JOIN RoomCollectionAlbum AS relation ON relation.albumId = preview.id
             WHERE relation.collectionId = :collectionId
-            ORDER BY preview.name ASC, preview.id ASC
+            ORDER BY preview.name COLLATE NOCASE ASC, preview.id ASC
         """
     )
     fun getAlbumPreviews(collectionId: Uuid): Flow<List<RoomAlbumPreview>>
@@ -96,7 +96,7 @@ interface CollectionDao {
             FROM RoomArtistPreview AS preview
             INNER JOIN RoomCollectionArtist AS relation ON relation.artistId = preview.id
             WHERE relation.collectionId = :collectionId
-            ORDER BY preview.name ASC, preview.id ASC
+            ORDER BY preview.name COLLATE NOCASE ASC, preview.id ASC
         """
     )
     fun getArtistPreviews(collectionId: Uuid): Flow<List<RoomArtistPreview>>
