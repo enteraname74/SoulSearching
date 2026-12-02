@@ -3,6 +3,7 @@ package com.github.enteraname74.soulsearching.coreui.topbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,6 +28,11 @@ fun SoulBigTopBar(
     subTitle: SoulTextSpec? = null,
     description: SoulTextSpec? = null,
     colors: SoulTopBarColors = SoulTopBarDefaults.primary(),
+    paddingValues: PaddingValues = PaddingValues(
+        top = UiConstants.Spacing.medium,
+        start = 13.dp,
+        end = 13.dp,
+    )
 ) {
     Row(
         modifier = modifier
@@ -36,11 +42,7 @@ fun SoulBigTopBar(
             .chainIf(withStatusBarPadding) {
                 Modifier.statusBarsPadding()
             }
-            .padding(
-                top = UiConstants.Spacing.medium,
-                start = 13.dp,
-                end = 13.dp,
-            ),
+            .padding(paddingValues),
     ) {
         Column(
             modifier = Modifier

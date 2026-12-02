@@ -1,6 +1,7 @@
 package com.github.enteraname74.soulsearching.feature.addtoplaylist
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -66,7 +67,7 @@ internal fun AddToPlaylistScreen(
                 rightAction = SoulTopBarAction.validate(
                     onClick = state.onSave,
                 ),
-                bigOnWindowSize = WindowSize.Large
+                bigOnWindowSize = WindowSize.Large,
             )
             SoulSearchBar(
                 modifier = Modifier
