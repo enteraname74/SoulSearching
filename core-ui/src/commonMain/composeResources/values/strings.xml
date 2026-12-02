@@ -432,6 +432,7 @@
     <string name="add_to_playlist_empty_title">No songs</string>
     <string name="add_to_playlist_empty_text">No songs to add to the playlist found</string>
     <string name="music_already_in_playlist">Already added</string>
+    <string name="element_already_in_collection">Already added</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">

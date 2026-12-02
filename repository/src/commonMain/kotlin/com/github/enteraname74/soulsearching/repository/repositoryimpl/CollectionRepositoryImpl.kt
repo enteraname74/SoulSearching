@@ -81,6 +81,14 @@ class CollectionRepositoryImpl(
     override suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid): SoulResult<Unit> =
         SoulResult.runCatching { collectionLocalDataSource.removeAlbum(collectionId, albumId) }
 
+    override suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>) {
+        collectionLocalDataSource.setArtistCollections(artistId, collectionIds)
+    }
+
+    override suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>) {
+        collectionLocalDataSource.setAlbumCollections(albumId, collectionIds)
+    }
+
     override fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>> =
         collectionLocalDataSource.getCollectionIdsContainingArtist(artistId)
 

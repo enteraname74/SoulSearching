@@ -3,6 +3,7 @@ package com.github.enteraname74.soulsearching.composables.bottomsheets.collectio
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.github.enteraname74.soulsearching.composables.bottomsheets.AlreadyAddedPill
 import com.github.enteraname74.soulsearching.composables.image.SoulImage
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulCheckBox
@@ -23,6 +25,7 @@ import com.github.enteraname74.soulsearching.coreui.composable.SoulPlayerSpacer
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.add_to_collection
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.create_collection_dialog_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_already_in_collection
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_add
 import com.github.enteraname74.soulsearching.coreui.ext.clickableWithHandCursor
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
@@ -57,6 +60,7 @@ fun AddToCollectionBottomSheetScreen(viewModel: AddToCollectionBottomSheetViewMo
                 contentColor = SoulSearchingColorTheme.colorScheme.text,
             ),
             bigOnWindowSize = WindowSize.Large,
+            bigTopBarPadding = PaddingValues.Zero,
         )
         LazyColumnCompat(modifier = Modifier.fillMaxWidth()) {
             item {
@@ -80,11 +84,13 @@ fun AddToCollectionBottomSheetScreen(viewModel: AddToCollectionBottomSheetViewMo
                     )
                 }
             }
-            items(state.collections, key = { it.id }) { collection ->
+            items(state.collectionsHolder, key = { it.collection.id }) { holder ->
                 CollectionSelectable(
-                    collection = collection,
-                    isSelected = collection.id in state.selectedCollectionIds,
-                    onClick = { viewModel.toggleSelection(collection.id) },
+                    modifier = Modifier.animateItem(),
+                    collection = holder.collection,
+                    isSelected = holder.collection.id in state.selectedCollectionIds,
+                    elementAlreadyAdded = holder.elementAlreadyAdded,
+                    onClick = { viewModel.toggleSelection(holder.collection.id) },
                 )
             }
             item { SoulPlayerSpacer() }
@@ -96,11 +102,13 @@ fun AddToCollectionBottomSheetScreen(viewModel: AddToCollectionBottomSheetViewMo
 private fun CollectionSelectable(
     collection: CollectionPreview,
     isSelected: Boolean,
+    elementAlreadyAdded: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val color = SoulSearchingColorTheme.colorScheme.text
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickableWithHandCursor(onClick = onClick)
             .padding(UiConstants.Spacing.medium),
@@ -120,6 +128,9 @@ private fun CollectionSelectable(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+        }
+        if (elementAlreadyAdded) {
+            AlreadyAddedPill(text = CoreRes.string.element_already_in_collection.toTextSpec())
         }
         SoulCheckBox(checked = isSelected, onCheckedChange = { onClick() }, color = color)
     }

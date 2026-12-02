@@ -88,6 +88,18 @@ interface CollectionDao {
     @Query("SELECT collectionId FROM RoomCollectionAlbum WHERE albumId = :albumId")
     fun getCollectionIdsContainingAlbum(albumId: Uuid): Flow<List<Uuid>>
 
+    @Query("SELECT collectionId FROM RoomCollectionArtist WHERE artistId = :artistId")
+    suspend fun getCollectionIdsOfArtist(artistId: Uuid): List<Uuid>
+
+    @Query("SELECT collectionId FROM RoomCollectionAlbum WHERE albumId = :albumId")
+    suspend fun getCollectionIdsOfAlbum(albumId: Uuid): List<Uuid>
+
+    @Query("DELETE FROM RoomCollectionArtist WHERE artistId = :artistId AND collectionId IN (:collectionIds)")
+    suspend fun removeArtistFromCollections(artistId: Uuid, collectionIds: List<Uuid>)
+
+    @Query("DELETE FROM RoomCollectionAlbum WHERE albumId = :albumId AND collectionId IN (:collectionIds)")
+    suspend fun removeAlbumFromCollections(albumId: Uuid, collectionIds: List<Uuid>)
+
     @Query("SELECT * FROM RoomCollectionPreview WHERE id = :collectionId LIMIT 1")
     fun getCollectionPreview(collectionId: Uuid): Flow<RoomCollectionPreview?>
 

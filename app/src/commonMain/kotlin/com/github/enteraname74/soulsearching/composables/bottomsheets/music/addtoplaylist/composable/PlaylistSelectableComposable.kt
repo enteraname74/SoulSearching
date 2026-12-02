@@ -1,18 +1,16 @@
 package com.github.enteraname74.soulsearching.composables.bottomsheets.music.addtoplaylist.composable
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
+import com.github.enteraname74.soulsearching.composables.bottomsheets.AlreadyAddedPill
 import com.github.enteraname74.soulsearching.composables.image.SoulImage
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulCheckBox
@@ -63,7 +61,7 @@ internal fun PlaylistSelectableComposable(
             )
         }
         if (musicAlreadyIn) {
-            MusicAlreadyInPill()
+            AlreadyAddedPill(text = CoreRes.string.music_already_in_playlist.toTextSpec())
         }
         SoulCheckBox(
             checked = isSelected,
@@ -71,28 +69,6 @@ internal fun PlaylistSelectableComposable(
                 onClick()
             },
             color = textColor,
-        )
-    }
-}
-
-@Composable
-private fun MusicAlreadyInPill() {
-    Box(
-        modifier = Modifier
-            .background(
-                color = SoulSearchingColorTheme.colorScheme.accent,
-                shape = CircleShape,
-            )
-            .padding(
-                vertical = UiConstants.Spacing.medium,
-                horizontal = UiConstants.Spacing.mediumPlus,
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        SoulText(
-            text = CoreRes.string.music_already_in_playlist.toTextSpec(),
-            style = UiConstants.Typography.body,
-            color = SoulSearchingColorTheme.colorScheme.onAccent,
         )
     }
 }

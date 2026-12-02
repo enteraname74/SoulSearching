@@ -1,6 +1,7 @@
 package com.github.enteraname74.localdb.datasourceimpl
 
 import androidx.paging.Pager
+import androidx.room3.withWriteTransaction
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
@@ -171,6 +172,38 @@ internal class RoomCollectionLocalDataSourceImpl(
     override suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid) {
         appDatabase.collectionDao.removeAlbum(collectionId, albumId)
         touch(listOf(collectionId))
+    }
+
+    override suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>) {
+        appDatabase.withWriteTransaction {
+            val currentIds = appDatabase.collectionDao.getCollectionIdsOfArtist(artistId).toSet()
+            val newIds = collectionIds.toSet()
+            val toRemove = (currentIds - newIds).toList()
+            val toAdd = (newIds - currentIds).toList()
+            if (toRemove.isNotEmpty()) {
+                appDatabase.collectionDao.removeArtistFromCollections(artistId, toRemove)
+            }
+            if (toAdd.isNotEmpty()) {
+                appDatabase.collectionDao.addArtists(toAdd.map { RoomCollectionArtist(it, artistId) })
+            }
+            touch(toRemove + toAdd)
+        }
+    }
+
+    override suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>) {
+        appDatabase.withWriteTransaction {
+            val currentIds = appDatabase.collectionDao.getCollectionIdsOfAlbum(albumId).toSet()
+            val newIds = collectionIds.toSet()
+            val toRemove = (currentIds - newIds).toList()
+            val toAdd = (newIds - currentIds).toList()
+            if (toRemove.isNotEmpty()) {
+                appDatabase.collectionDao.removeAlbumFromCollections(albumId, toRemove)
+            }
+            if (toAdd.isNotEmpty()) {
+                appDatabase.collectionDao.addAlbums(toAdd.map { RoomCollectionAlbum(it, albumId) })
+            }
+            touch(toRemove + toAdd)
+        }
     }
 
     override fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>> =

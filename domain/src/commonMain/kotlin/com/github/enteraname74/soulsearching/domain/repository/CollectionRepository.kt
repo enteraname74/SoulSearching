@@ -52,6 +52,18 @@ interface CollectionRepository {
 
     suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid): SoulResult<Unit>
 
+    /**
+     * Makes the artist part of exactly the given collections: it is added to the missing ones
+     * and removed from the others.
+     */
+    suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>)
+
+    /**
+     * Makes the album part of exactly the given collections: it is added to the missing ones
+     * and removed from the others.
+     */
+    suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>)
+
     fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>>
 
     fun getCollectionIdsContainingAlbum(albumId: Uuid): Flow<List<Uuid>>

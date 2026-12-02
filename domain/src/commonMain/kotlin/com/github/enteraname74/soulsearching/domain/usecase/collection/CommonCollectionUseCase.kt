@@ -67,6 +67,14 @@ class CommonCollectionUseCase(
     suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid): SoulResult<Unit> =
         collectionRepository.removeAlbum(collectionId, albumId)
 
+    suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>) {
+        collectionRepository.setArtistCollections(artistId, collectionIds)
+    }
+
+    suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>) {
+        collectionRepository.setAlbumCollections(albumId, collectionIds)
+    }
+
     fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>> =
         collectionRepository.getCollectionIdsContainingArtist(artistId)
 
