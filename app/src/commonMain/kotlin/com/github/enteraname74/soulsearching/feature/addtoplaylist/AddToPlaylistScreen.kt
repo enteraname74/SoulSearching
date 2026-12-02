@@ -1,8 +1,9 @@
 package com.github.enteraname74.soulsearching.feature.addtoplaylist
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -13,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
@@ -105,19 +107,25 @@ internal fun AddToPlaylistScreen(
             ) {
                 if (musics.itemCount == 0) {
                     item {
-                        EmptyCard(
+                        Box(
                             modifier = Modifier
-                                .widthIn(
-                                    min = 0.dp,
-                                    max = 500.dp
-                                )
-                                .padding(
-                                    horizontal = UiConstants.Spacing.large,
-                                )
-                                .animateItem(),
-                            title = CoreRes.string.add_to_playlist_empty_title.toTextSpec(),
-                            description = CoreRes.string.add_to_playlist_empty_text.toTextSpec(),
-                        )
+                                .fillMaxWidth(),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            EmptyCard(
+                                modifier = Modifier
+                                    .widthIn(
+                                        min = 0.dp,
+                                        max = 500.dp
+                                    )
+                                    .padding(
+                                        horizontal = UiConstants.Spacing.large,
+                                    )
+                                    .animateItem(),
+                                title = CoreRes.string.add_to_playlist_empty_title.toTextSpec(),
+                                description = CoreRes.string.add_to_playlist_empty_text.toTextSpec(),
+                            )
+                        }
                     }
                 }
                 items(
