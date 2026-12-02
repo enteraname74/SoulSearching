@@ -20,7 +20,6 @@ import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.MainPageDestination
-import com.github.enteraname74.soulsearching.feature.search.all.SearchAllDestination
 import com.github.enteraname74.soulsearching.feature.settings.SettingPage
 
 @Composable

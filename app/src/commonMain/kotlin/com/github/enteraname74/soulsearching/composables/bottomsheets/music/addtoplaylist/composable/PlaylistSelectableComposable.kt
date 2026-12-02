@@ -80,7 +80,7 @@ private fun MusicAlreadyInPill() {
     Box(
         modifier = Modifier
             .background(
-                color = SoulSearchingColorTheme.colorScheme.background,
+                color = SoulSearchingColorTheme.colorScheme.accent,
                 shape = CircleShape,
             )
             .padding(
@@ -92,6 +92,7 @@ private fun MusicAlreadyInPill() {
         SoulText(
             text = CoreRes.string.music_already_in_playlist.toTextSpec(),
             style = UiConstants.Typography.body,
+            color = SoulSearchingColorTheme.colorScheme.onAccent,
         )
     }
 }

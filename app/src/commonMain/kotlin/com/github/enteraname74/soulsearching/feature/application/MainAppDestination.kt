@@ -80,9 +80,6 @@ private fun MainAppRoute(
                     }
                 }
                 override val toSearch: () -> Unit = {
-                    if (navigator.isComingFromPlaylistDetails()) {
-                        colorThemeManager.removePlaylistTheme()
-                    }
                     navigator.push(SearchAllDestination)
                 }
             }

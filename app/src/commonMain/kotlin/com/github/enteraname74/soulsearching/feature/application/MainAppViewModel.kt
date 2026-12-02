@@ -15,6 +15,7 @@ import com.github.enteraname74.soulsearching.domain.usecase.collection.CommonCol
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
+import com.github.enteraname74.soulsearching.feature.multiselection.MultiSelectionManager
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
 import com.github.enteraname74.soulsearching.feature.tabmanager.TabManager
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
@@ -33,6 +34,7 @@ class MainAppViewModel(
     private val navScope: MainAppNavScope,
     private val playbackManager: PlaybackManager,
     private val feedbackPopUpManager: FeedbackPopUpManager,
+    private val multiSelectionManager: MultiSelectionManager,
     commonMusicUseCase: CommonMusicUseCase,
     commonPlaylistUseCase: CommonPlaylistUseCase,
     commonAlbumUseCase: CommonAlbumUseCase,
@@ -94,6 +96,7 @@ class MainAppViewModel(
             NavigationRowSpec.Search(
                 onClick = {
                     playerViewManager.minimiseIfPossible()
+                    multiSelectionManager.clearMultiSelection()
                     navScope.toSearch()
                 },
             )
@@ -102,6 +105,7 @@ class MainAppViewModel(
             NavigationRowSpec.Settings(
                 onClick = {
                     playerViewManager.minimiseIfPossible()
+                    multiSelectionManager.clearMultiSelection()
                     navScope.toSettings()
                 },
                 isBadged = shouldShowNewVersionPin,
