@@ -10,7 +10,6 @@ import com.github.enteraname74.soulsearching.composables.bottomsheets.music.main
 import com.github.enteraname74.soulsearching.composables.bottomsheets.playlist.PlaylistBottomSheetDestination
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
-import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.domain.usecase.album.CommonAlbumUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.collection.CommonCollectionUseCase
@@ -175,7 +174,7 @@ class SearchAllViewHolder(
                 isMainPlaylist = false,
                 isForcingNewPlaylist = true
             )
-            playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+            playerViewManager.animateToInitialPosition()
         }
     }
 

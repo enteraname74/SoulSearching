@@ -17,7 +17,6 @@ import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.PlaylistPreview
 import com.github.enteraname74.soulsearching.domain.model.QuickAccessible
-import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllQuickAccessState
@@ -121,7 +120,7 @@ private fun QuickAccessible.ToPreview(
                             playlistId = null,
                             isForcingNewPlaylist = true
                         )
-                        playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                        playerViewManager.animateToInitialPosition()
                     }
                 },
                 onLongClick = { onLongClick(this) }

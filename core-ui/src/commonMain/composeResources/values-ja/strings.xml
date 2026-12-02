@@ -79,6 +79,10 @@
     <string name="player_swipe_title">曲のジャケットをスワイプして再生キュー内を前後に移動する</string>
     <string name="player_rewind_title">前の曲を再生する前に再生中の曲を頭出しする</string>
     <string name="player_minimised_progression_title">ミニプレーヤーに再生中の曲の進行状況を表示する</string>
+    <string name="player_grey_out_past_songs">再生済みの曲をグレー表示する</string>
+    <string name="player_initial_launch_position">曲の再生開始時のプレーヤー表示</string>
+    <string name="player_minimised_position">ミニプレーヤー</string>
+    <string name="player_maximised_position">全画面</string>
     <string name="soul_mix_settings_title">Soul Mix で各フォルダから取得する曲数</string>
     <string name="searching_songs_from_your_device">デバイス内の曲を検索しています…</string>
     <string name="search_for_musics">曲を検索</string>

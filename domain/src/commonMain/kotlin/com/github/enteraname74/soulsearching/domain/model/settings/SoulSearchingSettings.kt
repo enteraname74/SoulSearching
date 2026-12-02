@@ -39,6 +39,8 @@ data class SoulSearchingSettings(
         val playerVolume: Float = 1f,
         val isRemoteLyricsFetchEnabled: Boolean = false,
         val sharedPlayedListMusicUpdateMillis: Long = 0L,
+        val launchInitialPosition: PlayerViewLaunchInitialPosition = PlayerViewLaunchInitialPosition.Expanded,
+        val greyOutPastSongs: Boolean = false,
     )
 
     @Serializable

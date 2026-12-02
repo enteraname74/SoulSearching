@@ -37,7 +37,6 @@ import com.github.enteraname74.soulsearching.composables.dialog.CreateCollection
 import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
-import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.domain.usecase.ShouldInformOfNewReleaseUseCase
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
@@ -655,7 +654,7 @@ class MainPageViewModel(
                 isMainPlaylist = true,
                 playlistId = null,
             )
-            playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+            playerViewManager.animateToInitialPosition()
         }
     }
 
@@ -668,7 +667,7 @@ class MainPageViewModel(
                 isMain = true,
             ).getOrNull()
             if (hasBeenSetup == true) {
-                playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                playerViewManager.animateToInitialPosition()
             }
         }
     }
@@ -677,7 +676,7 @@ class MainPageViewModel(
         viewModelScope.launch {
             val hasBeenSetup = playbackManager.playSoulMix().getOrNull()
             if (hasBeenSetup == true) {
-                playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                playerViewManager.animateToInitialPosition()
             }
         }
     }

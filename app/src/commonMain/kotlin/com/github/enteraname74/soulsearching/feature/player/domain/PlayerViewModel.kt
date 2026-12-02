@@ -113,8 +113,8 @@ class PlayerViewModel(
         playbackManager.playedList,
         _dialogState,
         commonUserUseCase.observeUser(),
-        settingsRepository.observePlayer().map { it.playerVolume },
-    ) { playbackMainState, playedList, dialog, user, playerVolume ->
+        settingsRepository.observePlayer(),
+    ) { playbackMainState, playedList, dialog, user, playerSettings ->
         when (playbackMainState) {
             is PlaybackManagerState.Data -> {
                 PlayerViewState.Data(
@@ -127,7 +127,7 @@ class PlayerViewModel(
                         isPlaying = playbackMainState.isPlaying,
                         isBuffering = playbackMainState.isBuffering,
                         currentMusicScope = playbackMainState.currentMusic.scope,
-                        playerVolume = playerVolume,
+                        playerVolume = playerSettings.playerVolume,
                     ),
                     aroundSongs = if (playbackMainState.playerMode == PlayerMode.Loop) {
                         listOfNotNull(
@@ -155,6 +155,7 @@ class PlayerViewModel(
                     ),
                     playerMusicUsers = playbackMainState.playerMusicUsers,
                     dialog = dialog,
+                    greyOutPastSongs = playerSettings.greyOutPastSongs,
                 )
             }
 
@@ -219,10 +220,10 @@ class PlayerViewModel(
                         }
                         /*
                         Finally, for other cases were the view is collapsed, and we have a played list,
-                        animate to expanded.
+                        animate to the initial position of the player (can be changed by the user).
                          */
                         isData && isCollapsed -> {
-                            playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                            playerViewManager.animateToInitialPosition()
                         }
 
                         else -> {

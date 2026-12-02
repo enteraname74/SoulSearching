@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.lifecycle.viewModelScope
 import com.github.enteraname74.soulsearching.domain.model.Music
-import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
@@ -87,7 +86,7 @@ class SearchMusicsViewHolder(
                 isMainPlaylist = false,
                 isForcingNewPlaylist = true
             )
-            playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+            playerViewManager.animateToInitialPosition()
         }
     }
 

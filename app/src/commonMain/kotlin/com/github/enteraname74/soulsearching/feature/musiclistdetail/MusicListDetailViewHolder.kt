@@ -498,7 +498,7 @@ class MusicListDetailViewHolder(
     private fun continuePlayedList(playedListId: Uuid) {
         viewModelScope.launch {
             playbackManager.continuePlayedList(playedListId)
-            playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+            playerViewManager.animateToInitialPosition()
         }
     }
 
@@ -519,7 +519,7 @@ class MusicListDetailViewHolder(
                     playlistId = detailId.id,
                     isMain = false,
                 )
-                playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                playerViewManager.animateToInitialPosition()
             }
         }
     }
@@ -536,7 +536,7 @@ class MusicListDetailViewHolder(
                     playlistId = detailId.id,
                     isMainPlaylist = false
                 )
-                playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                playerViewManager.animateToInitialPosition()
             }
         }
     }

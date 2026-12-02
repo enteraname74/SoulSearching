@@ -6,6 +6,7 @@ import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.model.settings.ColorThemeType
 import com.github.enteraname74.soulsearching.domain.model.settings.CloudSoulSearchingSettings
+import com.github.enteraname74.soulsearching.domain.model.settings.PlayerViewLaunchInitialPosition
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingSettings
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingTheme
 import kotlinx.coroutines.flow.Flow
@@ -21,10 +22,10 @@ interface SettingsRepository {
     suspend fun upsertCloudSettings(settings: CloudSoulSearchingSettings): CloudSoulSearchingSettings
     suspend fun applyCloudSettings(settings: CloudSoulSearchingSettings, lastSettingsSyncMillis: Long)
 
-    fun observePlayer() = observeSettings().map { it.playerSettings }.distinctUntilChanged()
-    fun observeColorTheme() = observeSettings().map { it.colorTheme }.distinctUntilChanged()
-    fun observeMainPage() = observeSettings().map { it.mainPage }.distinctUntilChanged()
-    fun observeRelease() = observeSettings().map { it.release }.distinctUntilChanged()
+    fun observePlayer(): Flow<SoulSearchingSettings.PlayerSettings> = observeSettings().map { it.playerSettings }.distinctUntilChanged()
+    fun observeColorTheme(): Flow<SoulSearchingSettings.ColorTheme> = observeSettings().map { it.colorTheme }.distinctUntilChanged()
+    fun observeMainPage(): Flow<SoulSearchingSettings.MainPage> = observeSettings().map { it.mainPage }.distinctUntilChanged()
+    fun observeRelease(): Flow<SoulSearchingSettings.ReleaseSettings> = observeSettings().map { it.release }.distinctUntilChanged()
 
     suspend fun setHasMusicsBeenFetched(value: Boolean)
     suspend fun setMusicFileModification(value: Boolean)
@@ -72,4 +73,6 @@ interface SettingsRepository {
     suspend fun markLatestReleaseViewed(tag: String)
     suspend fun clearLatestRelease()
     suspend fun setShowTrackPositionInAlbumView(value: Boolean)
+    suspend fun setLaunchInitialPosition(initialPosition: PlayerViewLaunchInitialPosition)
+    suspend fun setGreyOutPastSongs(greyOutPastSongs: Boolean)
 }

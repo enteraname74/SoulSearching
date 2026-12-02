@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Проводите по обложке песни, чтобы перемещаться вперёд или назад по очереди воспроизведения</string>
     <string name="player_rewind_title">Перематывать текущую песню в начало перед переходом к предыдущей</string>
     <string name="player_minimised_progression_title">Показывать прогресс текущей песни в свёрнутом плеере</string>
+    <string name="player_grey_out_past_songs">Затенять уже прослушанные песни</string>
+    <string name="player_initial_launch_position">Вид плеера при запуске песни</string>
+    <string name="player_minimised_position">Свёрнутый</string>
+    <string name="player_maximised_position">Развёрнутый</string>
     <string name="soul_mix_settings_title">Количество песен, выбираемых из каждой папки для Soul Mix</string>
     <string name="searching_songs_from_your_device">Поиск песен на устройстве…</string>
     <string name="search_for_musics">Поиск песни</string>

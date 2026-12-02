@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Çalma sırasında ileri veya geri gitmek için şarkı kapağını kaydırın</string>
     <string name="player_rewind_title">Önceki şarkıyı çalmadan önce çalan şarkıyı başa sar</string>
     <string name="player_minimised_progression_title">Küçültülmüş çalar görünümünde şarkının ilerlemesini göster</string>
+    <string name="player_grey_out_past_songs">Çalınmış şarkıları gri göster</string>
+    <string name="player_initial_launch_position">Şarkı başlatıldığında çalar görünümünün konumu</string>
+    <string name="player_minimised_position">Küçültülmüş</string>
+    <string name="player_maximised_position">Genişletilmiş</string>
     <string name="soul_mix_settings_title">Soul Mix için her klasörden alınacak şarkı sayısı</string>
     <string name="searching_songs_from_your_device">Cihazınızdaki şarkılar aranıyor…</string>
     <string name="search_for_musics">Şarkı ara</string>
