@@ -71,7 +71,7 @@ interface MusicDao {
     fun getFromIds(ids: List<Uuid>): Flow<List<RoomCompleteMusic>>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     fun getAll(): Flow<List<RoomCompleteMusic>>
 
     @Transaction
@@ -79,7 +79,7 @@ interface MusicDao {
     suspend fun getAllLocalMusic(): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND isInQuickAccess = 1 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND isInQuickAccess = 1 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     fun getAllFromQuickAccess(): Flow<List<RoomCompleteMusic>>
 
     @Query(
@@ -91,27 +91,27 @@ interface MusicDao {
     suspend fun getAllIdsFromUnselectedFolders(): List<Uuid>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     suspend fun getAllByNameAsc(): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC LIMIT :limit OFFSET :offset")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC LIMIT :limit OFFSET :offset")
     suspend fun getAllByNameAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name DESC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE DESC")
     fun getAllPagedByNameDesc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name DESC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE DESC")
     suspend fun getAllByNameDesc(): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name DESC LIMIT :limit OFFSET :offset")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE DESC LIMIT :limit OFFSET :offset")
     suspend fun getAllByNameDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
@@ -172,7 +172,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
         """
     )
     fun getAllPagedOfAlbum(albumId: Uuid): PagingSource<Int, RoomCompleteMusic>
@@ -184,7 +184,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND folder = :folder
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfFolder(folder: String): PagingSource<Int, RoomCompleteMusic>
@@ -196,7 +196,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList'
             AND strftime('%m/%Y', addedDate / 1000, 'unixepoch') = :month
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfMonth(month: String): PagingSource<Int, RoomCompleteMusic>
@@ -210,7 +210,7 @@ interface MusicDao {
             AND musicPlaylist.playlistId = :playlistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfPlaylist(playlistId: Uuid): PagingSource<Int, RoomCompleteMusic>
@@ -224,7 +224,7 @@ interface MusicDao {
             AND musicArtist.artistId = :artistId
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfArtist(artistId: Uuid): PagingSource<Int, RoomCompleteMusic>
@@ -252,7 +252,7 @@ interface MusicDao {
                     AND musicArtist.musicId = music.musicId
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     fun getAllPagedOfCollection(
@@ -282,7 +282,7 @@ interface MusicDao {
                     AND musicArtist.musicId = music.musicId
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     suspend fun getAllFromCollection(
@@ -312,7 +312,7 @@ interface MusicDao {
                     AND musicArtist.musicId = music.musicId
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     fun observeAllFromCollection(
@@ -333,7 +333,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
         """
     )
     suspend fun getAllMusicFromAlbum(albumId: Uuid): List<RoomCompleteMusic>
@@ -348,7 +348,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
             LIMIT :limit OFFSET :offset
         """
     )
@@ -387,7 +387,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
         """
     )
     fun searchFromAlbum(
@@ -414,7 +414,7 @@ interface MusicDao {
             AND musicArtist.artistId = :artistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList' 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromArtist(artistId: Uuid): List<RoomCompleteMusic>
@@ -428,7 +428,7 @@ interface MusicDao {
             AND musicArtist.artistId = :artistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList' 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -466,7 +466,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             )
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun searchFromArtist(
@@ -495,7 +495,7 @@ interface MusicDao {
             AND musicPlaylist.playlistId = :playlistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromPlaylist(playlistId: Uuid): List<RoomCompleteMusic>
@@ -509,7 +509,7 @@ interface MusicDao {
             AND musicPlaylist.playlistId = :playlistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -547,7 +547,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun searchFromPlaylist(
@@ -642,7 +642,7 @@ interface MusicDao {
                     AND artist.artistName LIKE '%' || :search || '%' COLLATE NOCASE
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     fun availableSongsForPlaylist(
@@ -695,7 +695,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList' 
             AND strftime('%m/%Y', addedDate / 1000, 'unixepoch') = :month
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromMonth(month: String): List<RoomCompleteMusic>
@@ -726,7 +726,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY music.name ASC
+            ORDER BY music.name COLLATE NOCASE ASC
         """
     )
     fun searchFromMonth(
@@ -751,7 +751,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList' 
             AND folder = :folder
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromFolder(folder: String): List<RoomCompleteMusic>
@@ -763,7 +763,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList' 
             AND folder = :folder
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -799,7 +799,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY music.name ASC
+            ORDER BY music.name COLLATE NOCASE ASC
         """
     )
     fun searchFromFolder(
@@ -832,7 +832,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY music.name ASC
+            ORDER BY music.name COLLATE NOCASE ASC
         """
     )
     fun searchAll(

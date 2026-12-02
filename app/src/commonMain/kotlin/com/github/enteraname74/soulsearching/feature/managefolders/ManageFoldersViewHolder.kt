@@ -54,7 +54,7 @@ class ManageFoldersViewHolder(
                 folderPathSelectionState,
             ) { folders, pathSelectionState ->
                 folders
-                    .sortedBy { it.name }
+                    .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
                     .map { folder ->
                         folder.copy(
                             isSelected = pathSelectionState[folder.folderPath] ?: folder.isSelected,

@@ -30,7 +30,7 @@ data class RoomCompleteAlbumWithMusics(
             .map { it.toMusic() }
             .sortedWith(
                 compareBy<Music, Int?>(nullsLast()) { it.albumPosition }
-                    .thenBy { it.name }
+                    .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
             ),
     )
 }

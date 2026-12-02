@@ -31,7 +31,7 @@ interface PlaylistDao {
     suspend fun deleteAllFromRemote(remoteIds: List<Uuid>)
 
     @Transaction
-    @Query("SELECT * FROM RoomPlaylist ORDER BY name ASC")
+    @Query("SELECT * FROM RoomPlaylist ORDER BY name COLLATE NOCASE ASC")
     fun getAllPlaylistWithMusics(): Flow<List<RoomPlaylistWithMusics>>
 
     @Query("SELECT * FROM RoomPlaylist WHERE playlistId = :playlistId LIMIT 1")
@@ -74,7 +74,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomPlaylistPreview>
@@ -83,7 +83,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -93,7 +93,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
         """
     )
     fun getAllPagedByNameDesc(): PagingSource<Int, RoomPlaylistPreview>
@@ -102,7 +102,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
             LIMIT :limit OFFSET :offset
         """
     )
