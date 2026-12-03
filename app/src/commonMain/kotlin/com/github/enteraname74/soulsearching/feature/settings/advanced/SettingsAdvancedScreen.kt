@@ -273,6 +273,7 @@ private fun ReloadImagesContent(
                 .fillMaxWidth()
                 .padding(
                     top = UiConstants.Spacing.medium,
+                    end = UiConstants.Spacing.medium,
                 ),
             contentAlignment = Alignment.CenterEnd,
         ) {
