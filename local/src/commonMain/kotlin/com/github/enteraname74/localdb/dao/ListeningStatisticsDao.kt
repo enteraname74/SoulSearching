@@ -170,6 +170,7 @@ abstract class ListeningStatisticsDao {
             AND month IN (:months) 
             AND year IN (:years) 
             GROUP BY musicId 
+            HAVING SUM(nbPlayed) > 0 
             ORDER BY nbPlayed DESC, musicId 
             LIMIT 1
         """
@@ -238,18 +239,20 @@ abstract class ListeningStatisticsDao {
     abstract fun observeMostPlayedMusic(): Flow<RoomCompleteMusic?>
 
     /**
-     * Unique artists are the distinct artists of the musics played on the period.
+     * Unique musics and artists only count musics played at least once on the period,
+     * like the all time totals (a music only listened for a few seconds has a listening time but no play).
      */
     @Query(
         """
             SELECT 
             COALESCE(SUM(CASE WHEN musicId IS NOT NULL THEN nbPlayed END), 0) AS totalMusicsPlayed, 
-            COUNT(DISTINCT musicId) AS totalUniqueMusicsPlayed, 
+            COUNT(DISTINCT CASE WHEN musicId IS NOT NULL AND nbPlayed > 0 THEN musicId END) AS totalUniqueMusicsPlayed, 
             (
                 SELECT COUNT(DISTINCT musicArtist.artistId) 
                 FROM RoomListeningStatistics AS musicStats 
                 JOIN RoomMusicArtist AS musicArtist ON musicArtist.musicId = musicStats.musicId 
                 WHERE musicStats.musicId IS NOT NULL 
+                AND musicStats.nbPlayed > 0 
                 AND musicStats.month IN (:months) 
                 AND musicStats.year IN (:years)
             ) AS totalUniqueArtistsPlayed, 
@@ -302,6 +305,7 @@ abstract class ListeningStatisticsDao {
             AND month IN (:months) 
             AND year IN (:years) 
             GROUP BY musicId 
+            HAVING SUM(nbPlayed) > 0 
             ORDER BY nbPlayed DESC, musicId
         """
     )
