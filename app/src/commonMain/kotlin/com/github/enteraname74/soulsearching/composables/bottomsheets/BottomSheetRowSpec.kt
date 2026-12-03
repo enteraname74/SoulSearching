@@ -1,9 +1,5 @@
 package com.github.enteraname74.soulsearching.composables.bottomsheets
 
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,23 +7,36 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.add_to_collection
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.add_to_playlist
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.add_to_queue
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.add_to_quick_access
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_cloud_filled
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_library_music
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_playlist_add
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_playlist_play
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_playlist_remove
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_queue_music
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_library_music
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_quick_access_filled
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.play_next
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.remove_from_played_list
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.remove_from_quick_access
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.start_shared_played_list
 import com.github.enteraname74.soulsearching.coreui.ext.clickableWithHandCursor
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import org.jetbrains.compose.resources.DrawableResource
 
 data class BottomSheetRowSpec(
     val icon: DrawableResource,
     val title: SoulTextSpec,
+    val color: @Composable () -> Color = { SoulSearchingColorTheme.colorScheme.text },
     val onClick: () -> Unit,
 ) {
     @Composable
@@ -49,11 +58,11 @@ data class BottomSheetRowSpec(
                 size = UiConstants.ImageSize.medium,
                 icon = icon,
                 contentDescription = title.string,
-                color = SoulSearchingColorTheme.colorScheme.text,
+                color = color(),
             )
             SoulText(
                 text = title,
-                color = SoulSearchingColorTheme.colorScheme.text
+                color = color(),
             )
         }
     }

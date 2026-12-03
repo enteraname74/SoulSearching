@@ -5,6 +5,7 @@ import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.runtime.Composable
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_delete_filled
+import com.github.enteraname74.soulsearching.coreui.dialog.DialogButtonSpec
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulAlertDialog
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
@@ -17,10 +18,8 @@ class DeleteArtistDialog(
     @Composable
     override fun Dialog() {
         SoulAlertDialog(
-            confirmAction = onDelete,
-            dismissAction = onClose,
-            confirmText = CoreRes.string.delete.toTextSpec(),
-            dismissText = CoreRes.string.cancel.toTextSpec(),
+            confirmButtonSpec = DialogButtonSpec.delete(onDelete),
+            dismissButtonSpec = DialogButtonSpec.cancel(onClose),
             title = CoreRes.string.delete_artist_dialog_title.toTextSpec(),
             icon = {
                 SoulIcon(
