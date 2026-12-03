@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
 import com.github.enteraname74.soulsearching.coreui.utils.WindowSize
+import com.github.enteraname74.soulsearching.coreui.utils.rememberWindowHeightDp
 import com.github.enteraname74.soulsearching.coreui.utils.rememberWindowSize
 
 @Composable
@@ -27,7 +28,10 @@ fun SoulAdaptiveTopBar(
         end = 13.dp,
     ),
 ) {
-    if (rememberWindowSize().maxValue >= bigOnWindowSize.maxValue) {
+    /**
+     * Only show bit top bar when we pass the threshold of window width and a minimum height
+     */
+    if (rememberWindowSize().maxValue >= bigOnWindowSize.maxValue && rememberWindowHeightDp() >= 500.dp) {
         SoulBigTopBar(
             title = title,
             leftAction = leftAction,

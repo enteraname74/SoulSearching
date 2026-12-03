@@ -66,6 +66,12 @@ object SoulButtonDefaults {
         contentColor = SoulSearchingColorTheme.colorScheme.text,
         containerColor = Color.Transparent,
     )
+
+    @Composable
+    fun dangerColors(): SoulButtonColors = SoulButtonColors(
+        contentColor = SoulSearchingColorTheme.colorScheme.onDanger,
+        containerColor = SoulSearchingColorTheme.colorScheme.danger,
+    )
 }
 
 data class SoulButtonColors(

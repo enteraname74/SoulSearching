@@ -57,7 +57,7 @@ data class BottomSheetRowSpec(
             )
         }
     }
-    
+
     companion object {
         fun quickAccess(
             onClick: () -> Unit,
@@ -118,7 +118,7 @@ data class BottomSheetRowSpec(
 
         fun startSharedPlayedList(
             onClick: () -> Unit,
-        ) : BottomSheetRowSpec =
+        ): BottomSheetRowSpec =
             BottomSheetRowSpec(
                 icon = CoreRes.drawable.ic_cloud_filled,
                 title = CoreRes.string.start_shared_played_list.toTextSpec(),
