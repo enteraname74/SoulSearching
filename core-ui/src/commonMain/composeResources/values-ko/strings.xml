@@ -239,6 +239,11 @@
     <string name="statistics_text">재생 통계</string>
     <string name="most_played_songs">가장 많이 재생한 노래 (재생 횟수)</string>
     <string name="most_listened_songs">가장 많이 재생한 노래 (청취 시간)</string>
+    <string name="time_listened">청취 시간</string>
+    <string name="most_plays">최다 재생</string>
+    <string name="most_songs">최다 곡</string>
+    <string name="most_played_song">가장 많이 재생한 곡</string>
+    <string name="most_listened_song">가장 오래 들은 곡</string>
     <string name="listening_time">총 청취 시간</string>
     <string name="no_data_on_this_period">이 기간의 데이터가 없습니다</string>
     <string name="most_played_albums">가장 많이 재생한 앨범</string>
@@ -418,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">플레이리스트에 추가할 노래 검색</string>
     <string name="add_to_playlist_empty_title">노래 없음</string>
     <string name="add_to_playlist_empty_text">플레이리스트에 추가할 노래가 없습니다</string>
+    <string name="music_already_in_playlist">이미 추가됨</string>
+    <string name="element_already_in_collection">이미 추가됨</string>
+    <string name="see_more">더 보기</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -553,6 +561,9 @@
     <string name="plays_zero">재생 기록 없음</string>
     <plurals name="plays">
         <item quantity="other">%1$d회 재생</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="other">회 재생</item>
     </plurals>
     <string name="selected_elements_zero">선택한 항목 없음</string>
     <plurals name="selected_elements">

@@ -1,6 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.search.composable
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,10 +24,10 @@ import com.github.enteraname74.soulsearching.coreui.navigation.SoulBackHandler
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.utils.LaunchInit
-import com.github.enteraname74.soulsearching.coreui.utils.isLargeWindow
 import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
 import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManager
+import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveMode
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
@@ -43,7 +42,7 @@ fun SearchScreen(
     navigateBack: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    val isLargeWindow = isLargeWindow()
+    val currentOverlayMode = OverlayAdaptiveMode.current()
     var searchText by rememberSaveable {
         mutableStateOf("")
     }
@@ -55,12 +54,6 @@ fun SearchScreen(
 
     val playerViewManager: PlayerViewManager = koinInject()
 
-    val containerColor = if (isLargeWindow) {
-        SoulSearchingColorTheme.colorScheme.surface
-    } else {
-        SoulSearchingColorTheme.colorScheme.background
-    }
-
     SoulBackHandler(
         searchViewManager.currentValue == BottomSheetStates.EXPANDED
             && playerViewManager.currentValue != BottomSheetStates.EXPANDED
@@ -70,16 +63,12 @@ fun SearchScreen(
     }
     Column(
         modifier = Modifier
-            .background(
-                color = containerColor
-            )
             .fillMaxSize()
             .pointerInput(Unit) {
                 detectTapGestures(onTap = {
                     focusManager.clearFocus()
                 })
             }
-            .statusBarsPadding()
     ) {
         SoulSearchBar(
             modifier = Modifier
@@ -100,9 +89,9 @@ fun SearchScreen(
             onClose = {
                 focusManager.clearFocus()
                 navigateBack()
-            }.takeIf { !isLargeWindow }
+            }.takeIf { currentOverlayMode == OverlayAdaptiveMode.Swipeable }
         )
-        if (isLargeWindow) {
+        if (currentOverlayMode == OverlayAdaptiveMode.Dialog) {
             HorizontalDivider(
                 modifier = Modifier
                     .fillMaxWidth(),

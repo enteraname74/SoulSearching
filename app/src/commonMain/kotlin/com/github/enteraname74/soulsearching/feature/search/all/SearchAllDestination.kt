@@ -4,9 +4,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.github.enteraname74.soulsearching.di.DiConstants
-import com.github.enteraname74.soulsearching.feature.search.composable.SearchAdaptiveView
 import com.github.enteraname74.soulsearching.navigation.Navigator
 import com.github.enteraname74.soulsearching.navigation.OverlaySceneStrategy
+import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveView
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -23,12 +23,11 @@ data object SearchAllDestination : NavKey {
         ) {
             val holder: SearchAllViewHolder = koinViewModel()
             val focusRequester: FocusRequester = koinInject(named(DiConstants.SearchAllFocusRequester))
-            val swipeableViewManager: SearchAllViewManager = koinInject()
 
-            SearchAdaptiveView(
-                swipeableViewManager = swipeableViewManager,
-                focusRequester = focusRequester,
+            OverlayAdaptiveView(
+                swipeableViewManager = holder.swipeableViewManager,
                 dismiss = navigator::pop,
+                onShown = { focusRequester.requestFocus() }
             ) { onBack ->
                 holder.Screen(
                     navigation = object : SearchAllNavScope {

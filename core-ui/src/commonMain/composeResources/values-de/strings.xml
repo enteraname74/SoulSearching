@@ -239,6 +239,11 @@
     <string name="statistics_text">Statistiken zu Ihren Wiedergaben</string>
     <string name="most_played_songs">Meistgespielte Titel (Anzahl Wiedergaben)</string>
     <string name="most_listened_songs">Meistgespielte Titel (Hördauer)</string>
+    <string name="time_listened">Hördauer</string>
+    <string name="most_plays">Meiste Wiedergaben</string>
+    <string name="most_songs">Meiste Titel</string>
+    <string name="most_played_song">Meistgespielter Titel</string>
+    <string name="most_listened_song">Meistgehörter Titel</string>
     <string name="listening_time">Gesamte Hördauer</string>
     <string name="no_data_on_this_period">Keine Daten für diesen Zeitraum</string>
     <string name="most_played_albums">Meistgespielte Alben</string>
@@ -418,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">Titel zum Hinzufügen zur Playlist suchen</string>
     <string name="add_to_playlist_empty_title">Keine Titel</string>
     <string name="add_to_playlist_empty_text">Keine Titel zum Hinzufügen zur Playlist gefunden</string>
+    <string name="music_already_in_playlist">Bereits hinzugefügt</string>
+    <string name="element_already_in_collection">Bereits hinzugefügt</string>
+    <string name="see_more">Mehr anzeigen</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -556,6 +564,10 @@
     <plurals name="plays">
         <item quantity="one">%1$d Wiedergabe</item>
         <item quantity="other">%1$d Wiedergaben</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">Wiedergabe</item>
+        <item quantity="other">Wiedergaben</item>
     </plurals>
     <string name="selected_elements_zero">Keine Elemente ausgewählt</string>
     <plurals name="selected_elements">

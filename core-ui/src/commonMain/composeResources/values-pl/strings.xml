@@ -239,6 +239,11 @@
     <string name="statistics_text">Statystyki Twoich odtworzeń</string>
     <string name="most_played_songs">Najczęściej odtwarzane utwory (liczba odtworzeń)</string>
     <string name="most_listened_songs">Najczęściej odtwarzane utwory (czas słuchania)</string>
+    <string name="time_listened">Czas słuchania</string>
+    <string name="most_plays">Najwięcej odtworzeń</string>
+    <string name="most_songs">Najwięcej utworów</string>
+    <string name="most_played_song">Najczęściej odtwarzany utwór</string>
+    <string name="most_listened_song">Najdłużej słuchany utwór</string>
     <string name="listening_time">Łączny czas słuchania</string>
     <string name="no_data_on_this_period">Brak danych z tego okresu</string>
     <string name="most_played_albums">Najczęściej odtwarzane albumy</string>
@@ -418,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">Szukaj utworów do dodania do playlisty</string>
     <string name="add_to_playlist_empty_title">Brak utworów</string>
     <string name="add_to_playlist_empty_text">Nie znaleziono utworów do dodania do playlisty</string>
+    <string name="music_already_in_playlist">Już dodano</string>
+    <string name="element_already_in_collection">Już dodano</string>
+    <string name="see_more">Zobacz więcej</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -563,6 +571,12 @@
         <item quantity="few">%1$d odtworzenia</item>
         <item quantity="many">%1$d odtworzeń</item>
         <item quantity="other">%1$d odtworzenia</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">odtworzenie</item>
+        <item quantity="few">odtworzenia</item>
+        <item quantity="many">odtworzeń</item>
+        <item quantity="other">odtworzenia</item>
     </plurals>
     <string name="selected_elements_zero">Brak wybranych elementów</string>
     <plurals name="selected_elements">

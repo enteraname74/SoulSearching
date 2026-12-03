@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
+import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManager
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,6 +28,7 @@ class SearchMusicsViewHolder(
     private val playbackManager: PlaybackManager,
 ) : SoulViewModelHolderV2<SearchMusicsNavScope, SearchMusicsState>() {
     private val search: MutableStateFlow<String> = MutableStateFlow("")
+    val swipeableViewManager: SwipeableViewManager = SwipeableViewManager()
 
     init {
         viewModelScope.launch {
@@ -92,6 +94,9 @@ class SearchMusicsViewHolder(
 
     @Composable
     override fun Content(state: SearchMusicsState) {
-        SearchMusicsScreen(state)
+        SearchMusicsScreen(
+            state = state,
+            swipeableViewManager = swipeableViewManager,
+        )
     }
 }

@@ -30,19 +30,20 @@ import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetState
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
 import com.github.enteraname74.soulsearching.feature.search.all.composable.SearchAll
 import com.github.enteraname74.soulsearching.feature.search.composable.SearchScreen
+import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManager
 import org.koin.compose.koinInject
 
 @Composable
 internal fun SearchAllScreen(
     state: SearchAllState,
+    swipeableViewManager: SwipeableViewManager,
 ) {
     val focusManager = LocalFocusManager.current
     val lazyListState = rememberLazyListState()
-    val searchViewManager: SearchAllViewManager = koinInject()
     val playerViewManager: PlayerViewManager = koinInject()
 
     SoulBackHandler(
-        searchViewManager.currentValue == BottomSheetStates.EXPANDED
+        swipeableViewManager.currentValue == BottomSheetStates.EXPANDED
             && playerViewManager.currentValue != BottomSheetStates.EXPANDED
     ) {
         focusManager.clearFocus()
@@ -55,7 +56,7 @@ internal fun SearchAllScreen(
         initialSearch = state.search,
         onSearch = state.onSearch,
         focusRequester = state.focusRequester,
-        searchViewManager = searchViewManager,
+        searchViewManager = swipeableViewManager,
         navigateBack = state.navigateBack,
     ) {
         SearchableElements(

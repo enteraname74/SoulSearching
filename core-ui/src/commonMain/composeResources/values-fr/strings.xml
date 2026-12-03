@@ -237,6 +237,11 @@
     <string name="statistics_text">Statistiques sur vos écoutes</string>
     <string name="most_played_songs">Musiques les plus écoutées (nombre de lectures)</string>
     <string name="most_listened_songs">Musiques les plus écoutées (temps d'écoute)</string>
+    <string name="time_listened">Temps d'écoute</string>
+    <string name="most_plays">Plus d'écoutes</string>
+    <string name="most_songs">Plus de musiques</string>
+    <string name="most_played_song">Musique la plus jouée</string>
+    <string name="most_listened_song">Musique la plus écoutée</string>
     <string name="listening_time">Temps d'écoute total</string>
     <string name="no_data_on_this_period">Aucune donnée sur cette période</string>
     <string name="most_played_albums">Albums les plus écoutés</string>
@@ -418,6 +423,7 @@
     <string name="add_to_playlist_empty_text">Aucune musique trouvée à ajouter dans la playlist</string>
     <string name="music_already_in_playlist">Déjà ajoutée</string>
     <string name="element_already_in_collection">Déjà ajouté</string>
+    <string name="see_more">Voir plus</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -560,6 +566,11 @@
         <item quantity="one">%1$d écoute</item>
         <item quantity="many">%1$d écoutes</item>
         <item quantity="other">%1$d écoutes</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">écoute</item>
+        <item quantity="many">écoutes</item>
+        <item quantity="other">écoutes</item>
     </plurals>
     <string name="selected_elements_zero">Aucun élément sélectionné</string>
     <plurals name="selected_elements">

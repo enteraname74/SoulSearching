@@ -88,6 +88,7 @@ object SettingsStatisticsFactory {
     fun LazyListScope.firstLargeCards(
         generalUiStatistics: PeriodGeneralUiStatistics?,
         musicStatistics: ListStatistics.Musics?,
+        showFullListStatistics: (ListStatistics) -> Unit,
     ) {
         item {
             Row(
@@ -126,6 +127,7 @@ object SettingsStatisticsFactory {
                             ),
                         listStatistics = it,
                         maxItems = 4,
+                        showMore = { showFullListStatistics(it) },
                     )
                 }
             }
@@ -159,6 +161,7 @@ object SettingsStatisticsFactory {
     fun LazyListScope.otherCards(
         listStatistics: List<ListStatistics>,
         itemsPerRow: Int,
+        showFullListStatistics: (ListStatistics) -> Unit,
         modifier: Modifier = Modifier,
     ) {
         item {
@@ -168,6 +171,7 @@ object SettingsStatisticsFactory {
                     .then(modifier),
                 listStatistics = listStatistics,
                 itemsPerRow = itemsPerRow,
+                showFullListStatistics = showFullListStatistics,
             )
         }
     }

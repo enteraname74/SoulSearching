@@ -6,9 +6,9 @@ import androidx.navigation3.runtime.NavKey
 import com.github.enteraname74.soulsearching.composables.bottomsheets.music.main.MusicBottomSheetDestination
 import com.github.enteraname74.soulsearching.di.DiConstants
 import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
-import com.github.enteraname74.soulsearching.feature.search.composable.SearchAdaptiveView
 import com.github.enteraname74.soulsearching.navigation.Navigator
 import com.github.enteraname74.soulsearching.navigation.OverlaySceneStrategy
+import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveView
 import kotlinx.serialization.Serializable
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -32,12 +32,11 @@ data class SearchMusicsDestination(
                     parametersOf(params)
                 }
                 val focusRequester: FocusRequester = koinInject(named(DiConstants.SearchMusicsFocusRequester))
-                val swipeableViewManager: PlaylistSearchViewManager = koinInject()
 
-                SearchAdaptiveView(
-                    swipeableViewManager = swipeableViewManager,
-                    focusRequester = focusRequester,
+                OverlayAdaptiveView(
+                    swipeableViewManager = holder.swipeableViewManager,
                     dismiss = navigator::pop,
+                    onShown = { focusRequester.requestFocus() },
                 ) { onBack ->
                     holder.Screen(
                         navigation = object : SearchMusicsNavScope {

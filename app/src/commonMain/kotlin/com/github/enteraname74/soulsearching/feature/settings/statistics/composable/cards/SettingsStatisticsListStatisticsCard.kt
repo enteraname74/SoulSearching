@@ -14,8 +14,13 @@ import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulButtonDefaults
 import com.github.enteraname74.soulsearching.coreui.button.SoulChoiceButton
 import com.github.enteraname74.soulsearching.coreui.button.SoulChoiceButtonData
+import com.github.enteraname74.soulsearching.coreui.button.SoulTextButton
 import com.github.enteraname74.soulsearching.coreui.composable.SoulCard
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_chevron_right
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.see_more
 import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable.NoElementView
 import com.github.enteraname74.soulsearching.feature.search.composable.LinearPreviewComposable
@@ -25,12 +30,14 @@ import kotlin.math.min
 @Composable
 fun SettingsStatisticsListStatisticsCard(
     listStatistics: ListStatistics,
+    showMore: () -> Unit,
     maxItems: Int,
     modifier: Modifier = Modifier,
 ) {
     val choicesOption: ListStatistics.Choices? = (listStatistics as? ListStatistics.Choices)?.takeIf { it.choices.size > 1 }
     val list = listStatistics.list.collectAsLazyPagingItems()
     val max = min(maxItems, list.itemCount)
+    val hasMoreToShow = max < list.itemCount
 
     SoulCard(
         modifier = modifier,
@@ -93,6 +100,18 @@ fun SettingsStatisticsListStatisticsCard(
                         )
                     }
                 }
+            }
+            if (hasMoreToShow) {
+                SoulTextButton(
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .padding(
+                            end = UiConstants.Spacing.medium,
+                        ),
+                    text = CoreRes.string.see_more.toTextSpec(),
+                    trailingIcon = CoreRes.drawable.ic_chevron_right,
+                    onClick = showMore,
+                )
             }
         }
     }

@@ -14,6 +14,7 @@ import com.github.enteraname74.soulsearching.feature.settings.statistics.model.L
 @Composable
 fun SettingsStatisticsListStatisticsListView(
     listStatistics: List<ListStatistics>,
+    showFullListStatistics: (ListStatistics) -> Unit,
     modifier: Modifier = Modifier,
     itemsPerRow: Int,
 ) {
@@ -30,6 +31,7 @@ fun SettingsStatisticsListStatisticsListView(
                     .fillMaxRowHeight(),
                 listStatistics = it,
                 maxItems = 5,
+                showMore = { showFullListStatistics(it) },
             )
         }
     }

@@ -21,7 +21,6 @@ import com.github.enteraname74.soulsearching.feature.settings.statistics.composa
 import com.github.enteraname74.soulsearching.feature.settings.statistics.composable.cards.SettingsStatisticsListStatisticsCard
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.ListStatistics
 
-// TODO STATS: empty view
 // TODO STATS: click on more to see dialog style list
 @Composable
 fun SettingsStatisticsView(
@@ -114,10 +113,12 @@ private fun LargeScreen(
         firstLargeCards(
             generalUiStatistics = state.periodGeneralUiStatistics,
             musicStatistics = state.listStatistics.find { it.type == ListStatistics.Type.Musics } as? ListStatistics.Musics,
+            showFullListStatistics = state.showFullListStatistics,
         )
         otherCards(
             listStatistics = state.listStatistics.filter { it.type != ListStatistics.Type.Musics },
             itemsPerRow = 3,
+            showFullListStatistics = state.showFullListStatistics,
         )
         spacer(UiConstants.Spacing.large)
         playerSpacer()
@@ -153,11 +154,13 @@ private fun MediumScreen(
                         .fillMaxWidth(),
                     listStatistics = it,
                     maxItems = 5,
+                    showMore = { state.showFullListStatistics(it) },
                 )
             }
         }
         otherCards(
             listStatistics = state.listStatistics.filter { it.type != ListStatistics.Type.Musics },
+            showFullListStatistics = state.showFullListStatistics,
             itemsPerRow = 2,
         )
         spacer(UiConstants.Spacing.large)

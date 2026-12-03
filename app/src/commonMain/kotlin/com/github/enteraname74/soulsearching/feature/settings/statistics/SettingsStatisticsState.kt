@@ -4,6 +4,7 @@ import com.github.enteraname74.soulsearching.domain.model.statistics.Period
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.ListStatistics
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.PeriodGeneralUiStatistics
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.PeriodType
+import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveState
 
 data class SettingsStatisticsState(
     val selectedPeriod: Period,
@@ -15,4 +16,6 @@ data class SettingsStatisticsState(
     val onNewPeriod: (Period) -> Unit,
     val onNewPeriodType: (PeriodType) -> Unit,
     val navigateBack: () -> Unit,
+    val showFullListStatistics: (ListStatistics) -> Unit,
+    val overlayState: OverlayAdaptiveState?,
 )

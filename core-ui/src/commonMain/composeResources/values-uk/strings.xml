@@ -239,6 +239,11 @@
     <string name="statistics_text">Статистика ваших прослуховувань</string>
     <string name="most_played_songs">Найпопулярніші пісні (за кількістю прослуховувань)</string>
     <string name="most_listened_songs">Найпопулярніші пісні (за часом прослуховування)</string>
+    <string name="time_listened">Час прослуховування</string>
+    <string name="most_plays">Найбільше прослуховувань</string>
+    <string name="most_songs">Найбільше пісень</string>
+    <string name="most_played_song">Найчастіше прослуховуваний трек</string>
+    <string name="most_listened_song">Найдовше прослуховуваний трек</string>
     <string name="listening_time">Загальний час прослуховування</string>
     <string name="no_data_on_this_period">Немає даних за цей період</string>
     <string name="most_played_albums">Найпрослуховуваніші альбоми</string>
@@ -418,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">Пошук пісень для додавання до плейлиста</string>
     <string name="add_to_playlist_empty_title">Немає пісень</string>
     <string name="add_to_playlist_empty_text">Не знайдено пісень для додавання до плейлиста</string>
+    <string name="music_already_in_playlist">Вже додано</string>
+    <string name="element_already_in_collection">Вже додано</string>
+    <string name="see_more">Показати більше</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -562,6 +570,12 @@
         <item quantity="few">%1$d прослуховування</item>
         <item quantity="many">%1$d прослуховувань</item>
         <item quantity="other">%1$d прослуховування</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">прослуховування</item>
+        <item quantity="few">прослуховування</item>
+        <item quantity="many">прослуховувань</item>
+        <item quantity="other">прослуховування</item>
     </plurals>
     <string name="selected_elements_zero">Немає вибраних елементів</string>
     <plurals name="selected_elements">

@@ -57,6 +57,8 @@ fun SettingsStatisticsScreen(
             Header(state = state)
             SettingsStatisticsView(state = state)
         }
+
+        state.overlayState?.content()
     }
 }
 

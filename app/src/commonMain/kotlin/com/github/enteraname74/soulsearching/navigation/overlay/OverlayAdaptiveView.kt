@@ -1,4 +1,4 @@
-package com.github.enteraname74.soulsearching.feature.search.composable
+package com.github.enteraname74.soulsearching.navigation.overlay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,7 +15,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.window.Dialog
@@ -22,45 +22,49 @@ import androidx.compose.ui.window.DialogProperties
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.utils.LaunchInit
-import com.github.enteraname74.soulsearching.coreui.utils.WindowSize
 import com.github.enteraname74.soulsearching.coreui.utils.getNavigationBarPadding
-import com.github.enteraname74.soulsearching.coreui.utils.rememberWindowSize
 import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.ext.swipeableView
 import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManager
 import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManagerHandler
 import kotlin.math.roundToInt
 
+/**
+ * Shows either the content as a dialog on large screen or as a swipeable view on smaller screen sizes.
+ */
 @Composable
-internal fun SearchAdaptiveView(
+fun OverlayAdaptiveView(
     swipeableViewManager: SwipeableViewManager,
-    focusRequester: FocusRequester,
     dismiss: () -> Unit,
+    onShown: () -> Unit = {},
     content: @Composable (onBack: () -> Unit) -> Unit,
 ) {
-    if (rememberWindowSize() == WindowSize.Large) {
-        DialogHolder(
-            focusRequester = focusRequester,
-            dismiss = dismiss,
-            content = content,
-        )
-    } else {
-        SwipeableHolder(
-            swipeableViewManager = swipeableViewManager,
-            focusRequester = focusRequester,
-            dismiss = dismiss,
-            content = content,
-        )
+    when (OverlayAdaptiveMode.current()) {
+        OverlayAdaptiveMode.Dialog -> {
+            DialogHolder(
+                dismiss = dismiss,
+                content = content,
+                onShown = onShown,
+            )
+        }
+        OverlayAdaptiveMode.Swipeable -> {
+            SwipeableHolder(
+                swipeableViewManager = swipeableViewManager,
+                onShown = onShown,
+                dismiss = dismiss,
+                content = content,
+            )
+        }
     }
 }
 
 @Composable
 private fun DialogHolder(
-    focusRequester: FocusRequester,
     dismiss: () -> Unit,
+    onShown: () -> Unit,
     content: @Composable (onBack: () -> Unit) -> Unit,
 ) {
-    LaunchInit { focusRequester.requestFocus() }
+    LaunchInit { onShown() }
     Dialog(
         onDismissRequest = dismiss,
         properties = DialogProperties(
@@ -81,8 +85,8 @@ private fun DialogHolder(
 
 @Composable
 private fun SwipeableHolder(
+    onShown: () -> Unit,
     swipeableViewManager: SwipeableViewManager,
-    focusRequester: FocusRequester,
     dismiss: () -> Unit,
     content: @Composable (onBack: () -> Unit) -> Unit,
 ) {
@@ -98,13 +102,13 @@ private fun SwipeableHolder(
         }
     }
 
-    LaunchInit {
-        swipeableViewManager.animateTo(
-            newState = BottomSheetStates.EXPANDED,
-            onExpanded = {
-                focusRequester.requestFocus()
-            }
-        )
+    LaunchedEffect(swipeableViewManager) {
+        if (swipeableViewManager.currentValue == BottomSheetStates.COLLAPSED) {
+            swipeableViewManager.animateTo(
+                newState = BottomSheetStates.EXPANDED,
+                onExpanded = onShown,
+            )
+        }
     }
 
     BoxWithConstraints(
@@ -134,6 +138,7 @@ private fun SwipeableHolder(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(SoulSearchingColorTheme.colorScheme.background)
+                    .statusBarsPadding()
             ) {
                 content(swipeableViewManager::closeIfPossible)
             }

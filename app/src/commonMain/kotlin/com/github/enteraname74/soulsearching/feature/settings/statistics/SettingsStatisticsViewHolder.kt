@@ -1,17 +1,23 @@
 package com.github.enteraname74.soulsearching.feature.settings.statistics
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewModelScope
 import androidx.paging.map
 import com.github.enteraname74.soulsearching.domain.model.statistics.Period
 import com.github.enteraname74.soulsearching.domain.model.statistics.PeriodPagedStatistics
 import com.github.enteraname74.soulsearching.domain.repository.ListeningStatisticsRepository
+import com.github.enteraname74.soulsearching.feature.settings.statistics.composable.ListStatisticsOverlay
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.ListStatistics
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.PeriodGeneralUiStatistics
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.PeriodType
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.toStatisticsUiElement
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.toStatisticsUiListenedElement
 import com.github.enteraname74.soulsearching.feature.settings.statistics.model.toStatisticsUiMostSongsElement
+import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManager
+import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveState
+import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveView
 import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -24,6 +30,8 @@ import kotlinx.coroutines.launch
 class SettingsStatisticsViewHolder(
     private val listeningStatisticsRepository: ListeningStatisticsRepository,
 ) : SoulViewModelHolderV2<SettingsStatisticsNavScope, SettingsStatisticsState>() {
+    val swipeableViewManager: SwipeableViewManager = SwipeableViewManager()
+
     private val selectedMusicsChoiceType: MutableStateFlow<ListStatistics.Choices.Type.Musics> =
         MutableStateFlow(ListStatistics.Choices.Type.Musics.MostPlays)
 
@@ -41,6 +49,8 @@ class SettingsStatisticsViewHolder(
             periodGeneralUiStatistics = null,
             focusedListStatistics = ListStatistics.Type.Musics,
             onListStatisticsFocused = { updateState { copy(focusedListStatistics = it) } },
+            showFullListStatistics = ::showFullListStatistics,
+            overlayState = null,
         )
 
     private val selectedPeriod: MutableStateFlow<Period> = MutableStateFlow(Period.All)
@@ -100,7 +110,7 @@ class SettingsStatisticsViewHolder(
         }
     }
 
-    fun onNewPeriodType(type: PeriodType) {
+    private fun onNewPeriodType(type: PeriodType) {
         viewModelScope.launch {
             val newSelectedPeriod = when (type) {
                 PeriodType.All -> Period.All
@@ -111,11 +121,35 @@ class SettingsStatisticsViewHolder(
         }
     }
 
-    fun setNewPeriod(period: Period) {
+    private fun setNewPeriod(period: Period) {
         selectedPeriod.value = period
         updateState {
             copy(
                 selectedPeriod = period,
+            )
+        }
+    }
+
+    private fun showFullListStatistics(
+        listStatistics: ListStatistics,
+    ) {
+        updateState {
+            copy(
+                overlayState = object : OverlayAdaptiveState {
+                    override val content: @Composable (() -> Unit) = {
+                        OverlayAdaptiveView(
+                            swipeableViewManager = swipeableViewManager,
+                            dismiss = { updateState { copy(overlayState = null) } },
+                        ) { onBack ->
+                            ListStatisticsOverlay(
+                                modifier = Modifier
+                                    .fillMaxWidth(),
+                                listStatistics = listStatistics,
+                                close = onBack,
+                            )
+                        }
+                    }
+                }
             )
         }
     }

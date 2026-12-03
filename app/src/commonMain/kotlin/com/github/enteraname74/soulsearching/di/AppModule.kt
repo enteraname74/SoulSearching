@@ -7,8 +7,6 @@ import com.github.enteraname74.soulsearching.feature.editableelement.domain.Cove
 import com.github.enteraname74.soulsearching.feature.multiselection.MultiSelectionManager
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerMusicListViewManager
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
-import com.github.enteraname74.soulsearching.feature.search.all.SearchAllViewManager
-import com.github.enteraname74.soulsearching.feature.search.musics.PlaylistSearchViewManager
 import com.github.enteraname74.soulsearching.feature.settings.managemusics.addmusics.domain.AddNewsSongsStepManager
 import com.github.enteraname74.soulsearching.feature.tabmanager.TabManager
 import com.github.enteraname74.soulsearching.shareddi.mainModule
@@ -27,9 +25,6 @@ val appModule: Module = module {
         delegateModule,
     )
     singleOf(::PlayerViewManager)
-    singleOf(::SearchAllViewManager)
-    // We need it to be a factory as we want a proper instance for each playlist detail view.
-    factoryOf(::PlaylistSearchViewManager)
     singleOf(::LoadingManager)
     singleOf(::TabManager)
     singleOf(::PlayerMusicListViewManager)

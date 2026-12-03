@@ -239,6 +239,11 @@
     <string name="statistics_text">Dinlemelerinizle ilgili istatistikler</string>
     <string name="most_played_songs">En çok çalınan şarkılar (çalma sayısı)</string>
     <string name="most_listened_songs">En çok çalınan şarkılar (dinleme süresi)</string>
+    <string name="time_listened">Dinleme süresi</string>
+    <string name="most_plays">En çok çalınan</string>
+    <string name="most_songs">En çok şarkı</string>
+    <string name="most_played_song">En çok çalınan şarkı</string>
+    <string name="most_listened_song">En çok dinlenen şarkı</string>
     <string name="listening_time">Toplam dinleme süresi</string>
     <string name="no_data_on_this_period">Bu döneme ait veri yok</string>
     <string name="most_played_albums">En çok çalınan albümler</string>
@@ -418,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">Çalma listesine eklenecek şarkıları ara</string>
     <string name="add_to_playlist_empty_title">Şarkı yok</string>
     <string name="add_to_playlist_empty_text">Çalma listesine eklenecek şarkı bulunamadı</string>
+    <string name="music_already_in_playlist">Zaten eklendi</string>
+    <string name="element_already_in_collection">Zaten eklendi</string>
+    <string name="see_more">Daha fazla gör</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -557,6 +565,10 @@
     <plurals name="plays">
         <item quantity="one">%1$d kez çalındı</item>
         <item quantity="other">%1$d kez çalındı</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">kez çalındı</item>
+        <item quantity="other">kez çalındı</item>
     </plurals>
     <string name="selected_elements_zero">Seçili öğe yok</string>
     <plurals name="selected_elements">

@@ -239,6 +239,11 @@
     <string name="statistics_text">Estatísticas das suas reproduções</string>
     <string name="most_played_songs">Músicas mais tocadas (número de reproduções)</string>
     <string name="most_listened_songs">Músicas mais tocadas (tempo ouvido)</string>
+    <string name="time_listened">Tempo ouvido</string>
+    <string name="most_plays">Mais reproduções</string>
+    <string name="most_songs">Mais músicas</string>
+    <string name="most_played_song">Música mais tocada</string>
+    <string name="most_listened_song">Música mais ouvida</string>
     <string name="listening_time">Tempo total ouvido</string>
     <string name="no_data_on_this_period">Nenhum dado neste período</string>
     <string name="most_played_albums">Álbuns mais tocados</string>
@@ -418,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">Buscar músicas para adicionar à playlist</string>
     <string name="add_to_playlist_empty_title">Nenhuma música</string>
     <string name="add_to_playlist_empty_text">Nenhuma música encontrada para adicionar à playlist</string>
+    <string name="music_already_in_playlist">Já adicionada</string>
+    <string name="element_already_in_collection">Já adicionado</string>
+    <string name="see_more">Ver mais</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -560,6 +568,11 @@
         <item quantity="one">%1$d reprodução</item>
         <item quantity="many">%1$d reproduções</item>
         <item quantity="other">%1$d reproduções</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">reprodução</item>
+        <item quantity="many">reproduções</item>
+        <item quantity="other">reproduções</item>
     </plurals>
     <string name="selected_elements_zero">Nenhum item selecionado</string>
     <plurals name="selected_elements">
