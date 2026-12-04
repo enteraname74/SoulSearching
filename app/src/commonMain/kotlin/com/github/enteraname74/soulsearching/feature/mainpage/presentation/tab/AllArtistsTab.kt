@@ -12,6 +12,7 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
+import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllArtistsState
@@ -51,6 +52,8 @@ fun allArtistsTab(
             contentType = ALL_ARTISTS_CONTENT_TYPE,
             emptyTitle = CoreRes.string.empty_artists.toTextSpec(),
             emptyDescription = CoreRes.string.empty_artists_explanations.toTextSpec(),
+            // TODO SORT V2: Use specific sort list
+            sortOptions = SortType.Generic.ALL,
         ) { element ->
             BigPreviewComposable(
                 modifier = Modifier

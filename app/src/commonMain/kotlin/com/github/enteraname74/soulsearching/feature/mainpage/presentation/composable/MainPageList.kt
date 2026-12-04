@@ -40,13 +40,14 @@ private fun mainPageListPaddingValues(): PaddingValues =
     }
 
 @Composable
-fun <T> MainPageList(
+fun <T, S : SortType> MainPageList(
     list: List<T>,
     title: SoulTextSpec,
+    sortOptions: List<S>,
     rightComposable: @Composable () -> Unit = {},
-    setSortType: (SortType) -> Unit = {},
+    setSortType: (S) -> Unit = {},
     toggleSortDirection: () -> Unit = {},
-    sortType: SortType = SortType.DEFAULT,
+    sortType: S,
     sortDirection: SortDirection = SortDirection.DEFAULT,
     isUsingSort: Boolean = true,
     key: ((T) -> Any)?,
@@ -67,7 +68,8 @@ fun <T> MainPageList(
             sortType = sortType,
             sortDirection = sortDirection,
             rightComposable = rightComposable,
-            isUsingSort = isUsingSort
+            isUsingSort = isUsingSort,
+            sortOptions = sortOptions,
         )
         LazyVerticalGridCompat(
             modifier = Modifier.fillMaxWidth(),
@@ -113,13 +115,14 @@ fun <T> MainPageList(
 }
 
 @Composable
-fun <T : Any> MainPageListPaged(
+fun <T : Any, S : SortType> MainPageListPaged(
     list: LazyPagingItems<T>,
     title: SoulTextSpec,
+    sortOptions: List<S>,
     rightComposable: @Composable () -> Unit = {},
-    setSortType: (SortType) -> Unit = {},
+    setSortType: (S) -> Unit = {},
     toggleSortDirection: () -> Unit = {},
-    sortType: SortType = SortType.DEFAULT,
+    sortType: S,
     sortDirection: SortDirection = SortDirection.DEFAULT,
     isUsingSort: Boolean = true,
     key: ((T?) -> Any?)?,
@@ -140,7 +143,8 @@ fun <T : Any> MainPageListPaged(
             sortType = sortType,
             sortDirection = sortDirection,
             rightComposable = rightComposable,
-            isUsingSort = isUsingSort
+            isUsingSort = isUsingSort,
+            sortOptions = sortOptions,
         )
         LazyVerticalGridCompat(
             modifier = Modifier.fillMaxWidth(),

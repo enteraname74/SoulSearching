@@ -1,8 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab
 
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -11,8 +8,15 @@ import com.github.enteraname74.soulsearching.composables.BigPreviewComposable
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulIconButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.create_playlist_button
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_playlists
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_playlists_explanations
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_add
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlists
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
+import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllPlaylistsState
@@ -59,6 +63,8 @@ fun allPlaylistsTab(
                 contentType = ALL_PLAYLISTS_CONTENT_TYPE,
                 emptyTitle = CoreRes.string.empty_playlists.toTextSpec(),
                 emptyDescription = CoreRes.string.empty_playlists_explanations.toTextSpec(),
+                // TODO SORT V2: Use specific sort list
+                sortOptions = SortType.Generic.ALL,
             ) { element ->
                 BigPreviewComposable(
                     modifier = Modifier

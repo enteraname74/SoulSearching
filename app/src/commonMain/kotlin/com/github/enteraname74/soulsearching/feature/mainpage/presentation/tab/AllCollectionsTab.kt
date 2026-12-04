@@ -13,6 +13,7 @@ import com.github.enteraname74.soulsearching.coreui.button.SoulIconButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_add
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
+import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllCollectionsState
@@ -55,6 +56,8 @@ fun allCollectionsTab(
             contentType = ALL_COLLECTIONS_CONTENT_TYPE,
             emptyTitle = CoreRes.string.empty_collections.toTextSpec(),
             emptyDescription = CoreRes.string.empty_collections_explanations.toTextSpec(),
+            // TODO SORT V2: Use specific sort list
+            sortOptions = SortType.Generic.ALL,
         ) { collection ->
             BigPreviewComposable(
                 modifier = Modifier.animateItem(),

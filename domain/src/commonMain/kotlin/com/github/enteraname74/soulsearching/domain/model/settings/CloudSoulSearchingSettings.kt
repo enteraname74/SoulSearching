@@ -10,11 +10,11 @@ import kotlinx.serialization.Serializable
 data class CloudSoulSearchingSettings(
     val updatedAtMillis: Long,
     val isMusicFileModificationOn: Boolean,
-    val musicSortSetup: SortSetup,
-    val albumSortSetup: SortSetup,
-    val artistSortSetup: SortSetup,
-    val playlistSortSetup: SortSetup,
-    val collectionSortSetup: SortSetup,
+    val musicSortSetup: SortSetup<SortType.Music>,
+    val albumSortSetup: SortSetup<SortType.Generic>,
+    val artistSortSetup: SortSetup<SortType.Generic>,
+    val playlistSortSetup: SortSetup<SortType.Generic>,
+    val collectionSortSetup: SortSetup<SortType.Generic>,
     val playerSettings: PlayerSettings,
     val colorTheme: ColorTheme,
     val mainPage: MainPage,
@@ -22,7 +22,7 @@ data class CloudSoulSearchingSettings(
     val album: Album,
 ) {
     @Serializable
-    data class SortSetup(val type: SortType, val direction: SortDirection)
+    data class SortSetup<T : SortType>(val type: T, val direction: SortDirection)
 
     @OptIn(ExperimentalSerializationApi::class)
     @Serializable
@@ -114,7 +114,7 @@ fun SoulSearchingSettings.toCloud(): CloudSoulSearchingSettings = CloudSoulSearc
     album = CloudSoulSearchingSettings.Album(album.shouldShowTrackPositionInAlbumView),
 )
 
-private fun SoulSearchingSettings.SortSetup.toCloud() = CloudSoulSearchingSettings.SortSetup(type, direction)
+private fun <T : SortType> SoulSearchingSettings.SortSetup<T>.toCloud() = CloudSoulSearchingSettings.SortSetup(type, direction)
 
 fun SoulSearchingSettings.withCloud(settings: CloudSoulSearchingSettings): SoulSearchingSettings = copy(
     updatedAtMillis = settings.updatedAtMillis,
@@ -158,4 +158,4 @@ fun SoulSearchingSettings.withCloud(settings: CloudSoulSearchingSettings): SoulS
     album = album.copy(shouldShowTrackPositionInAlbumView = settings.album.shouldShowTrackPositionInAlbumView),
 )
 
-private fun CloudSoulSearchingSettings.SortSetup.toLocal() = SoulSearchingSettings.SortSetup(type, direction)
+private fun <T : SortType> CloudSoulSearchingSettings.SortSetup<T>.toLocal() = SoulSearchingSettings.SortSetup(type, direction)

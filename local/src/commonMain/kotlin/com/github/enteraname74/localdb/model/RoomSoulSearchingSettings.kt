@@ -36,16 +36,43 @@ data class RoomSoulSearchingSettings(
     }
 
     fun toDomain(): SoulSearchingSettings = SoulSearchingSettings(
-        updatedAtMillis, hasMusicsBeenFetched, isMusicFileModificationOn, musicSort.toDomain(), albumSort.toDomain(),
-        artistSort.toDomain(), playlistSort.toDomain(), collectionSort.toDomain(), player.toDomain(),
-        colorTheme.toDomain(), mainPage.toDomain(), cover.toDomain(), desktop.toDomain(),
-        release.toDomain(), album.toDomain(),
+        updatedAtMillis = updatedAtMillis,
+        hasMusicsBeenFetched = hasMusicsBeenFetched,
+        isMusicFileModificationOn = isMusicFileModificationOn,
+        musicSortSetup = SoulSearchingSettings.SortSetup(
+            type = musicSort.type as? SortType.Music ?: SortType.DEFAULT,
+            direction = musicSort.direction,
+        ),
+        albumSortSetup = SoulSearchingSettings.SortSetup(
+            type = albumSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            direction = albumSort.direction,
+        ),
+        artistSortSetup = SoulSearchingSettings.SortSetup(
+            type = artistSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            direction = artistSort.direction,
+        ),
+        playlistSortSetup = SoulSearchingSettings.SortSetup(
+            type = playlistSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            direction = playlistSort.direction,
+        ),
+        collectionSortSetup = SoulSearchingSettings.SortSetup(
+            type = collectionSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            direction = collectionSort.direction,
+        ),
+        playerSettings = player.toDomain(),
+        colorTheme = colorTheme.toDomain(),
+        mainPage = mainPage.toDomain(),
+        cover = cover.toDomain(),
+        desktop = desktop.toDomain(),
+        release = release.toDomain(),
+        album = album.toDomain(),
     )
 }
 
-data class RoomSortSetup(val type: SortType = SortType.DEFAULT, val direction: SortDirection = SortDirection.DEFAULT) {
-    fun toDomain(): SoulSearchingSettings.SortSetup = SoulSearchingSettings.SortSetup(type, direction)
-}
+data class RoomSortSetup(
+    val type: SortType = SortType.DEFAULT,
+    val direction: SortDirection = SortDirection.DEFAULT,
+)
 
 data class RoomPlayerSettings(
     val isPlayerSwipeEnabled: Boolean = true,

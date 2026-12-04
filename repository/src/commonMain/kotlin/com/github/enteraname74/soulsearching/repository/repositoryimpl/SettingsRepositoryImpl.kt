@@ -68,7 +68,7 @@ class SettingsRepositoryImpl(
         update(shared = true) { it.copy(isMusicFileModificationOn = value) }
     }
 
-    override suspend fun setMusicSortType(value: SortType) {
+    override suspend fun setMusicSortType(value: SortType.Music) {
         update(shared = true) { it.copy(musicSortSetup = it.musicSortSetup.copy(type = value)) }
     }
 
@@ -82,7 +82,7 @@ class SettingsRepositoryImpl(
         }
     }
 
-    override suspend fun setAlbumSortType(value: SortType) {
+    override suspend fun setAlbumSortType(value: SortType.Generic) {
         update(shared = true) { it.copy(albumSortSetup = it.albumSortSetup.copy(type = value)) }
     }
 
@@ -96,7 +96,7 @@ class SettingsRepositoryImpl(
         }
     }
 
-    override suspend fun setArtistSortType(value: SortType) {
+    override suspend fun setArtistSortType(value: SortType.Generic) {
         update(shared = true) { it.copy(artistSortSetup = it.artistSortSetup.copy(type = value)) }
     }
 
@@ -110,7 +110,7 @@ class SettingsRepositoryImpl(
         }
     }
 
-    override suspend fun setPlaylistSortType(value: SortType) {
+    override suspend fun setPlaylistSortType(value: SortType.Generic) {
         update(shared = true) {
             it.copy(
                 playlistSortSetup = it.playlistSortSetup.copy(
@@ -130,7 +130,7 @@ class SettingsRepositoryImpl(
         }
     }
 
-    override suspend fun setCollectionSortType(value: SortType) {
+    override suspend fun setCollectionSortType(value: SortType.Generic) {
         update(shared = true) {
             it.copy(
                 collectionSortSetup = it.collectionSortSetup.copy(

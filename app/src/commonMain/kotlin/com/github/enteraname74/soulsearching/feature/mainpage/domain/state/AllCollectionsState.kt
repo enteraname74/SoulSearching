@@ -9,6 +9,6 @@ import kotlinx.coroutines.flow.flowOf
 
 data class AllCollectionsState(
     val collections: Flow<PagingData<CollectionPreview>> = flowOf(),
-    val sortType: SortType = SortType.DEFAULT,
+    val sortType: SortType.Generic = SortType.DEFAULT,
     val sortDirection: SortDirection = SortDirection.DEFAULT,
 )

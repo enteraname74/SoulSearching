@@ -86,6 +86,7 @@
     <string name="search_for_musics">Rechercher une musique</string>
     <string name="search_all">Rechercher une musique, un album, un artiste, une playlist…</string>
     <string name="sort_by_added_date">Date d'ajout</string>
+    <string name="sort_by_modified_date">Date de modification</string>
     <string name="sort_by_most_listened">Nombre d'écoutes</string>
     <string name="sort_by_name">Alphabétique</string>
     <string name="remove_from_quick_access">Retirer des accès rapides</string>

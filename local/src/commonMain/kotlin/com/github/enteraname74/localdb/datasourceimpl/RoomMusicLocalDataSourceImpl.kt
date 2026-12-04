@@ -174,17 +174,19 @@ internal class RoomMusicLocalDataSourceImpl(
             when (direction) {
                 SortDirection.ASC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameAsc()
-                        SortType.ADDED_DATE -> getAllByDateAsc()
-                        SortType.NB_PLAYED -> getAllByNbPlayedAsc()
+                        SortType.Generic.AddedDate -> getAllByDateAsc()
+                        SortType.Generic.Name -> getAllByNameAsc()
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedAsc()
+                        SortType.Music.ModifiedDate -> TODO()
                     }
                 }
 
                 SortDirection.DESC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameDesc()
-                        SortType.ADDED_DATE -> getAllByDateDesc()
-                        SortType.NB_PLAYED -> getAllByNbPlayedDesc()
+                        SortType.Generic.AddedDate -> getAllByDateDesc()
+                        SortType.Generic.Name -> getAllByNameDesc()
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedDesc()
+                        SortType.Music.ModifiedDate -> TODO()
                     }
                 }
             }
@@ -202,17 +204,19 @@ internal class RoomMusicLocalDataSourceImpl(
             when (direction) {
                 SortDirection.ASC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameAsc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateAsc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Music.ModifiedDate -> TODO()
                     }
                 }
 
                 SortDirection.DESC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameDesc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateDesc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Music.ModifiedDate -> TODO()
                     }
                 }
             }
@@ -240,17 +244,19 @@ internal class RoomMusicLocalDataSourceImpl(
                         when (sortDirection) {
                             SortDirection.ASC -> {
                                 when (sortType) {
-                                    SortType.NAME -> appDatabase.musicDao.getAllPagedByNameAsc()
-                                    SortType.ADDED_DATE -> appDatabase.musicDao.getAllPagedByDateAsc()
-                                    SortType.NB_PLAYED -> appDatabase.musicDao.getAllPagedByNbPlayedAsc()
+                                    SortType.Generic.AddedDate -> appDatabase.musicDao.getAllPagedByDateAsc()
+                                    SortType.Generic.Name -> appDatabase.musicDao.getAllPagedByNameAsc()
+                                    SortType.Generic.NbPlayed -> appDatabase.musicDao.getAllPagedByNbPlayedAsc()
+                                    SortType.Music.ModifiedDate -> TODO()
                                 }
                             }
 
                             SortDirection.DESC -> {
                                 when (sortType) {
-                                    SortType.NAME -> appDatabase.musicDao.getAllPagedByNameDesc()
-                                    SortType.ADDED_DATE -> appDatabase.musicDao.getAllPagedByDateDesc()
-                                    SortType.NB_PLAYED -> appDatabase.musicDao.getAllPagedByNbPlayedDesc()
+                                    SortType.Generic.AddedDate -> appDatabase.musicDao.getAllPagedByDateDesc()
+                                    SortType.Generic.Name -> appDatabase.musicDao.getAllPagedByNameDesc()
+                                    SortType.Generic.NbPlayed -> appDatabase.musicDao.getAllPagedByNbPlayedDesc()
+                                    SortType.Music.ModifiedDate -> TODO()
                                 }
                             }
                         }

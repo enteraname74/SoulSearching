@@ -1,10 +1,10 @@
 package com.github.enteraname74.localdb.datasourceimpl
 
 import androidx.paging.Pager
-import androidx.room3.withWriteTransaction
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import androidx.room3.withWriteTransaction
 import com.github.enteraname74.localdb.AppDatabase
 import com.github.enteraname74.localdb.model.collection.RoomCollectionAlbum
 import com.github.enteraname74.localdb.model.collection.RoomCollectionArtist
@@ -14,19 +14,19 @@ import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.domain.model.Collection
 import com.github.enteraname74.soulsearching.domain.model.CollectionElementPreview
 import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
-import com.github.enteraname74.soulsearching.domain.model.CollectionWithMusics
 import com.github.enteraname74.soulsearching.domain.model.CollectionSyncData
+import com.github.enteraname74.soulsearching.domain.model.CollectionWithMusics
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.repository.datasource.collection.CollectionLocalDataSource
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.combine
 import kotlin.math.max
 import kotlin.uuid.Uuid
 
@@ -37,28 +37,28 @@ internal class RoomCollectionLocalDataSourceImpl(
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun getAllPaged(): Flow<PagingData<CollectionPreview>> =
         settingsRepository.observeSettings().flatMapLatest { settings ->
-                val sortDirection = settings.collectionSortSetup.direction
-                val sortType = settings.collectionSortSetup.type
-                Pager(
-                    config = PagingConfig(
-                        pageSize = PagingUtils.PAGE_SIZE,
-                        enablePlaceholders = false,
-                    ),
-                    pagingSourceFactory = {
-                        when (sortDirection) {
-                            SortDirection.ASC -> when (sortType) {
-                                SortType.NAME -> appDatabase.collectionDao.getAllPagedByNameAsc()
-                                SortType.ADDED_DATE -> appDatabase.collectionDao.getAllPagedByDateAsc()
-                                SortType.NB_PLAYED -> appDatabase.collectionDao.getAllPagedByNbPlayedAsc()
-                            }
-                            SortDirection.DESC -> when (sortType) {
-                                SortType.NAME -> appDatabase.collectionDao.getAllPagedByNameDesc()
-                                SortType.ADDED_DATE -> appDatabase.collectionDao.getAllPagedByDateDesc()
-                                SortType.NB_PLAYED -> appDatabase.collectionDao.getAllPagedByNbPlayedDesc()
-                            }
+            val sortDirection = settings.collectionSortSetup.direction
+            val sortType = settings.collectionSortSetup.type
+            Pager(
+                config = PagingConfig(
+                    pageSize = PagingUtils.PAGE_SIZE,
+                    enablePlaceholders = false,
+                ),
+                pagingSourceFactory = {
+                    when (sortDirection) {
+                        SortDirection.ASC -> when (sortType) {
+                            SortType.Generic.AddedDate -> appDatabase.collectionDao.getAllPagedByDateAsc()
+                            SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameAsc()
+                            SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedAsc()
                         }
-                    },
-                ).flow.map { pagingData -> pagingData.map { it.toCollectionPreview() } }
+                        SortDirection.DESC -> when (sortType) {
+                            SortType.Generic.AddedDate -> appDatabase.collectionDao.getAllPagedByDateDesc()
+                            SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameDesc()
+                            SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedDesc()
+                        }
+                    }
+                },
+            ).flow.map { pagingData -> pagingData.map { it.toCollectionPreview() } }
         }
 
     override fun getAll(): Flow<List<CollectionPreview>> =

@@ -17,6 +17,7 @@ import com.github.enteraname74.soulsearching.coreui.button.SoulSegmentedIconButt
 import com.github.enteraname74.soulsearching.coreui.button.SoulSegmentedTextButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_info_filled
+import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllMusicFoldersState
@@ -53,6 +54,8 @@ fun allMusicFoldersTab(
             isUsingSort = false,
             emptyTitle = CoreRes.string.empty_folders.toTextSpec(),
             emptyDescription = CoreRes.string.empty_folders_explanations.toTextSpec(),
+            sortOptions = SortType.Generic.ALL,
+            sortType = SortType.DEFAULT,
         ) { element ->
             BigPreviewComposable(
                 modifier = Modifier

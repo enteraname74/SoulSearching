@@ -19,13 +19,14 @@ import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 
 @Composable
-fun SubMenuComposable(
+fun <T : SortType> SubMenuComposable(
     modifier: Modifier = Modifier,
     title: SoulTextSpec,
-    setSortType: (SortType) -> Unit,
+    sortOptions: List<T>,
+    setSortType: (T) -> Unit,
     toggleSortDirection: () -> Unit,
     rightComposable: @Composable (() -> Unit) = {},
-    sortType: SortType,
+    sortType: T,
     sortDirection: SortDirection,
     isUsingSort: Boolean = true,
 ) {
@@ -71,6 +72,7 @@ fun SubMenuComposable(
         ) {
             if (isUsingSort) {
                 SortOptionsComposable(
+                    options = sortOptions,
                     setSortType = setSortType,
                     toggleSortDirection = toggleSortDirection,
                     sortDirection = sortDirection,

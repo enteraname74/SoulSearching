@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.composables.BigPreviewComposable
+import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import com.github.enteraname74.soulsearching.feature.multiselection.SelectionMode
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
@@ -48,6 +49,8 @@ fun allAlbumsTab(
             contentType = ALL_ALBUMS_CONTENT_TYPE,
             emptyTitle = CoreRes.string.empty_albums.toTextSpec(),
             emptyDescription = CoreRes.string.empty_albums_explanations.toTextSpec(),
+            // TODO SORT V2: Use specific sort list
+            sortOptions = SortType.Generic.ALL,
         ) { element ->
             BigPreviewComposable(
                 modifier = Modifier

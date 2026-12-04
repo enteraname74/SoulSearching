@@ -5,6 +5,11 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
 import androidx.room3.withWriteTransaction
+import com.github.enteraname74.localdb.AppDatabase
+import com.github.enteraname74.localdb.model.toArtist
+import com.github.enteraname74.localdb.model.toArtistWithMusics
+import com.github.enteraname74.localdb.model.toRoomArtist
+import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.domain.model.Artist
 import com.github.enteraname74.soulsearching.domain.model.ArtistPreview
 import com.github.enteraname74.soulsearching.domain.model.ArtistWithMusics
@@ -12,11 +17,6 @@ import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
-import com.github.enteraname74.localdb.AppDatabase
-import com.github.enteraname74.localdb.model.toArtist
-import com.github.enteraname74.localdb.model.toArtistWithMusics
-import com.github.enteraname74.localdb.model.toRoomArtist
-import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.repository.datasource.ArtistDataSource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -111,35 +111,35 @@ internal class RoomArtistDataSourceImpl(
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun getAllPaged(): Flow<PagingData<ArtistPreview>> =
         settingsRepository.observeSettings().flatMapLatest { settings ->
-                val sortDirection = settings.artistSortSetup.direction
-                val sortType = settings.artistSortSetup.type
+            val sortDirection = settings.artistSortSetup.direction
+            val sortType = settings.artistSortSetup.type
 
-                Pager(
-                    config = PagingConfig(
-                        pageSize = PagingUtils.PAGE_SIZE,
-                        enablePlaceholders = false,
-                    ),
-                    pagingSourceFactory = {
-                        when (sortDirection) {
-                            SortDirection.ASC -> {
-                                when (sortType) {
-                                    SortType.NAME -> appDatabase.artistDao.getAllPagedByNameAsc()
-                                    SortType.ADDED_DATE -> appDatabase.artistDao.getAllPagedByDateAsc()
-                                    SortType.NB_PLAYED -> appDatabase.artistDao.getAllPagedByNbPlayedAsc()
-                                }
+            Pager(
+                config = PagingConfig(
+                    pageSize = PagingUtils.PAGE_SIZE,
+                    enablePlaceholders = false,
+                ),
+                pagingSourceFactory = {
+                    when (sortDirection) {
+                        SortDirection.ASC -> {
+                            when (sortType) {
+                                SortType.Generic.AddedDate -> appDatabase.artistDao.getAllPagedByDateAsc()
+                                SortType.Generic.Name -> appDatabase.artistDao.getAllPagedByNameAsc()
+                                SortType.Generic.NbPlayed -> appDatabase.artistDao.getAllPagedByNbPlayedAsc()
                             }
-                            SortDirection.DESC -> {
-                                when (sortType) {
-                                    SortType.NAME -> appDatabase.artistDao.getAllPagedByNameDesc()
-                                    SortType.ADDED_DATE -> appDatabase.artistDao.getAllPagedByDateDesc()
-                                    SortType.NB_PLAYED -> appDatabase.artistDao.getAllPagedByNbPlayedDesc()
-                                }
+                        }
+                        SortDirection.DESC -> {
+                            when (sortType) {
+                                SortType.Generic.AddedDate -> appDatabase.artistDao.getAllPagedByDateDesc()
+                                SortType.Generic.Name -> appDatabase.artistDao.getAllPagedByNameDesc()
+                                SortType.Generic.NbPlayed -> appDatabase.artistDao.getAllPagedByNbPlayedDesc()
                             }
                         }
                     }
-                ).flow.map { pagingData ->
-                    pagingData.map { it.toArtistPreview() }
                 }
+            ).flow.map { pagingData ->
+                pagingData.map { it.toArtistPreview() }
+            }
         }
 
     override suspend fun getAll(page: Int, pageSize: Int): List<ArtistPreview> {
@@ -154,17 +154,17 @@ internal class RoomArtistDataSourceImpl(
             when (direction) {
                 SortDirection.ASC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameAsc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateAsc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
                     }
                 }
 
                 SortDirection.DESC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameDesc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateDesc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
                     }
                 }
             }

@@ -1,9 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable
 
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -17,27 +13,36 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import com.github.enteraname74.soulsearching.domain.model.SortDirection
-import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulButtonColors
 import com.github.enteraname74.soulsearching.coreui.button.SoulButtonDefaults
 import com.github.enteraname74.soulsearching.coreui.button.SoulSegmentedButton
 import com.github.enteraname74.soulsearching.coreui.button.SoulSegmentedIconButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_edit_filled
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_north
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_pin_filled
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_schedule
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_sort_by_alpha
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_south
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.sort_by_added_date
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.sort_by_modified_date
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.sort_by_most_listened
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.sort_by_name
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.domain.model.SortDirection
+import com.github.enteraname74.soulsearching.domain.model.SortType
 import org.jetbrains.compose.resources.DrawableResource
 
 @Composable
-fun SortOptionsComposable(
-    setSortType: (SortType) -> Unit,
+fun <T : SortType> SortOptionsComposable(
+    options: List<T>,
+    setSortType: (T) -> Unit,
     toggleSortDirection: () -> Unit,
-    sortType: SortType,
+    sortType: T,
     sortDirection: SortDirection,
     colors: SoulButtonColors = SoulButtonDefaults.secondaryColors()
 ) {
@@ -69,7 +74,7 @@ fun SortOptionsComposable(
             containerColor = colors.containerColor,
             onDismissRequest = { isExpanded = false },
         ) {
-            SortType.entries.forEach { type ->
+            options.forEach { type ->
                 SortTypeItem(
                     sortType = type,
                     contentColor = colors.contentColor,
@@ -111,18 +116,20 @@ private fun SortTypeItem(
 
 private fun SortType.icon(): DrawableResource =
     when (this) {
-        SortType.NAME -> CoreRes.drawable.ic_sort_by_alpha
-        SortType.ADDED_DATE -> CoreRes.drawable.ic_schedule
-        SortType.NB_PLAYED -> CoreRes.drawable.ic_pin_filled
+        SortType.Generic.AddedDate -> CoreRes.drawable.ic_schedule
+        SortType.Generic.Name -> CoreRes.drawable.ic_sort_by_alpha
+        SortType.Generic.NbPlayed -> CoreRes.drawable.ic_pin_filled
+        SortType.Music.ModifiedDate -> CoreRes.drawable.ic_edit_filled
     }
 
 @Composable
 private fun SortType.title(): SoulTextSpec =
     when (this) {
-        SortType.NAME -> CoreRes.string.sort_by_name.toTextSpec()
-        SortType.ADDED_DATE -> CoreRes.string.sort_by_added_date.toTextSpec()
-        SortType.NB_PLAYED -> CoreRes.string.sort_by_most_listened.toTextSpec()
-    }
+        SortType.Generic.AddedDate -> CoreRes.string.sort_by_added_date
+        SortType.Generic.Name -> CoreRes.string.sort_by_name
+        SortType.Generic.NbPlayed -> CoreRes.string.sort_by_most_listened
+        SortType.Music.ModifiedDate -> CoreRes.string.sort_by_modified_date
+    }.toTextSpec()
 
 private fun SortDirection.icon(): DrawableResource =
     when (this) {

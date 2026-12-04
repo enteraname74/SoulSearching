@@ -12,6 +12,6 @@ import kotlinx.coroutines.flow.flowOf
  */
 data class AllAlbumsState(
     val albums: Flow<PagingData<AlbumPreview>> = flowOf(),
-    var sortType: SortType = SortType.DEFAULT,
+    var sortType: SortType.Generic = SortType.DEFAULT,
     var sortDirection: SortDirection = SortDirection.DEFAULT,
 )
