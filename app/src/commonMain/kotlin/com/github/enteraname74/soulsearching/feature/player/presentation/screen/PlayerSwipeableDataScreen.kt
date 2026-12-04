@@ -63,9 +63,9 @@ fun BoxScope.PlayerSwipeableDataScreen(
 
     val animatedBackgroundColor =
         if (playerViewManager.targetValue == BottomSheetStates.EXPANDED) {
-            SoulSearchingColorTheme.colorScheme.primary
+            SoulSearchingColorTheme.colorScheme.background
         } else {
-            SoulSearchingColorTheme.colorScheme.secondary
+            SoulSearchingColorTheme.colorScheme.surface
         }.animated(label = PlayerUiUtils.PLAYER_BACKGROUND_COLOR_LABEL)
 
     BoxWithConstraints(

@@ -247,6 +247,11 @@
     <string name="statistics_text">Statistics about your plays</string>
     <string name="most_played_songs">Most played songs (number of plays)</string>
     <string name="most_listened_songs">Most played songs (time listened)</string>
+    <string name="time_listened">Time listened</string>
+    <string name="most_plays">Most plays</string>
+    <string name="most_songs">Most songs</string>
+    <string name="most_played_song">Most played song</string>
+    <string name="most_listened_song">Most listened song</string>
     <string name="listening_time">Total time listened</string>
     <string name="no_data_on_this_period">No data on this period</string>
     <string name="most_played_albums">Most played albums</string>
@@ -325,6 +330,7 @@
     <string name="element_detail_edit">Edit</string>
     <string name="element_detail_play">Play</string>
     <string name="element_detail_shuffle">Shuffle</string>
+    <string name="element_detail_add_to_playlist">Add</string>
     <string name="element_detail_titles">Title</string>
     <string name="and">and</string>
     <string name="continue_played_list_title">Resume where you left off</string>
@@ -410,6 +416,14 @@
     <string name="statistics_all_period_label">All periods</string>
     <string name="statistics_year_period_label">By year</string>
     <string name="statistics_month_period_label">By month</string>
+    <string name="statistics_listening_time_label">Listening time</string>
+    <string name="statistics_songs_played_label">Songs played</string>
+    <string name="statistics_unique_songs_label">Unique songs</string>
+    <string name="statistics_unique_artists_label">Unique artists</string>
+    <string name="statistics_listening_time_subtitle">Across every song played</string>
+    <string name="statistics_songs_played_subtitle">Every play counted</string>
+    <string name="statistics_unique_songs_subtitle">Different songs heard</string>
+    <string name="statistics_unique_artists_subtitle">Different artists heard</string>
     <string name="playback_error_player_error">Cannot play selected song</string>
     <string name="simple_cover_type">Simple</string>
     <string name="grid_cover_type">Grid</string>
@@ -418,6 +432,8 @@
     <string name="add_to_playlist_empty_title">No songs</string>
     <string name="add_to_playlist_empty_text">No songs to add to the playlist found</string>
     <string name="music_already_in_playlist">Already added</string>
+    <string name="element_already_in_collection">Already added</string>
+    <string name="see_more">See more</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -495,6 +511,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Fetching listening statistics from cloud</string>
     <string name="cloud_sync_notification_text_uploading_stats">Uploading listening statistics to cloud</string>
     <string name="cloud_sync_notification_unknown_error">Unknown error</string>
+    <string name="search">Search</string>
+    <string name="all">All</string>
 
     <!-- userType(type) -->
     <string name="user_type_user">User</string>
@@ -531,6 +549,11 @@
 
     <!-- duration(duration): e.g. "2 hours and 3 minutes" -->
     <string name="duration_format">%1$s and %2$s</string>
+    <!-- compactDuration(duration): abbreviated units, e.g. "1 h 32 min" -->
+    <string name="duration_compact_format">%1$s %2$s</string>
+    <string name="duration_compact_hours">%1$d h</string>
+    <string name="duration_compact_minutes">%1$d min</string>
+    <string name="duration_compact_seconds">%1$d s</string>
     <!-- period(period) for Period.Month: "<month> <year>" -->
     <string name="period_month_format">%1$s %2$d</string>
 
@@ -550,6 +573,10 @@
     <plurals name="plays">
         <item quantity="one">%1$d play</item>
         <item quantity="other">%1$d plays</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">play</item>
+        <item quantity="other">plays</item>
     </plurals>
     <string name="selected_elements_zero">No selected elements</string>
     <plurals name="selected_elements">

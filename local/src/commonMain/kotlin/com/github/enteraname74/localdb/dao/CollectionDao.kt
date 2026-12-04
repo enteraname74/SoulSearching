@@ -40,6 +40,15 @@ interface CollectionDao {
     @Query("SELECT * FROM RoomCollectionPreview WHERE isInQuickAccess = 1")
     fun getAllFromQuickAccess(): Flow<List<RoomCollectionPreview>>
 
+    // TODO: Normalise with accents.
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview 
+            WHERE name LIKE '%' || :search || '%' COLLATE NOCASE 
+        """
+    )
+    fun searchAll(search: String): Flow<List<RoomCollectionPreview>>
+
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY name COLLATE NOCASE ASC, id ASC")
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomCollectionPreview>
 
@@ -58,6 +67,9 @@ interface CollectionDao {
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY nbPlayed DESC, id ASC")
     fun getAllPagedByNbPlayedDesc(): PagingSource<Int, RoomCollectionPreview>
 
+    @Query("SELECT * FROM RoomCollectionPreview WHERE nbPlayed >= 1 ORDER BY nbPlayed DESC, id ASC")
+    fun getMostListened(): PagingSource<Int, RoomCollectionPreview>
+
     @Upsert
     suspend fun addArtist(item: RoomCollectionArtist)
 
@@ -75,6 +87,18 @@ interface CollectionDao {
 
     @Query("SELECT collectionId FROM RoomCollectionAlbum WHERE albumId = :albumId")
     fun getCollectionIdsContainingAlbum(albumId: Uuid): Flow<List<Uuid>>
+
+    @Query("SELECT collectionId FROM RoomCollectionArtist WHERE artistId = :artistId")
+    suspend fun getCollectionIdsOfArtist(artistId: Uuid): List<Uuid>
+
+    @Query("SELECT collectionId FROM RoomCollectionAlbum WHERE albumId = :albumId")
+    suspend fun getCollectionIdsOfAlbum(albumId: Uuid): List<Uuid>
+
+    @Query("DELETE FROM RoomCollectionArtist WHERE artistId = :artistId AND collectionId IN (:collectionIds)")
+    suspend fun removeArtistFromCollections(artistId: Uuid, collectionIds: List<Uuid>)
+
+    @Query("DELETE FROM RoomCollectionAlbum WHERE albumId = :albumId AND collectionId IN (:collectionIds)")
+    suspend fun removeAlbumFromCollections(albumId: Uuid, collectionIds: List<Uuid>)
 
     @Query("SELECT * FROM RoomCollectionPreview WHERE id = :collectionId LIMIT 1")
     fun getCollectionPreview(collectionId: Uuid): Flow<RoomCollectionPreview?>
@@ -224,4 +248,7 @@ interface CollectionDao {
 
     @Query("DELETE FROM RoomCollection WHERE collectionId IN (:collectionIds)")
     suspend fun deleteAll(collectionIds: List<Uuid>)
+
+    @Query("SELECT COUNT(*) FROM RoomCollectionPreview")
+    fun getTotal(): Flow<Int>
 }

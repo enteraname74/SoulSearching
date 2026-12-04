@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -25,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontWeight
@@ -34,32 +36,36 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.github.enteraname74.soulsearching.domain.model.Cover
-import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.composables.MusicItemComposable
 import com.github.enteraname74.soulsearching.composables.image.SoulImage
 import com.github.enteraname74.soulsearching.coreui.UiConstants
-import com.github.enteraname74.soulsearching.coreui.button.SoulButton
-import com.github.enteraname74.soulsearching.coreui.button.SoulButtonColors
-import com.github.enteraname74.soulsearching.coreui.button.SoulButtonDefaults
+import com.github.enteraname74.soulsearching.coreui.composable.SoulChip
 import com.github.enteraname74.soulsearching.coreui.composable.SoulPlayerSpacer
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_add_to_playlist
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_edit
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_play
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_shuffle
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_titles
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_edit_filled
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_play_filled
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_playlist_add
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_search
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_shuffle
 import com.github.enteraname74.soulsearching.coreui.ext.blurCompat
 import com.github.enteraname74.soulsearching.coreui.ext.optionalClickable
 import com.github.enteraname74.soulsearching.coreui.ext.toDp
-import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBar
+import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarAction
 import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarDefaults
-import com.github.enteraname74.soulsearching.coreui.topbar.TopBarActionSpec
-import com.github.enteraname74.soulsearching.coreui.topbar.TopBarNavigationAction
 import com.github.enteraname74.soulsearching.coreui.utils.rememberWindowWidthDp
 import com.github.enteraname74.soulsearching.di.injectElement
+import com.github.enteraname74.soulsearching.domain.model.Cover
+import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.MusicListDetailState
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.DurationIndication
@@ -67,16 +73,8 @@ import com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.PlaylistPartTitle
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.ext.Content
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
-import org.jetbrains.compose.resources.DrawableResource
 import kotlin.time.Duration
 import kotlin.uuid.Uuid
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_edit
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_play
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_shuffle
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.element_detail_titles
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
 
 @Composable
 fun PlaylistLargeView(
@@ -121,21 +119,26 @@ fun PlaylistLargeView(
                 key = PLAYLIST_CONTINUE_KEY,
                 contentType = PLAYLIST_CONTINUE_CONTENT_TYPE,
             ) {
-                PlaylistContinueCard(
+                Box(
                     modifier = Modifier
-                        .widthIn(max = 500.dp)
                         .fillMaxWidth()
                         .padding(
-                            start = UiConstants.Spacing.medium,
-                            end = UiConstants.Spacing.medium,
+                            start = UiConstants.Spacing.huge,
+                            end = UiConstants.Spacing.huge,
                             bottom = UiConstants.Spacing.mediumPlus,
                         )
                         .animateItem(
                             // TODO IMPROVE: improve screen to find a way to use placement anim
                             placementSpec = null,
                         ),
-                    spec = it,
-                )
+                ) {
+                    PlaylistContinueCard(
+                        modifier = Modifier
+                            .widthIn(max = 500.dp)
+                            .fillMaxWidth(),
+                        spec = it,
+                    )
+                }
             }
         }
         data.optionalContent?.let { optionalContent ->
@@ -166,7 +169,7 @@ fun PlaylistLargeView(
                     onMoreClicked = {
                         data.showMusicBottomSheet(music.musicId)
                     },
-                    textColor = SoulSearchingColorTheme.colorScheme.onPrimary,
+                    textColor = SoulSearchingColorTheme.colorScheme.text,
                     isPlayedMusic = currentPlayedSong?.musicId == music.musicId,
                     isSelected = multiSelectionState.selectedIds.contains(music.musicId.toString()),
                     isSelectionModeOn = multiSelectionState.totalSelected > 0,
@@ -195,16 +198,21 @@ private fun Header(
             .fillMaxWidth(),
     ) {
         SoulTopBar(
+            paddingValues = PaddingValues(
+                top = UiConstants.Spacing.medium,
+                start = UiConstants.Spacing.mediumPlus,
+                end = UiConstants.Spacing.mediumPlus,
+            ),
             colors = SoulTopBarDefaults.primary(
                 containerColor = Color.Transparent,
             ),
-            leftAction = TopBarNavigationAction(
+            leftAction = SoulTopBarAction.navigation(
                 onClick = data.navigateBack,
             ),
-            rightAction = object : TopBarActionSpec {
-                override val icon: DrawableResource = CoreRes.drawable.ic_search
-                override val onClick: () -> Unit = openSearchView
-            }
+            rightAction = SoulTopBarAction.icon(
+                icon = CoreRes.drawable.ic_search,
+                onClick = openSearchView
+            ),
         )
         Row(
             modifier = Modifier
@@ -224,7 +232,7 @@ private fun Header(
                     contentScale = ContentScale.Crop,
                     cover = data.cover,
                     size = PLAYLIST_COVER_SIZE,
-                    roundedPercent = 5,
+                    shape = RoundedCornerShape(percent = 5),
                     onSuccess = data.onCoverLoaded,
                 )
             }
@@ -240,7 +248,7 @@ private fun Header(
                         modifier = Modifier.padding(
                             bottom = UiConstants.Spacing.medium,
                         ),
-                        color = SoulSearchingColorTheme.colorScheme.subPrimaryText,
+                        color = SoulSearchingColorTheme.colorScheme.accent,
                         text = data.type,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -248,7 +256,7 @@ private fun Header(
                         fontSize = 15.sp
                     )
                     SoulText(
-                        color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                        color = SoulSearchingColorTheme.colorScheme.text,
                         text = data.title,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -258,12 +266,12 @@ private fun Header(
                     )
                     SoulText(
                         modifier = Modifier.optionalClickable(data.onSubtitleClicked),
-                        color = SoulSearchingColorTheme.colorScheme.subPrimaryText,
+                        color = SoulSearchingColorTheme.colorScheme.text,
                         text = data.subTitle,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 15.sp
+                        style = UiConstants.Typography.body.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                        ),
                     )
                     Actions(
                         modifier = Modifier
@@ -284,64 +292,49 @@ private fun Actions(
     modifier: Modifier = Modifier,
     data: MusicListDetailState.Data
 ) {
+    val chipPadding = PaddingValues(
+        vertical = UiConstants.Spacing.mediumPlus,
+        horizontal = UiConstants.Spacing.veryLarge,
+    )
     FlowRow(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(UiConstants.Spacing.medium),
         horizontalArrangement = Arrangement.spacedBy(UiConstants.Spacing.medium),
     ) {
-        Button(
+        SoulChip(
             title = CoreRes.string.element_detail_play.toTextSpec(),
-            icon = CoreRes.drawable.ic_play_filled,
-            action = { data.onPlay(null) },
-            colors = SoulButtonDefaults.colors(
-                contentColor = SoulSearchingColorTheme.colorScheme.secondary,
-                containerColor = SoulSearchingColorTheme.colorScheme.onSecondary,
-            )
+            leadingIcon = CoreRes.drawable.ic_play_filled,
+            onClick = { data.onPlay(null) },
+            isSelected = true,
+            contentPadding = chipPadding,
+            animated = false,
         )
-        Button(
+        SoulChip(
             title = CoreRes.string.element_detail_shuffle.toTextSpec(),
-            icon = CoreRes.drawable.ic_shuffle,
-            action = data.onShuffle,
+            leadingIcon = CoreRes.drawable.ic_shuffle,
+            onClick = data.onShuffle,
+            isSelected = false,
+            contentPadding = chipPadding,
+            animated = false,
         )
-        data.onEdit?.let {
-            Button(
-                title = CoreRes.string.element_detail_edit.toTextSpec(),
-                icon = CoreRes.drawable.ic_edit_filled,
-                action = it,
+        data.onAddToList?.let {
+            SoulChip(
+                title = CoreRes.string.element_detail_add_to_playlist.toTextSpec(),
+                leadingIcon = CoreRes.drawable.ic_playlist_add,
+                onClick = it,
+                isSelected = false,
+                contentPadding = chipPadding,
+                animated = false,
             )
         }
-    }
-}
-
-@Composable
-private fun Button(
-    title: SoulTextSpec,
-    icon: DrawableResource,
-    action: () -> Unit,
-    colors: SoulButtonColors = SoulButtonDefaults.secondaryColors(),
-) {
-    SoulButton(
-        onClick = action,
-        colors = colors,
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(
-                    vertical = UiConstants.Spacing.small,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(UiConstants.Spacing.medium),
-        ) {
-            SoulIcon(
-                icon = icon,
-                color = colors.contentColor
-            )
-            SoulText(
-                text = title,
-                style = UiConstants.Typography.body.copy(
-                    fontWeight = FontWeight.Medium,
-                    color = colors.contentColor,
-                )
+        data.onEdit?.let {
+            SoulChip(
+                title = CoreRes.string.element_detail_edit.toTextSpec(),
+                leadingIcon = CoreRes.drawable.ic_edit_filled,
+                onClick = it,
+                isSelected = false,
+                contentPadding = chipPadding,
+                animated = false,
             )
         }
     }
@@ -360,7 +353,7 @@ private fun BlurredBackground(
         val windowWidth: Dp = rememberWindowWidthDp()
 
         SoulImage(
-            roundedPercent = 0,
+            shape = RectangleShape,
             cover = cover,
             size = windowWidth,
             modifier = Modifier
@@ -373,8 +366,8 @@ private fun BlurredBackground(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            SoulSearchingColorTheme.colorScheme.primary.copy(alpha = 0.3f),
-                            SoulSearchingColorTheme.colorScheme.primary,
+                            SoulSearchingColorTheme.colorScheme.background.copy(alpha = 0.3f),
+                            SoulSearchingColorTheme.colorScheme.background,
                         ),
                     )
                 ),

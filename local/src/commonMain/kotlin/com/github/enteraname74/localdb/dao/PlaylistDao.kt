@@ -293,4 +293,17 @@ interface PlaylistDao {
 
     @Query("SELECT playlistId AS localId, remoteId FROM RoomPlaylist WHERE remoteId IS NOT NULL")
     suspend fun getAllRemoteToLocalIds(): List<GenericLocalIdToRemoteId>
+
+    @Query("SELECT COUNT(*) FROM RoomPlaylistPreview")
+    fun getTotal(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomPlaylist
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdatedMillis = :lastUpdatedMillis
+        WHERE playlistId = :playlistId
+        """
+    )
+    suspend fun incrementNbPlayed(playlistId: Uuid, lastUpdatedMillis: Long)
 }

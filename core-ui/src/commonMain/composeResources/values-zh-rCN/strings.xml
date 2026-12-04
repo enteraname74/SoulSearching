@@ -239,6 +239,11 @@
     <string name="statistics_text">你的播放统计</string>
     <string name="most_played_songs">最常播放的歌曲（播放次数）</string>
     <string name="most_listened_songs">最常播放的歌曲（收听时长）</string>
+    <string name="time_listened">收听时长</string>
+    <string name="most_plays">播放最多</string>
+    <string name="most_songs">歌曲最多</string>
+    <string name="most_played_song">最常播放的歌曲</string>
+    <string name="most_listened_song">收听最久的歌曲</string>
     <string name="listening_time">总收听时长</string>
     <string name="no_data_on_this_period">该时间段内暂无数据</string>
     <string name="most_played_albums">最常播放的专辑</string>
@@ -317,6 +322,7 @@
     <string name="element_detail_edit">编辑</string>
     <string name="element_detail_play">播放</string>
     <string name="element_detail_shuffle">随机播放</string>
+    <string name="element_detail_add_to_playlist">添加</string>
     <string name="element_detail_titles">曲目</string>
     <string name="and">和</string>
     <string name="continue_played_list_title">从上次中断处继续</string>
@@ -402,6 +408,14 @@
     <string name="statistics_all_period_label">全部时间</string>
     <string name="statistics_year_period_label">按年</string>
     <string name="statistics_month_period_label">按月</string>
+    <string name="statistics_listening_time_label">收听时长</string>
+    <string name="statistics_songs_played_label">播放歌曲</string>
+    <string name="statistics_unique_songs_label">不同歌曲</string>
+    <string name="statistics_unique_artists_label">不同艺人</string>
+    <string name="statistics_listening_time_subtitle">所有播放歌曲的总计</string>
+    <string name="statistics_songs_played_subtitle">每次播放都计入</string>
+    <string name="statistics_unique_songs_subtitle">听过的不同歌曲</string>
+    <string name="statistics_unique_artists_subtitle">听过的不同艺人</string>
     <string name="playback_error_player_error">无法播放所选歌曲</string>
     <string name="simple_cover_type">单张</string>
     <string name="grid_cover_type">网格</string>
@@ -409,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">搜索要添加到歌单的歌曲</string>
     <string name="add_to_playlist_empty_title">暂无歌曲</string>
     <string name="add_to_playlist_empty_text">没有找到可添加到歌单的歌曲</string>
+    <string name="music_already_in_playlist">已添加</string>
+    <string name="element_already_in_collection">已添加</string>
+    <string name="see_more">查看更多</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -486,6 +503,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">正在从云端获取收听统计</string>
     <string name="cloud_sync_notification_text_uploading_stats">正在将收听统计上传到云端</string>
     <string name="cloud_sync_notification_unknown_error">未知错误</string>
+    <string name="search">搜索</string>
+    <string name="all">全部</string>
 
     <!-- userType(type) -->
     <string name="user_type_user">用户</string>
@@ -522,6 +541,11 @@
 
     <!-- duration(duration): e.g. "2 hours and 3 minutes" -->
     <string name="duration_format">%1$s%2$s</string>
+    <!-- compactDuration(duration): abbreviated units, e.g. "1 h 32 min" -->
+    <string name="duration_compact_format">%1$s%2$s</string>
+    <string name="duration_compact_hours">%1$d小时</string>
+    <string name="duration_compact_minutes">%1$d分钟</string>
+    <string name="duration_compact_seconds">%1$d秒</string>
     <!-- period(period) for Period.Month: "<month> <year>" -->
     <string name="period_month_format">%2$d年%1$s</string>
 
@@ -538,6 +562,9 @@
     <string name="plays_zero">暂无播放</string>
     <plurals name="plays">
         <item quantity="other">播放 %1$d 次</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="other">次播放</item>
     </plurals>
     <string name="selected_elements_zero">未选择任何项目</string>
     <plurals name="selected_elements">

@@ -3,6 +3,7 @@ package com.github.enteraname74.soulsearching.composables.bottomsheets.music.add
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,10 +30,10 @@ import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
 import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
-import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBar
+import com.github.enteraname74.soulsearching.coreui.topbar.SoulAdaptiveTopBar
+import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarAction
 import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarDefaults
-import com.github.enteraname74.soulsearching.coreui.topbar.TopBarNavigationAction
-import com.github.enteraname74.soulsearching.coreui.topbar.TopBarValidateAction
+import com.github.enteraname74.soulsearching.coreui.utils.WindowSize
 
 @Composable
 fun AddToPlaylistBottomSheetScreen(
@@ -45,22 +46,24 @@ fun AddToPlaylistBottomSheetScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(SoulSearchingColorTheme.colorScheme.secondary)
+            .background(SoulSearchingColorTheme.colorScheme.surface)
             .padding(UiConstants.Spacing.medium)
     ) {
-        SoulTopBar(
+        SoulAdaptiveTopBar(
             withStatusBarPadding = false,
             title = CoreRes.string.add_to_playlist.toTextSpec(),
-            leftAction = TopBarNavigationAction(
+            leftAction = SoulTopBarAction.navigation(
                 onClick = viewModel::navigateBack,
             ),
-            rightAction = TopBarValidateAction(
+            rightAction = SoulTopBarAction.validate(
                 onClick = viewModel::confirm,
             ),
             colors = SoulTopBarDefaults.primary(
                 containerColor = Color.Transparent,
-                contentColor = SoulSearchingColorTheme.colorScheme.onSecondary,
+                contentColor = SoulSearchingColorTheme.colorScheme.text,
             ),
+            bigOnWindowSize = WindowSize.Large,
+            bigTopBarPadding = PaddingValues.Zero,
         )
         LazyColumnCompat(
             modifier = Modifier
@@ -82,6 +85,7 @@ fun AddToPlaylistBottomSheetScreen(
                         .selectedPlaylistIds
                         .contains(holder.playlistWithMusics.playlist.playlistId),
                     musicAlreadyIn = holder.musicAlreadyAdded,
+                    textColor = SoulSearchingColorTheme.colorScheme.text,
                 )
             }
 
@@ -113,12 +117,12 @@ private fun LazyListScope.createPlaylistItem(
         ) {
             SoulIcon(
                 icon = CoreRes.drawable.ic_add,
-                color = SoulSearchingColorTheme.colorScheme.onSecondary,
+                color = SoulSearchingColorTheme.colorScheme.text,
                 size = UiConstants.ImageSize.medium,
             )
             SoulText(
                 text = CoreRes.string.create_playlist_dialog_title.toTextSpec(),
-                color = SoulSearchingColorTheme.colorScheme.onSecondary,
+                color = SoulSearchingColorTheme.colorScheme.text,
                 style = UiConstants.Typography.bodyTitle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

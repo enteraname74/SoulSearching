@@ -239,6 +239,11 @@
     <string name="statistics_text">Dinlemelerinizle ilgili istatistikler</string>
     <string name="most_played_songs">En çok çalınan şarkılar (çalma sayısı)</string>
     <string name="most_listened_songs">En çok çalınan şarkılar (dinleme süresi)</string>
+    <string name="time_listened">Dinleme süresi</string>
+    <string name="most_plays">En çok çalınan</string>
+    <string name="most_songs">En çok şarkı</string>
+    <string name="most_played_song">En çok çalınan şarkı</string>
+    <string name="most_listened_song">En çok dinlenen şarkı</string>
     <string name="listening_time">Toplam dinleme süresi</string>
     <string name="no_data_on_this_period">Bu döneme ait veri yok</string>
     <string name="most_played_albums">En çok çalınan albümler</string>
@@ -317,6 +322,7 @@
     <string name="element_detail_edit">Düzenle</string>
     <string name="element_detail_play">Çal</string>
     <string name="element_detail_shuffle">Karıştır</string>
+    <string name="element_detail_add_to_playlist">Ekle</string>
     <string name="element_detail_titles">Şarkılar</string>
     <string name="and">ve</string>
     <string name="continue_played_list_title">Kaldığınız yerden devam edin</string>
@@ -402,6 +408,14 @@
     <string name="statistics_all_period_label">Tüm zamanlar</string>
     <string name="statistics_year_period_label">Yıla göre</string>
     <string name="statistics_month_period_label">Aya göre</string>
+    <string name="statistics_listening_time_label">Dinleme süresi</string>
+    <string name="statistics_songs_played_label">Çalınan şarkılar</string>
+    <string name="statistics_unique_songs_label">Farklı şarkılar</string>
+    <string name="statistics_unique_artists_label">Farklı sanatçılar</string>
+    <string name="statistics_listening_time_subtitle">Çalınan tüm şarkılarda</string>
+    <string name="statistics_songs_played_subtitle">Her dinleme sayıldı</string>
+    <string name="statistics_unique_songs_subtitle">Dinlenen farklı şarkılar</string>
+    <string name="statistics_unique_artists_subtitle">Dinlenen farklı sanatçılar</string>
     <string name="playback_error_player_error">Seçilen şarkı çalınamıyor</string>
     <string name="simple_cover_type">Basit</string>
     <string name="grid_cover_type">Izgara</string>
@@ -409,6 +423,9 @@
     <string name="add_to_playlist_search_placeholder">Çalma listesine eklenecek şarkıları ara</string>
     <string name="add_to_playlist_empty_title">Şarkı yok</string>
     <string name="add_to_playlist_empty_text">Çalma listesine eklenecek şarkı bulunamadı</string>
+    <string name="music_already_in_playlist">Zaten eklendi</string>
+    <string name="element_already_in_collection">Zaten eklendi</string>
+    <string name="see_more">Daha fazla gör</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -486,6 +503,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Dinleme istatistikleri buluttan alınıyor</string>
     <string name="cloud_sync_notification_text_uploading_stats">Dinleme istatistikleri buluta yükleniyor</string>
     <string name="cloud_sync_notification_unknown_error">Bilinmeyen hata</string>
+    <string name="search">Ara</string>
+    <string name="all">Tümü</string>
 
     <!-- userType(type) -->
     <string name="user_type_user">Kullanıcı</string>
@@ -522,6 +541,11 @@
 
     <!-- duration(duration): e.g. "2 hours and 3 minutes" -->
     <string name="duration_format">%1$s %2$s</string>
+    <!-- compactDuration(duration): abbreviated units, e.g. "1 h 32 min" -->
+    <string name="duration_compact_format">%1$s %2$s</string>
+    <string name="duration_compact_hours">%1$d sa</string>
+    <string name="duration_compact_minutes">%1$d dk</string>
+    <string name="duration_compact_seconds">%1$d sn</string>
     <!-- period(period) for Period.Month: "<month> <year>" -->
     <string name="period_month_format">%1$s %2$d</string>
 
@@ -541,6 +565,10 @@
     <plurals name="plays">
         <item quantity="one">%1$d kez çalındı</item>
         <item quantity="other">%1$d kez çalındı</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">kez çalındı</item>
+        <item quantity="other">kez çalındı</item>
     </plurals>
     <string name="selected_elements_zero">Seçili öğe yok</string>
     <plurals name="selected_elements">

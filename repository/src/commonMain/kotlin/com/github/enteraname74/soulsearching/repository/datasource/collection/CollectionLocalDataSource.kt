@@ -22,6 +22,8 @@ interface CollectionLocalDataSource {
 
     fun getAllFromQuickAccess(): Flow<List<CollectionPreview>>
 
+    fun searchAll(search: String): Flow<List<CollectionPreview>>
+
     suspend fun create(name: String): Collection
 
     suspend fun upsertAll(collections: List<Collection>, keepUpdatedAt: Boolean = false)
@@ -39,6 +41,18 @@ interface CollectionLocalDataSource {
     suspend fun removeArtist(collectionId: Uuid, artistId: Uuid)
 
     suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid)
+
+    /**
+     * Makes the artist part of exactly the given collections: it is added to the missing ones
+     * and removed from the others.
+     */
+    suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>)
+
+    /**
+     * Makes the album part of exactly the given collections: it is added to the missing ones
+     * and removed from the others.
+     */
+    suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>)
 
     fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>>
 
@@ -67,4 +81,9 @@ interface CollectionLocalDataSource {
     suspend fun getLocalArtistIdsFromRemoteIds(remoteIds: List<Uuid>): List<Uuid>
 
     suspend fun getLocalAlbumIdsFromRemoteIds(remoteIds: List<Uuid>): List<Uuid>
+
+    /**
+     * Retrieves a flow of the total of collections shown in the library.
+     */
+    fun getTotal(): Flow<Int>
 }

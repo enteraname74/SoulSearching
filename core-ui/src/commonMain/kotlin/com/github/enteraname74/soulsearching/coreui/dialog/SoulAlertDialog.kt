@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cancel
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.delete
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ok
 import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
@@ -24,8 +25,8 @@ fun SoulAlertDialog(
     icon: @Composable (() -> Unit)? = null,
     confirmText: SoulTextSpec = CoreRes.string.ok.toTextSpec(),
     dismissText: SoulTextSpec? = null,
-    backgroundColor: Color = SoulSearchingColorTheme.colorScheme.primary,
-    contentColor: Color = SoulSearchingColorTheme.colorScheme.onPrimary
+    backgroundColor: Color = SoulSearchingColorTheme.colorScheme.background,
+    contentColor: Color = SoulSearchingColorTheme.colorScheme.text
 ) {
     AlertDialog(
         onDismissRequest = dismissAction,
@@ -80,8 +81,8 @@ fun SoulAlertDialog(
     confirmText: SoulTextSpec = CoreRes.string.ok.toTextSpec(),
     isConfirmButtonEnabled: Boolean = true,
     dismissText: SoulTextSpec = CoreRes.string.cancel.toTextSpec(),
-    backgroundColor: Color = SoulSearchingColorTheme.colorScheme.primary,
-    contentColor: Color = SoulSearchingColorTheme.colorScheme.onPrimary
+    backgroundColor: Color = SoulSearchingColorTheme.colorScheme.background,
+    contentColor: Color = SoulSearchingColorTheme.colorScheme.text
 ) {
     AlertDialog(
         onDismissRequest = dismissAction,
@@ -123,4 +124,77 @@ fun SoulAlertDialog(
         titleContentColor = contentColor,
         iconContentColor = contentColor
     )
+}
+
+@Composable
+fun SoulAlertDialog(
+    title: SoulTextSpec? = null,
+    text: SoulTextSpec = "".toTextSpec(),
+    icon: @Composable (() -> Unit)? = null,
+    backgroundColor: Color = SoulSearchingColorTheme.colorScheme.background,
+    contentColor: Color = SoulSearchingColorTheme.colorScheme.text,
+    confirmButtonSpec: DialogButtonSpec,
+    dismissButtonSpec: DialogButtonSpec,
+) {
+    AlertDialog(
+        onDismissRequest = dismissButtonSpec.onClick,
+        confirmButton = {
+            TextButton(onClick = confirmButtonSpec.onClick) {
+                SoulText(
+                    text = confirmButtonSpec.text,
+                    color = confirmButtonSpec.color()
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = dismissButtonSpec.onClick) {
+                SoulText(
+                    text = dismissButtonSpec.text,
+                    color = dismissButtonSpec.color(),
+                )
+            }
+        },
+        title = title?.let {
+            {
+                SoulText(
+                    text = it,
+                    textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+        },
+        text = {
+            SoulText(
+                text = text,
+                textAlign = TextAlign.Center,
+            )
+        },
+        icon = icon,
+        containerColor = backgroundColor,
+        textContentColor = contentColor,
+        titleContentColor = contentColor,
+        iconContentColor = contentColor
+    )
+}
+
+data class DialogButtonSpec(
+    val text: SoulTextSpec,
+    val onClick: () -> Unit,
+    val color: @Composable () -> Color,
+) {
+    companion object {
+        fun cancel(onClick: () -> Unit): DialogButtonSpec =
+            DialogButtonSpec(
+                text = CoreRes.string.cancel.toTextSpec(),
+                color = { SoulSearchingColorTheme.colorScheme.text },
+                onClick = onClick,
+            )
+
+        fun delete(onClick: () -> Unit): DialogButtonSpec =
+            DialogButtonSpec(
+                text = CoreRes.string.delete.toTextSpec(),
+                color = { SoulSearchingColorTheme.colorScheme.danger },
+                onClick = onClick,
+            )
+    }
 }

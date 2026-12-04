@@ -237,6 +237,11 @@
     <string name="statistics_text">Statistiques sur vos écoutes</string>
     <string name="most_played_songs">Musiques les plus écoutées (nombre de lectures)</string>
     <string name="most_listened_songs">Musiques les plus écoutées (temps d'écoute)</string>
+    <string name="time_listened">Temps d'écoute</string>
+    <string name="most_plays">Plus d'écoutes</string>
+    <string name="most_songs">Plus de musiques</string>
+    <string name="most_played_song">Musique la plus jouée</string>
+    <string name="most_listened_song">Musique la plus écoutée</string>
     <string name="listening_time">Temps d'écoute total</string>
     <string name="no_data_on_this_period">Aucune donnée sur cette période</string>
     <string name="most_played_albums">Albums les plus écoutés</string>
@@ -315,6 +320,7 @@
     <string name="element_detail_edit">Modifier</string>
     <string name="element_detail_play">Lire</string>
     <string name="element_detail_shuffle">Aléatoire</string>
+    <string name="element_detail_add_to_playlist">Ajouter</string>
     <string name="element_detail_titles">Titres</string>
     <string name="and">et</string>
     <string name="continue_played_list_title">Reprendre où vous vous êtes arrêté</string>
@@ -400,6 +406,14 @@
     <string name="statistics_all_period_label">Toutes périodes</string>
     <string name="statistics_year_period_label">Par année</string>
     <string name="statistics_month_period_label">Par mois</string>
+    <string name="statistics_listening_time_label">Temps d'écoute</string>
+    <string name="statistics_songs_played_label">Titres écoutés</string>
+    <string name="statistics_unique_songs_label">Titres uniques</string>
+    <string name="statistics_unique_artists_label">Artistes uniques</string>
+    <string name="statistics_listening_time_subtitle">Sur tous les titres écoutés</string>
+    <string name="statistics_songs_played_subtitle">Chaque écoute comptée</string>
+    <string name="statistics_unique_songs_subtitle">Titres différents écoutés</string>
+    <string name="statistics_unique_artists_subtitle">Artistes différents écoutés</string>
     <string name="playback_error_player_error">Impossible de lire la musique sélectionnée</string>
     <string name="simple_cover_type">Simple</string>
     <string name="grid_cover_type">Grille</string>
@@ -408,6 +422,8 @@
     <string name="add_to_playlist_empty_title">Aucune musique</string>
     <string name="add_to_playlist_empty_text">Aucune musique trouvée à ajouter dans la playlist</string>
     <string name="music_already_in_playlist">Déjà ajoutée</string>
+    <string name="element_already_in_collection">Déjà ajouté</string>
+    <string name="see_more">Voir plus</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -485,6 +501,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Téléchargement des statistiques d'écoutes du cloud</string>
     <string name="cloud_sync_notification_text_uploading_stats">Téléversement des statistiques d'écoutes vers le cloud</string>
     <string name="cloud_sync_notification_unknown_error">Erreur inconnue</string>
+    <string name="search">Rechercher</string>
+    <string name="all">Tout</string>
 
     <!-- userType(type) -->
     <string name="user_type_user">Utilisateur</string>
@@ -521,6 +539,11 @@
 
     <!-- duration(duration): e.g. "2 hours and 3 minutes" -->
     <string name="duration_format">%1$s et %2$s</string>
+    <!-- compactDuration(duration): abbreviated units, e.g. "1 h 32 min" -->
+    <string name="duration_compact_format">%1$s %2$s</string>
+    <string name="duration_compact_hours">%1$d h</string>
+    <string name="duration_compact_minutes">%1$d min</string>
+    <string name="duration_compact_seconds">%1$d s</string>
     <!-- period(period) for Period.Month: "<month> <year>" -->
     <string name="period_month_format">%1$s %2$d</string>
 
@@ -543,6 +566,11 @@
         <item quantity="one">%1$d écoute</item>
         <item quantity="many">%1$d écoutes</item>
         <item quantity="other">%1$d écoutes</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">écoute</item>
+        <item quantity="many">écoutes</item>
+        <item quantity="other">écoutes</item>
     </plurals>
     <string name="selected_elements_zero">Aucun élément sélectionné</string>
     <plurals name="selected_elements">

@@ -29,6 +29,9 @@ class CommonCollectionUseCase(
     fun getAllFromQuickAccess(): Flow<List<CollectionPreview>> =
         collectionRepository.getAllFromQuickAccess()
 
+    fun searchAll(search: String): Flow<List<CollectionPreview>> =
+        collectionRepository.searchAll(search)
+
     suspend fun create(name: String): Collection = collectionRepository.create(name.trim())
 
     suspend fun upsertAll(collections: List<Collection>, keepUpdatedAt: Boolean = false) {
@@ -64,6 +67,14 @@ class CommonCollectionUseCase(
     suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid): SoulResult<Unit> =
         collectionRepository.removeAlbum(collectionId, albumId)
 
+    suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>) {
+        collectionRepository.setArtistCollections(artistId, collectionIds)
+    }
+
+    suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>) {
+        collectionRepository.setAlbumCollections(albumId, collectionIds)
+    }
+
     fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>> =
         collectionRepository.getCollectionIdsContainingArtist(artistId)
 
@@ -73,4 +84,7 @@ class CommonCollectionUseCase(
     suspend fun cleanAllCovers() {
         collectionRepository.cleanAllCovers()
     }
+
+    fun getTotal(): Flow<Int> =
+        collectionRepository.getTotal()
 }

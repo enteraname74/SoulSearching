@@ -268,4 +268,17 @@ interface ArtistDao {
 
     @Query("SELECT artistId AS localId, remoteId FROM RoomArtist WHERE remoteId IS NOT NULL")
     suspend fun getAllRemoteToLocalIds(): List<GenericLocalIdToRemoteId>
+
+    @Query("SELECT COUNT(*) FROM RoomArtistPreview")
+    fun getTotal(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomArtist
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdatedMillis = :lastUpdatedMillis
+        WHERE artistId = :artistId
+        """
+    )
+    suspend fun incrementNbPlayed(artistId: Uuid, lastUpdatedMillis: Long)
 }

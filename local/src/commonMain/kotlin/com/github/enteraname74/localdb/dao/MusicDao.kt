@@ -867,7 +867,7 @@ interface MusicDao {
             SELECT * FROM RoomMusic 
             WHERE nbPlayed >= 1 AND isHidden = 0 
             AND scope != 'SharedPlayedList' 
-            ORDER BY nbPlayed DESC 
+            ORDER BY nbPlayed DESC, musicId 
         """
     )
     fun getMostPlayed(): PagingSource<Int, RoomCompleteMusic>
@@ -1012,4 +1012,20 @@ interface MusicDao {
 
     @Query("SELECT musicId, remoteId FROM RoomMusic WHERE remoteId IS NOT NULL")
     suspend fun getAllRemoteToLocalIds(): List<MusicIdToRemoteId>
+
+    @Query("SELECT COUNT(*) FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList'")
+    fun getTotal(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM RoomMusicFolderPreview")
+    fun getTotalMusicFolders(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomMusic
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdateMillis = :lastUpdatedMillis
+        WHERE musicId = :musicId
+        """
+    )
+    suspend fun incrementNbPlayed(musicId: Uuid, lastUpdatedMillis: Long)
 }
