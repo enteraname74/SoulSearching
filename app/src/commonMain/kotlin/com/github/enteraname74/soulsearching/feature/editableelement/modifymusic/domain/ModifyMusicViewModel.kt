@@ -13,6 +13,7 @@ import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistU
 import com.github.enteraname74.soulsearching.domain.usecase.cloud.HasValidCloudInformationUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.cover.CommonCoverUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.ext.toByteArray
 import com.github.enteraname74.soulsearching.feature.editableelement.domain.CoverEditManager
@@ -181,7 +182,14 @@ class ModifyMusicViewModel(
     }
 
     fun addArtistField() {
-        addedArtists.value = addedArtists.value.plus(Artist(artistName = ""))
+        val addedDate = DateUtils.nowInstant()
+        addedArtists.value = addedArtists.value.plus(
+            Artist(
+                artistName = "",
+                addedDate = addedDate,
+                userUpdatedAt = addedDate,
+            )
+        )
     }
 
     fun showCoverBottomSheet() {
@@ -214,24 +222,35 @@ class ModifyMusicViewModel(
 
             if (!form.isFormValid() || !state.coverEditMode.isValid()) return@launch
 
+            if (
+                isMusicUnchanged(
+                    initialMusic = state.initialMusic,
+                    dataState = state,
+                    formState = form
+                )
+            ) {
+                // Nothing to change, quit the screen
+                _navigationState.value = ModifyMusicNavigationState.Back
+                return@launch
+            }
+
             loadingManager.startLoading()
 
             // We remove duplicate and we trim the inputs
             val cleanedNewArtistsName: List<String> = form.getArtistsName()
-                .map { it.trim() }
                 .filter { it.isNotEmpty() }
                 .distinct()
 
             updateMusicUseCase(
                 updateInformation = UpdateMusicUseCase.UpdateInformation(
                     legacyMusic = state.initialMusic,
-                    newName = form.getMusicName().trim(),
-                    newAlbumName = form.getAlbumName().trim(),
+                    newName = form.getMusicName(),
+                    newAlbumName = form.getAlbumName(),
                     newCover = coverEditManager.getSimpleCover(
                         simpleCoverEditMode = state.coverEditMode.simple,
                     ) ?: state.initialMusic.cover,
-                    newAlbumPosition = form.getAlbumPosition().trim().toIntOrNull(),
-                    newAlbumArtistName = form.getAlbumArtist().trim(),
+                    newAlbumPosition = form.getAlbumPosition(),
+                    newAlbumArtistName = form.getAlbumArtist(),
                     newArtistsNames = cleanedNewArtistsName,
                 )
             )
@@ -241,6 +260,18 @@ class ModifyMusicViewModel(
             _navigationState.value = ModifyMusicNavigationState.Back
         }
     }
+
+    private fun isMusicUnchanged(
+        initialMusic: Music,
+        dataState: ModifyMusicState.Data,
+        formState: ModifyMusicFormState.Data,
+    ): Boolean =
+        formState.getMusicName() == initialMusic.name &&
+            formState.getAlbumName() == initialMusic.album.albumName &&
+            formState.getAlbumPosition() == initialMusic.albumPosition &&
+            formState.getAlbumArtist() == initialMusic.album.artist.artistName &&
+            formState.getArtistsName() == initialMusic.artists.map { it.artistName } &&
+            dataState.coverEditMode.simple != initialMusic.cover
 
     fun navigateBack() {
         _navigationState.value = ModifyMusicNavigationState.Back

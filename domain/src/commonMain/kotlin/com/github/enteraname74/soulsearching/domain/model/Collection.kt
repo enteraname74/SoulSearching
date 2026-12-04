@@ -11,7 +11,8 @@ data class Collection(
     val remoteId: Uuid? = null,
     val name: String,
     val cover: Cover? = null,
-    val addedDate: Instant = Clock.System.now(),
+    val addedDate: Instant,
+    val userUpdatedAt: Instant,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     val lastUpdatedMillis: Long? = DateUtils.now(),
@@ -29,6 +30,9 @@ data class Collection(
                 nbPlayed = max(nbPlayed, cloudCollectionInfo.nbPlayed),
                 isInQuickAccess = cloudCollectionInfo.isInQuickAccess,
                 lastUpdatedMillis = cloudCollectionInfo.lastUpdateAtMillis,
+                userUpdatedAt = Instant.fromEpochMilliseconds(
+                    max(cloudCollectionInfo.userUpdatedAtMillis, userUpdatedAt.toEpochMilliseconds()),
+                )
             )
         }
 

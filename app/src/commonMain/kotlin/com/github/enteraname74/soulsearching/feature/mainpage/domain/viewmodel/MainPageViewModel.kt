@@ -1,26 +1,33 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.domain.viewmodel
 
 //noinspection UsingMaterialAndMaterial3Libraries
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.github.enteraname74.soulsearching.composables.dialog.CreateCollectionDialog
+import com.github.enteraname74.soulsearching.composables.dialog.CreatePlaylistDialog
+import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
+import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
+import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 import com.github.enteraname74.soulsearching.domain.model.AlbumPreview
 import com.github.enteraname74.soulsearching.domain.model.ArtistPreview
 import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
 import com.github.enteraname74.soulsearching.domain.model.Playlist
-import com.github.enteraname74.soulsearching.domain.model.SoulPlatform
 import com.github.enteraname74.soulsearching.domain.model.PlaylistPreview
 import com.github.enteraname74.soulsearching.domain.model.QuickAccessible
+import com.github.enteraname74.soulsearching.domain.model.SortType
+import com.github.enteraname74.soulsearching.domain.model.SoulPlatform
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
+import com.github.enteraname74.soulsearching.domain.usecase.ShouldInformOfNewReleaseUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.album.CommonAlbumUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.cloud.CloudBackgroundSyncJob
-import com.github.enteraname74.soulsearching.domain.usecase.collection.CommonCollectionUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.cloud.HasValidCloudInformationUseCase
+import com.github.enteraname74.soulsearching.domain.usecase.collection.CommonCollectionUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.cover.CommonCoverUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.folder.CommonFolderUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
@@ -30,30 +37,25 @@ import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlayl
 import com.github.enteraname74.soulsearching.domain.usecase.quickaccess.GetAllQuickAccessElementsUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.release.CommonReleaseUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.user.CommonUserUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.domain.util.SoulPlatformUtils
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
-import com.github.enteraname74.soulsearching.composables.dialog.CreatePlaylistDialog
-import com.github.enteraname74.soulsearching.composables.dialog.CreateCollectionDialog
-import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
-import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
-import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
-import com.github.enteraname74.soulsearching.domain.usecase.ShouldInformOfNewReleaseUseCase
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllAlbumsState
-import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllCollectionsState
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllArtistsState
+import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllCollectionsState
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllMusicFoldersState
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllMusicsState
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllPlaylistsState
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllQuickAccessState
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.MainPageNavigationState
-import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.SearchAllState
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable.GitHubReleaseBottomSheet
+import com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable.SortUiSpec
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable.SoulMixDialog
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab.allAlbumsTab
-import com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab.allCollectionsTab
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab.allArtistsTab
+import com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab.allCollectionsTab
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab.allMusicFoldersTab
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab.allMusicsTab
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab.allPlaylistsTab
@@ -78,8 +80,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
@@ -186,31 +186,6 @@ class MainPageViewModel(
     private val _search: MutableStateFlow<String> = MutableStateFlow("")
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val searchAllState: StateFlow<SearchAllState> = _search.flatMapLatest { search ->
-        if (search.isNotBlank()) {
-            combine(
-                commonMusicUseCase.searchAll(search),
-                commonAlbumUseCase.searchAll(search),
-                commonArtistUseCase.searchAll(search),
-                commonPlaylistUseCase.searchAll(search),
-            ) { musics, albums, artists, playlists ->
-                SearchAllState(
-                    musics = musics,
-                    albums = albums,
-                    playlists = playlists,
-                    artists = artists,
-                )
-            }
-        } else {
-            flowOf(SearchAllState())
-        }
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Lazily,
-        SearchAllState()
-    )
-
-    @OptIn(ExperimentalCoroutinesApi::class)
     val allQuickAccessState: StateFlow<AllQuickAccessState> =
         getAllQuickAccessElementsUseCase().mapLatest { elements ->
             AllQuickAccessState(
@@ -228,8 +203,15 @@ class MainPageViewModel(
     ) { sortingInformation, allMonthMusics ->
         AllMusicsState(
             musics = _musics,
-            sortType = sortingInformation.type,
-            sortDirection = sortingInformation.direction,
+            sortUiSpec = SortUiSpec(
+                options = SortType.Music.ALL,
+                setSortType = ::setMusicSortType,
+                toggleSortDirection = {
+                    setMusicSortDirection(sortingInformation.direction.toggle())
+                },
+                sortType = sortingInformation.type,
+                sortDirection = sortingInformation.direction
+            ),
             monthMusicPreviews = allMonthMusics,
         )
     }.stateIn(
@@ -253,8 +235,13 @@ class MainPageViewModel(
         artistSortingInformation.map { sortingInformation ->
             AllArtistsState(
                 artists = _artists,
-                sortType = sortingInformation.type,
-                sortDirection = sortingInformation.direction,
+                sortUiSpec = SortUiSpec(
+                    options = SortType.Artist.ALL,
+                    setSortType = ::setArtistSortType,
+                    toggleSortDirection = { setArtistSortDirection(sortingInformation.direction.toggle()) },
+                    sortType = sortingInformation.type,
+                    sortDirection = sortingInformation.direction
+                )
             )
         }.stateIn(
             scope = viewModelScope.plus(workDispatcher.dispatcher),
@@ -266,8 +253,13 @@ class MainPageViewModel(
         albumSortingInformation.map { sortingInformation ->
             AllAlbumsState(
                 albums = _albums,
-                sortType = sortingInformation.type,
-                sortDirection = sortingInformation.direction,
+                sortUiSpec = SortUiSpec(
+                    options = SortType.Album.ALL,
+                    setSortType = ::setAlbumSortType,
+                    toggleSortDirection = { setAlbumSortDirection(sortingInformation.direction.toggle()) },
+                    sortType = sortingInformation.type,
+                    sortDirection = sortingInformation.direction
+                )
             )
         }.stateIn(
             scope = viewModelScope.plus(workDispatcher.dispatcher),
@@ -279,8 +271,13 @@ class MainPageViewModel(
         playlistSortingInformation.map { sortingInformation ->
             AllPlaylistsState(
                 playlists = _playlists,
-                sortType = sortingInformation.type,
-                sortDirection = sortingInformation.direction,
+                sortUiSpec = SortUiSpec(
+                    options = SortType.Playlist.ALL,
+                    setSortType = ::setPlaylistSortType,
+                    toggleSortDirection = { setPlaylistSortDirection(sortingInformation.direction.toggle()) },
+                    sortType = sortingInformation.type,
+                    sortDirection = sortingInformation.direction
+                )
             )
         }.stateIn(
             scope = viewModelScope.plus(workDispatcher.dispatcher),
@@ -292,8 +289,13 @@ class MainPageViewModel(
         collectionSortingInformation.map { sortingInformation ->
             AllCollectionsState(
                 collections = _collections,
-                sortType = sortingInformation.type,
-                sortDirection = sortingInformation.direction,
+                sortUiSpec = SortUiSpec(
+                    options = SortType.Collection.ALL,
+                    setSortType = ::setCollectionSortType,
+                    toggleSortDirection = { setCollectionSortDirection(sortingInformation.direction.toggle()) },
+                    sortType = sortingInformation.type,
+                    sortDirection = sortingInformation.direction
+                )
             )
         }.stateIn(
             scope = viewModelScope.plus(workDispatcher.dispatcher),
@@ -429,8 +431,13 @@ class MainPageViewModel(
             onConfirm = { playlistName ->
                 if (playlistName.isNotBlank()) {
                     viewModelScope.launch {
+                        val addedDate = DateUtils.nowInstant()
                         commonPlaylistUseCase.upsert(
-                            playlist = Playlist(name = playlistName.trim())
+                            playlist = Playlist(
+                                name = playlistName.trim(),
+                                addedDate = addedDate,
+                                userUpdatedAt = addedDate,
+                            )
                         )
                     }
                 }
@@ -607,30 +614,6 @@ class MainPageViewModel(
     private fun navigateAndClearSelection(state: MainPageNavigationState) {
         _navigationState.value = state
         multiSelectionManager.clearMultiSelection()
-    }
-
-    fun toPlaylist(playlistId: Uuid) {
-        navigateAndClearSelection(
-            MainPageNavigationState.ToMusicListDetail(
-                MusicListDetailId.Playlist(playlistId)
-            )
-        )
-    }
-
-    fun toAlbum(albumId: Uuid) {
-        navigateAndClearSelection(
-            MainPageNavigationState.ToMusicListDetail(
-                MusicListDetailId.Album(albumId)
-            )
-        )
-    }
-
-    fun toArtist(artistId: Uuid) {
-        navigateAndClearSelection(
-            MainPageNavigationState.ToMusicListDetail(
-                MusicListDetailId.Artist(artistId)
-            )
-        )
     }
 
     fun toSettings() {

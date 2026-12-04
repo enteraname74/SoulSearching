@@ -15,8 +15,6 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlists
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.domain.model.SortDirection
-import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllPlaylistsState
@@ -48,23 +46,11 @@ fun allPlaylistsTab(
                         size = UiConstants.ImageSize.medium,
                     )
                 },
-                setSortType = mainPageViewModel::setPlaylistSortType,
-                toggleSortDirection = {
-                    val newDirection = if (playlistState.sortDirection == SortDirection.ASC) {
-                        SortDirection.DESC
-                    } else {
-                        SortDirection.ASC
-                    }
-                    mainPageViewModel.setPlaylistSortDirection(newDirection)
-                },
-                sortType = playlistState.sortType,
-                sortDirection = playlistState.sortDirection,
+                sortUiSpec = playlistState.sortUiSpec,
                 key = { it?.id },
                 contentType = ALL_PLAYLISTS_CONTENT_TYPE,
                 emptyTitle = CoreRes.string.empty_playlists.toTextSpec(),
                 emptyDescription = CoreRes.string.empty_playlists_explanations.toTextSpec(),
-                // TODO SORT V2: Use specific sort list
-                sortOptions = SortType.Generic.ALL,
             ) { element ->
                 BigPreviewComposable(
                     modifier = Modifier

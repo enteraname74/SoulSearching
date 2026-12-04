@@ -26,8 +26,9 @@ class UpdateMusicUseCase(
     private suspend fun getOrCreateAlbum(
         artist: Artist,
         updateInformation: UpdateInformation,
-    ): Album =
-        getCorrespondingAlbumUseCase(
+    ): Album {
+        val addedDate = DateUtils.nowInstant()
+        return getCorrespondingAlbumUseCase(
             albumName = updateInformation.newAlbumName,
             artistId = artist.artistId,
         ) ?: Album(
@@ -36,7 +37,10 @@ class UpdateMusicUseCase(
                 Cover.CoverFile(fileCoverId = it)
             },
             artist = artist,
+            addedDate = addedDate,
+            userUpdatedAt = addedDate,
         )
+    }
 
     private suspend fun getOrCreateArtist(
         artistName: String,
@@ -46,13 +50,16 @@ class UpdateMusicUseCase(
 
         // It's a new artist, we need to create it.
         if (existingNewArtist == null) {
+            val addedDate = DateUtils.nowInstant()
             existingNewArtist = Artist(
                 artistName = artistName,
                 cover = (musicCover as? Cover.CoverFile)?.fileCoverId?.let { fileCoverId ->
                     Cover.CoverFile(
                         fileCoverId = fileCoverId,
                     )
-                }
+                },
+                addedDate = addedDate,
+                userUpdatedAt = addedDate,
             )
             artistRepository.upsert(artist = existingNewArtist)
         }

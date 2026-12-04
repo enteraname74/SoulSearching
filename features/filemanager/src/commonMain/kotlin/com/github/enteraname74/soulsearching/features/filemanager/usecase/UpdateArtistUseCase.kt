@@ -70,6 +70,7 @@ class UpdateArtistUseCase(
         val albumsOrderedByAppearance =
             legacyAlbumsOfArtist.groupingBy { it.album.albumName }.eachCount()
 
+        val updatedAt = DateUtils.nowInstant()
         for (entry in albumsOrderedByAppearance.entries) {
             val albumWithMusicToUpdate = legacyAlbumsOfArtist.find {
                 (it.album.albumName == entry.key)
@@ -78,7 +79,6 @@ class UpdateArtistUseCase(
             if (entry.value == 2) {
                 // The album has a duplicate!
                 // We redirect the album's songs to the one with the actual artist id.
-                val updatedAt = DateUtils.nowInstant()
                 for (music in albumWithMusicToUpdate!!.musics) {
                     musicRepository.upsert(
                         music = music.copy(
@@ -99,6 +99,7 @@ class UpdateArtistUseCase(
                 albumRepository.upsert(
                     album = albumWithMusicToUpdate.album.copy(
                         artist = artist,
+                        userUpdatedAt = updatedAt,
                     )
                 )
             }

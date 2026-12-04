@@ -7,7 +7,6 @@ import com.github.enteraname74.localdb.model.cover.RoomSimpleCover
 import com.github.enteraname74.localdb.model.cover.toRoomSimpleCover
 import com.github.enteraname74.soulsearching.domain.model.Artist
 import com.github.enteraname74.soulsearching.domain.model.Scope
-import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -21,7 +20,8 @@ data class RoomArtist(
     val remoteId: Uuid?,
     val artistName: String,
     @Embedded("cover_") val cover: RoomSimpleCover?,
-    val addedDate: Instant = Clock.System.now(),
+    val addedDate: Instant,
+    val userUpdatedAt: Instant,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     val lastUpdatedMillis: Long?,
@@ -42,6 +42,7 @@ internal fun RoomArtist.toArtist(): Artist =
         remoteId = remoteId,
         lastUpdatedMillis = lastUpdatedMillis,
         scope = scope,
+        userUpdatedAt = userUpdatedAt,
     )
 
 /**
@@ -57,4 +58,5 @@ internal fun Artist.toRoomArtist(): RoomArtist = RoomArtist(
     lastUpdatedMillis = lastUpdatedMillis,
     scope = scope,
     cover = cover?.toRoomSimpleCover(),
+    userUpdatedAt = userUpdatedAt,
 )

@@ -72,13 +72,14 @@ open class FetchAllMultipleArtistManagerImpl(
         artist: Artist,
         multipleArtistName: String,
     ) {
+        val updatedAt = DateUtils.nowInstant()
         val updatedAlbum = album.copy(
             artist = artist,
+            userUpdatedAt = updatedAt,
         )
         val entries: Map<String, Music> = optimizedCachedData.musicsByPath
             .filter { it.value.album == album }
 
-        val updatedAt = DateUtils.nowInstant()
         entries.forEach { (key, value) ->
             optimizedCachedData.musicsByPath[key] = value.copy(
                 album = updatedAlbum,
@@ -112,7 +113,14 @@ open class FetchAllMultipleArtistManagerImpl(
         }
     }
 
-    override fun createNewArtist(artistName: String): Artist = Artist(artistName = artistName)
+    override fun createNewArtist(artistName: String): Artist {
+        val addedDate = DateUtils.nowInstant()
+        return Artist(
+            artistName = artistName,
+            addedDate = addedDate,
+            userUpdatedAt = addedDate,
+        )
+    }
 
     fun getPotentialMultipleArtists(): List<Artist> =
         optimizedCachedData.musicsByPath.values

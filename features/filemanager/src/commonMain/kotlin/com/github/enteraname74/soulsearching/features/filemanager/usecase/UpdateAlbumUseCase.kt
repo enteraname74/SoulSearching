@@ -23,6 +23,8 @@ class UpdateAlbumUseCase(
     suspend operator fun invoke(
         updateInformation: UpdateInformation
     ): Album {
+        val updatedAt = DateUtils.nowInstant()
+
         var albumArtistToSave = updateInformation.legacyAlbum.artist
         if (updateInformation.newArtistName != updateInformation.legacyAlbum.artist.artistName) {
             // We first try to find if there is an existing artist with the new artist name.
@@ -34,6 +36,8 @@ class UpdateAlbumUseCase(
                 newArtist = Artist(
                     artistName = updateInformation.newArtistName,
                     cover = updateInformation.newCover,
+                    addedDate = updatedAt,
+                    userUpdatedAt = updatedAt,
                 )
                 artistRepository.upsert(
                     artist = newArtist
@@ -55,6 +59,7 @@ class UpdateAlbumUseCase(
             isInQuickAccess = updateInformation.legacyAlbum.isInQuickAccess
                 || duplicateAlbum?.isInQuickAccess == true,
             cover = updateInformation.newCover,
+            userUpdatedAt = updatedAt,
         )
 
         // If so, we need to merge the two album.

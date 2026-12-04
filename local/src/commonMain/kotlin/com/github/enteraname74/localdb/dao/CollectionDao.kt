@@ -61,6 +61,12 @@ interface CollectionDao {
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY addedDate DESC, id ASC")
     fun getAllPagedByDateDesc(): PagingSource<Int, RoomCollectionPreview>
 
+    @Query("SELECT * FROM RoomCollectionPreview ORDER BY userUpdatedAt ASC, id ASC")
+    fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomCollectionPreview>
+
+    @Query("SELECT * FROM RoomCollectionPreview ORDER BY userUpdatedAt DESC, id ASC")
+    fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomCollectionPreview>
+
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY nbPlayed ASC, id ASC")
     fun getAllPagedByNbPlayedAsc(): PagingSource<Int, RoomCollectionPreview>
 

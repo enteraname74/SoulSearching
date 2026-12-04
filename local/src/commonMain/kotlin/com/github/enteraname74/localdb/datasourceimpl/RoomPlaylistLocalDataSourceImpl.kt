@@ -118,6 +118,7 @@ internal class RoomPlaylistLocalDataSourceImpl(
                                 SortType.Generic.AddedDate -> appDatabase.playlistDao.getAllPagedByDateAsc()
                                 SortType.Generic.Name -> appDatabase.playlistDao.getAllPagedByNameAsc()
                                 SortType.Generic.NbPlayed -> appDatabase.playlistDao.getAllPagedByNbPlayedAsc()
+                                SortType.Generic.ModifiedDate -> appDatabase.playlistDao.getAllPagedByUserUpdatedAtAsc()
                             }
                         }
                         SortDirection.DESC -> {
@@ -125,6 +126,7 @@ internal class RoomPlaylistLocalDataSourceImpl(
                                 SortType.Generic.AddedDate -> appDatabase.playlistDao.getAllPagedByDateDesc()
                                 SortType.Generic.Name -> appDatabase.playlistDao.getAllPagedByNameDesc()
                                 SortType.Generic.NbPlayed -> appDatabase.playlistDao.getAllPagedByNbPlayedDesc()
+                                SortType.Generic.ModifiedDate -> appDatabase.playlistDao.getAllPagedByUserUpdatedAtDesc()
                             }
                         }
                     }
@@ -149,6 +151,7 @@ internal class RoomPlaylistLocalDataSourceImpl(
                         SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
                         SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
                     }
                 }
 
@@ -157,6 +160,7 @@ internal class RoomPlaylistLocalDataSourceImpl(
                         SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
                         SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
                     }
                 }
             }

@@ -26,7 +26,6 @@ import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.di.injectElement
 import com.github.enteraname74.soulsearching.domain.model.Music
-import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.model.ViewSettingsManager
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllMusicsState
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
@@ -41,9 +40,6 @@ fun AllMusicsComposable(
     multiSelectionState: MultiSelectionState,
     navigateToMonth: (month: String) -> Unit,
     toggleMonthSelection: (month: String) -> Unit,
-    setSortType: (SortType.Music) -> Unit,
-    toggleSortDirection: () -> Unit = {},
-    isUsingSort: Boolean = true,
     onClick: (Music) -> Unit,
     onPlayAll: () -> Unit,
     onLongClick: (Music) -> Unit,
@@ -80,12 +76,7 @@ fun AllMusicsComposable(
         ) {
             SubMenuComposable(
                 title = CoreRes.string.musics.toTextSpec(),
-                setSortType = setSortType,
-                toggleSortDirection = toggleSortDirection,
-                sortType = musicState.sortType,
-                sortDirection = musicState.sortDirection,
-                isUsingSort = isUsingSort,
-                sortOptions = SortType.Music.ALL,
+                sortUiSpec = musicState.sortUiSpec,
                 rightComposable = {
                     SoulIconButton(
                         icon = CoreRes.drawable.ic_shuffle,

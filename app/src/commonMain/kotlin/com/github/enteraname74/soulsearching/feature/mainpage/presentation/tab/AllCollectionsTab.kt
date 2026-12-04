@@ -1,8 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab
 
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -11,9 +8,13 @@ import com.github.enteraname74.soulsearching.composables.BigPreviewComposable
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulIconButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collections
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.create_collection_dialog_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_collections
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_collections_explanations
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_add
-import com.github.enteraname74.soulsearching.domain.model.SortDirection
-import com.github.enteraname74.soulsearching.domain.model.SortType
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllCollectionsState
@@ -44,20 +45,11 @@ fun allCollectionsTab(
                     size = UiConstants.ImageSize.medium,
                 )
             },
-            setSortType = mainPageViewModel::setCollectionSortType,
-            toggleSortDirection = {
-                mainPageViewModel.setCollectionSortDirection(
-                    if (state.sortDirection == SortDirection.ASC) SortDirection.DESC else SortDirection.ASC
-                )
-            },
-            sortType = state.sortType,
-            sortDirection = state.sortDirection,
             key = { it?.id },
             contentType = ALL_COLLECTIONS_CONTENT_TYPE,
             emptyTitle = CoreRes.string.empty_collections.toTextSpec(),
             emptyDescription = CoreRes.string.empty_collections_explanations.toTextSpec(),
-            // TODO SORT V2: Use specific sort list
-            sortOptions = SortType.Generic.ALL,
+            sortUiSpec = state.sortUiSpec,
         ) { collection ->
             BigPreviewComposable(
                 modifier = Modifier.animateItem(),

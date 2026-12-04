@@ -109,11 +109,30 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
+            ORDER BY userUpdatedAt ASC
+        """
+    )
+    fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomArtistPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomArtistPreview 
             ORDER BY addedDate ASC
             LIMIT :limit OFFSET :offset
         """
     )
     suspend fun getAllByDateAsc(limit: Int, offset: Int): List<RoomArtistPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomArtistPreview 
+            ORDER BY userUpdatedAt ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByUserUpdatedAtAsc(limit: Int, offset: Int): List<RoomArtistPreview>
 
     @Transaction
     @Query(
@@ -128,11 +147,30 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
+            ORDER BY userUpdatedAt DESC
+        """
+    )
+    fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomArtistPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomArtistPreview 
             ORDER BY addedDate DESC
             LIMIT :limit OFFSET :offset
         """
     )
     suspend fun getAllByDateDesc(limit: Int, offset: Int): List<RoomArtistPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomArtistPreview 
+            ORDER BY userUpdatedAt DESC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByUserUpdatedAtDesc(limit: Int, offset: Int): List<RoomArtistPreview>
 
     @Transaction
     @Query(

@@ -3,13 +3,12 @@ package com.github.enteraname74.soulsearching.domain.model
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-// TODO SORT V2: Add custom sorts for Albums, Artists, Playlists,...
 @Serializable
 sealed interface SortType {
     val value: Int
 
     @Serializable
-    sealed interface Generic : Music {
+    sealed interface Generic : Music, Collection, Playlist, Album, Artist {
 
         @Serializable
         @SerialName("Name")
@@ -24,6 +23,12 @@ sealed interface SortType {
         }
 
         @Serializable
+        @SerialName("ModifiedDate")
+        data object ModifiedDate : Generic {
+            override val value: Int = 3
+        }
+
+        @Serializable
         @SerialName("NbPlayed")
         data object NbPlayed : Generic {
             override val value: Int = 2
@@ -33,7 +38,8 @@ sealed interface SortType {
             val ALL: List<Generic> = listOf(
                 Name,
                 AddedDate,
-                NbPlayed
+                NbPlayed,
+                ModifiedDate,
             )
         }
     }
@@ -41,17 +47,63 @@ sealed interface SortType {
     @Serializable
     sealed interface Music : SortType {
 
-        @Serializable
-        @SerialName("ModifiedDate")
-        data object ModifiedDate : Music {
-            override val value: Int = 3
-        }
-
         companion object {
             val ALL: List<Music> = listOf(
                 Generic.Name,
                 Generic.AddedDate,
-                ModifiedDate,
+                Generic.ModifiedDate,
+                Generic.NbPlayed
+            )
+        }
+    }
+
+    @Serializable
+    sealed interface Playlist : SortType {
+
+        companion object {
+            val ALL: List<Playlist> = listOf(
+                Generic.Name,
+                Generic.AddedDate,
+                Generic.ModifiedDate,
+                Generic.NbPlayed
+            )
+        }
+    }
+
+    @Serializable
+    sealed interface Collection : SortType {
+
+        companion object {
+            val ALL: List<Collection> = listOf(
+                Generic.Name,
+                Generic.AddedDate,
+                Generic.ModifiedDate,
+                Generic.NbPlayed
+            )
+        }
+    }
+
+    @Serializable
+    sealed interface Artist : SortType {
+
+        companion object {
+            val ALL: List<Artist> = listOf(
+                Generic.Name,
+                Generic.AddedDate,
+                Generic.ModifiedDate,
+                Generic.NbPlayed
+            )
+        }
+    }
+
+    @Serializable
+    sealed interface Album : SortType {
+
+        companion object {
+            val ALL: List<Album> = listOf(
+                Generic.Name,
+                Generic.AddedDate,
+                Generic.ModifiedDate,
                 Generic.NbPlayed
             )
         }
@@ -63,8 +115,8 @@ sealed interface SortType {
         private val ALL: List<SortType> = listOf(
             Generic.Name,
             Generic.AddedDate,
+            Generic.ModifiedDate,
             Generic.NbPlayed,
-            Music.ModifiedDate,
         )
 
         fun from(value: Int): SortType? =

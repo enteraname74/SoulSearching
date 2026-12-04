@@ -5,11 +5,9 @@ import com.github.enteraname74.soulsearching.domain.model.Artist
 import com.github.enteraname74.soulsearching.domain.model.Cover
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.Scope
-import com.github.enteraname74.soulsearching.domain.model.Playlist
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
 import com.github.enteraname74.soulsearching.domain.util.AppDirectories
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
-import kotlinx.coroutines.flow.firstOrNull
 import org.jaudiotagger.audio.AudioFile
 import org.jaudiotagger.audio.AudioFileIO
 import org.jaudiotagger.tag.FieldKey
@@ -17,7 +15,6 @@ import org.jaudiotagger.tag.Tag
 import java.io.File
 import java.net.URLConnection
 import java.nio.file.Files
-import kotlin.uuid.Uuid
 
 /**
  * Class handling music fetching for desktop application.
@@ -85,19 +82,34 @@ internal class MusicFetcherDesktopImpl(
                     val albumArtist = tag.getFirst(FieldKey.ALBUM_ARTIST)?.takeIf { it.isNotBlank() }
                     val artist = tag.getFirst(FieldKey.ARTIST)
 
+                    val addedDate = DateUtils.nowInstant()
+
                     val artists: List<Artist> = buildList {
                         if (albumArtist != null && albumArtist != artist) {
-                            add(Artist(artistName = albumArtist))
+                            add(
+                                Artist(
+                                    artistName = albumArtist,
+                                    addedDate = addedDate,
+                                    userUpdatedAt = addedDate,
+                                )
+                            )
                         }
-                        add(Artist(artistName = artist))
+                        add(
+                            Artist(
+                                artistName = artist,
+                                addedDate = addedDate,
+                                userUpdatedAt = addedDate,
+                            )
+                        )
                     }
 
-                    val addedDate = DateUtils.nowInstant()
                     val musicToAdd = Music(
                         name = tag.getFirst(FieldKey.TITLE),
                         album = Album(
                             albumName = tag.getFirst(FieldKey.ALBUM),
                             artist = artists.first(),
+                            addedDate = addedDate,
+                            userUpdatedAt = addedDate,
                         ),
                         artists = artists,
                         duration = (audioFile.audioHeader.trackLength * 1_000).toLong(),

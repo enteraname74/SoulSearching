@@ -12,6 +12,7 @@ import kotlin.uuid.Uuid
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.favorite
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 
 /**
  * Utilities for fetching musics on current device.
@@ -98,11 +99,14 @@ abstract class MusicFetcher(
 
     protected suspend fun ensureFavoritePlaylistCreated() {
         if (commonPlaylistUseCase.observeFavorite().firstOrNull() == null) {
+            val addedDate = DateUtils.nowInstant()
             commonPlaylistUseCase.upsert(
                 Playlist(
                     playlistId = Uuid.random(),
                     name = CoreRes.string.favorite.toTextSpec().suspendedString(),
-                    isFavorite = true
+                    isFavorite = true,
+                    addedDate = addedDate,
+                    userUpdatedAt = addedDate,
                 )
             )
         }

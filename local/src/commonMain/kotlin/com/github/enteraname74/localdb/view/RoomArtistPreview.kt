@@ -9,14 +9,14 @@ import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
-@DatabaseView(
-    """
+internal const val ROOM_ARTIST_PREVIEW_QUERY_V26 = """
         SELECT 
         artist.artistId AS id, 
         artist.remoteId,
         artist.artistName AS name, 
         artist.cover_devicePathSpecKey AS coverFolderKey,
         artist.addedDate, 
+        artist.userUpdatedAt, 
         artist.nbPlayed, 
         artist.cover_url AS coverUrl, 
         (SELECT COUNT(*) FROM RoomMusicArtist AS musicArtist WHERE musicArtist.artistId = artist.artistId) AS totalMusics, 
@@ -59,12 +59,14 @@ import kotlin.uuid.Uuid
         FROM RoomArtist AS artist 
         WHERE artist.scope != 'SharedPlayedList'
     """
-)
+
+@DatabaseView(ROOM_ARTIST_PREVIEW_QUERY_V26)
 data class RoomArtistPreview(
     val id: Uuid,
     val remoteId: Uuid?,
     val name: String,
     val addedDate: Instant,
+    val userUpdatedAt: Instant,
     val nbPlayed: Int,
     val totalMusics: Int,
     val coverId: Uuid?,

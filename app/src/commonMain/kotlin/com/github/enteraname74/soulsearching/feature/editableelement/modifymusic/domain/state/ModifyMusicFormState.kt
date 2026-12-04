@@ -146,11 +146,11 @@ sealed interface ModifyMusicFormState {
 
         fun isFormValid(): Boolean = textFields.all { it.isValid() }
 
-        fun getMusicName(): String = textFields.first { it.id == MUSIC_NAME }.value
-        fun getAlbumName(): String = textFields.first { it.id == ALBUM_NAME }.value
-        fun getAlbumPosition(): String = textFields.first { it.id == POSITION_IN_ALBUM }.value
-        fun getAlbumArtist(): String = textFields.first { it.id == ALBUM_ARTIST }.value
-        fun getArtistsName(): List<String> = (4 until textFields.size).map { textFields[it].value }
+        fun getMusicName(): String = textFields.first { it.id == MUSIC_NAME }.value.trim()
+        fun getAlbumName(): String = textFields.first { it.id == ALBUM_NAME }.value.trim()
+        fun getAlbumPosition(): Int? = textFields.first { it.id == POSITION_IN_ALBUM }.value.trim().toIntOrNull()
+        fun getAlbumArtist(): String = textFields.first { it.id == ALBUM_ARTIST }.value.trim()
+        fun getArtistsName(): List<String> = (4 until textFields.size).map { textFields[it].value.trim() }
 
         companion object {
             private const val MUSIC_NAME = "MUSIC_NAME"

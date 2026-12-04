@@ -50,11 +50,13 @@ internal class RoomCollectionLocalDataSourceImpl(
                             SortType.Generic.AddedDate -> appDatabase.collectionDao.getAllPagedByDateAsc()
                             SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameAsc()
                             SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedAsc()
+                            SortType.Generic.ModifiedDate -> appDatabase.collectionDao.getAllPagedByUserUpdatedAtAsc()
                         }
                         SortDirection.DESC -> when (sortType) {
                             SortType.Generic.AddedDate -> appDatabase.collectionDao.getAllPagedByDateDesc()
                             SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameDesc()
                             SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedDesc()
+                            SortType.Generic.ModifiedDate -> appDatabase.collectionDao.getAllPagedByUserUpdatedAtDesc()
                         }
                     }
                 },
@@ -115,10 +117,16 @@ internal class RoomCollectionLocalDataSourceImpl(
             previews.map { it.toCollectionPreview() }
         }
 
-    override suspend fun create(name: String): Collection =
-        Collection(name = name.trim()).also {
+    override suspend fun create(name: String): Collection {
+        val addedDate = DateUtils.nowInstant()
+        return Collection(
+            name = name.trim(),
+            addedDate = addedDate,
+            userUpdatedAt = addedDate,
+        ).also {
             appDatabase.collectionDao.upsert(it.toRoomCollection())
         }
+    }
 
     override suspend fun upsertAll(collections: List<Collection>, keepUpdatedAt: Boolean) {
         appDatabase.collectionDao.upsertAll(

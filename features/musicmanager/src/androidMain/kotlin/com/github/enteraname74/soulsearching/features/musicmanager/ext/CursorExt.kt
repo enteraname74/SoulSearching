@@ -17,19 +17,34 @@ fun Cursor.toMusic(): Music? =
         val albumArtist = this.getFilteredSafeString(6).takeIf { it.isNotBlank() }
         val artist = this.getFilteredSafeString(1)
 
+        val addedDate = DateUtils.nowInstant()
+
         val artists: List<Artist> = buildList {
             if (albumArtist != null && albumArtist != artist) {
-                add(Artist(artistName = albumArtist))
+                add(
+                    Artist(
+                        artistName = albumArtist,
+                        addedDate = addedDate,
+                        userUpdatedAt = addedDate,
+                    )
+                )
             }
-            add(Artist(artistName = artist))
+            add(
+                Artist(
+                    artistName = artist,
+                    addedDate = addedDate,
+                    userUpdatedAt = addedDate,
+                )
+            )
         }
 
-        val addedDate = DateUtils.nowInstant()
         Music(
             name = this.getFilteredSafeString(0),
             album = Album(
                 albumName = this.getFilteredSafeString(2),
                 artist = artists.first(),
+                addedDate = addedDate,
+                userUpdatedAt = addedDate,
             ),
             artists = artists,
             duration = this.getLong(3),

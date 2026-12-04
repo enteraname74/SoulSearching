@@ -9,7 +9,6 @@ import com.github.enteraname74.localdb.model.cover.RoomSimpleCover
 import com.github.enteraname74.localdb.model.cover.toRoomSimpleCover
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.Scope
-import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -38,7 +37,7 @@ data class RoomMusic(
     val localPath: String?,
     val remotePath: String?,
     val folder: String = "",
-    val addedDate: Instant = Clock.System.now(),
+    val addedDate: Instant,
     val userUpdatedAt: Instant,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,

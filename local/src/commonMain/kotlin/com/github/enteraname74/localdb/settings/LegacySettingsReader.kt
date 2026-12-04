@@ -20,24 +20,23 @@ internal class LegacySettingsReader(private val settings: Settings) {
                 ?: SortType.DEFAULT,
             directionKey = Keys.MusicSortDirection,
         ),
-        // TODO SORT V2: Add specific sorts
         albumSortSetup = sort(
-            type = (SortType.from(settings[Keys.AlbumSortType, SortType.DEFAULT.value]) as? SortType.Generic)
+            type = (SortType.from(settings[Keys.AlbumSortType, SortType.DEFAULT.value]) as? SortType.Album)
                 ?: SortType.DEFAULT,
             directionKey = Keys.AlbumSortDirection
         ),
         artistSortSetup = sort(
-            type = (SortType.from(settings[Keys.ArtistSortType, SortType.DEFAULT.value]) as? SortType.Generic)
+            type = (SortType.from(settings[Keys.ArtistSortType, SortType.DEFAULT.value]) as? SortType.Artist)
                 ?: SortType.DEFAULT,
             directionKey = Keys.AlbumSortDirection
         ),
         playlistSortSetup = sort(
-            type = (SortType.from(settings[Keys.PlaylistSortType, SortType.DEFAULT.value]) as? SortType.Generic)
+            type = (SortType.from(settings[Keys.PlaylistSortType, SortType.DEFAULT.value]) as? SortType.Playlist)
                 ?: SortType.DEFAULT,
             directionKey = Keys.AlbumSortDirection
         ),
         collectionSortSetup = sort(
-            type = (SortType.from(settings[Keys.CollectionSortType, SortType.DEFAULT.value]) as? SortType.Generic)
+            type = (SortType.from(settings[Keys.CollectionSortType, SortType.DEFAULT.value]) as? SortType.Collection)
                 ?: SortType.DEFAULT,
             directionKey = Keys.AlbumSortDirection
         ),

@@ -44,19 +44,19 @@ data class RoomSoulSearchingSettings(
             direction = musicSort.direction,
         ),
         albumSortSetup = SoulSearchingSettings.SortSetup(
-            type = albumSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            type = albumSort.type as? SortType.Album ?: SortType.DEFAULT,
             direction = albumSort.direction,
         ),
         artistSortSetup = SoulSearchingSettings.SortSetup(
-            type = artistSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            type = artistSort.type as? SortType.Artist ?: SortType.DEFAULT,
             direction = artistSort.direction,
         ),
         playlistSortSetup = SoulSearchingSettings.SortSetup(
-            type = playlistSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            type = playlistSort.type as? SortType.Playlist ?: SortType.DEFAULT,
             direction = playlistSort.direction,
         ),
         collectionSortSetup = SoulSearchingSettings.SortSetup(
-            type = collectionSort.type as? SortType.Generic ?: SortType.DEFAULT,
+            type = collectionSort.type as? SortType.Collection ?: SortType.DEFAULT,
             direction = collectionSort.direction,
         ),
         playerSettings = player.toDomain(),

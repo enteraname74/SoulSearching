@@ -177,7 +177,7 @@ internal class RoomMusicLocalDataSourceImpl(
                         SortType.Generic.AddedDate -> getAllByDateAsc()
                         SortType.Generic.Name -> getAllByNameAsc()
                         SortType.Generic.NbPlayed -> getAllByNbPlayedAsc()
-                        SortType.Music.ModifiedDate -> getAllByUserUpdatedAtAsc()
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc()
                     }
                 }
 
@@ -186,7 +186,7 @@ internal class RoomMusicLocalDataSourceImpl(
                         SortType.Generic.AddedDate -> getAllByDateDesc()
                         SortType.Generic.Name -> getAllByNameDesc()
                         SortType.Generic.NbPlayed -> getAllByNbPlayedDesc()
-                        SortType.Music.ModifiedDate -> getAllByUserUpdatedAtDesc()
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc()
                     }
                 }
             }
@@ -207,7 +207,7 @@ internal class RoomMusicLocalDataSourceImpl(
                         SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
                         SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
-                        SortType.Music.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
                     }
                 }
 
@@ -216,7 +216,7 @@ internal class RoomMusicLocalDataSourceImpl(
                         SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
                         SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
-                        SortType.Music.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
                     }
                 }
             }
@@ -247,7 +247,7 @@ internal class RoomMusicLocalDataSourceImpl(
                                     SortType.Generic.AddedDate -> appDatabase.musicDao.getAllPagedByDateAsc()
                                     SortType.Generic.Name -> appDatabase.musicDao.getAllPagedByNameAsc()
                                     SortType.Generic.NbPlayed -> appDatabase.musicDao.getAllPagedByNbPlayedAsc()
-                                    SortType.Music.ModifiedDate -> appDatabase.musicDao.getAllPagedByUserUpdatedAtAsc()
+                                    SortType.Generic.ModifiedDate -> appDatabase.musicDao.getAllPagedByUserUpdatedAtAsc()
                                 }
                             }
 
@@ -256,7 +256,7 @@ internal class RoomMusicLocalDataSourceImpl(
                                     SortType.Generic.AddedDate -> appDatabase.musicDao.getAllPagedByDateDesc()
                                     SortType.Generic.Name -> appDatabase.musicDao.getAllPagedByNameDesc()
                                     SortType.Generic.NbPlayed -> appDatabase.musicDao.getAllPagedByNbPlayedDesc()
-                                    SortType.Music.ModifiedDate -> appDatabase.musicDao.getAllPagedByUserUpdatedAtDesc()
+                                    SortType.Generic.ModifiedDate -> appDatabase.musicDao.getAllPagedByUserUpdatedAtDesc()
                                 }
                             }
                         }

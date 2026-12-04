@@ -19,7 +19,6 @@ import com.github.enteraname74.soulsearching.coreui.list.LazyVerticalGridCompat
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
 import com.github.enteraname74.soulsearching.coreui.utils.OptionalPaddingForPlayerSpacer
 import com.github.enteraname74.soulsearching.coreui.utils.PlayerMinimisedHeight
-import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import kotlin.uuid.Uuid
 
@@ -43,13 +42,8 @@ private fun mainPageListPaddingValues(): PaddingValues =
 fun <T, S : SortType> MainPageList(
     list: List<T>,
     title: SoulTextSpec,
-    sortOptions: List<S>,
     rightComposable: @Composable () -> Unit = {},
-    setSortType: (S) -> Unit = {},
-    toggleSortDirection: () -> Unit = {},
-    sortType: S,
-    sortDirection: SortDirection = SortDirection.DEFAULT,
-    isUsingSort: Boolean = true,
+    sortUiSpec: SortUiSpec<S>?,
     key: ((T) -> Any)?,
     contentType: (T) -> Any,
     emptyTitle: SoulTextSpec,
@@ -63,13 +57,8 @@ fun <T, S : SortType> MainPageList(
     ) {
         SubMenuComposable(
             title = title,
-            setSortType = setSortType,
-            toggleSortDirection = toggleSortDirection,
-            sortType = sortType,
-            sortDirection = sortDirection,
+            sortUiSpec = sortUiSpec,
             rightComposable = rightComposable,
-            isUsingSort = isUsingSort,
-            sortOptions = sortOptions,
         )
         LazyVerticalGridCompat(
             modifier = Modifier.fillMaxWidth(),
@@ -118,13 +107,8 @@ fun <T, S : SortType> MainPageList(
 fun <T : Any, S : SortType> MainPageListPaged(
     list: LazyPagingItems<T>,
     title: SoulTextSpec,
-    sortOptions: List<S>,
+    sortUiSpec: SortUiSpec<S>?,
     rightComposable: @Composable () -> Unit = {},
-    setSortType: (S) -> Unit = {},
-    toggleSortDirection: () -> Unit = {},
-    sortType: S,
-    sortDirection: SortDirection = SortDirection.DEFAULT,
-    isUsingSort: Boolean = true,
     key: ((T?) -> Any?)?,
     contentType: Any,
     emptyTitle: SoulTextSpec?,
@@ -138,13 +122,8 @@ fun <T : Any, S : SortType> MainPageListPaged(
     ) {
         SubMenuComposable(
             title = title,
-            setSortType = setSortType,
-            toggleSortDirection = toggleSortDirection,
-            sortType = sortType,
-            sortDirection = sortDirection,
+            sortUiSpec = sortUiSpec,
             rightComposable = rightComposable,
-            isUsingSort = isUsingSort,
-            sortOptions = sortOptions,
         )
         LazyVerticalGridCompat(
             modifier = Modifier.fillMaxWidth(),

@@ -13,16 +13,16 @@ import kotlinx.coroutines.launch
 
 interface SortingInformationDelegate {
     val musicSortingInformation: Flow<SortingInformation<SortType.Music>>
-    val artistSortingInformation: Flow<SortingInformation<SortType.Generic>>
-    val albumSortingInformation: Flow<SortingInformation<SortType.Generic>>
-    val playlistSortingInformation: Flow<SortingInformation<SortType.Generic>>
-    val collectionSortingInformation: Flow<SortingInformation<SortType.Generic>>
+    val artistSortingInformation: Flow<SortingInformation<SortType.Artist>>
+    val albumSortingInformation: Flow<SortingInformation<SortType.Album>>
+    val playlistSortingInformation: Flow<SortingInformation<SortType.Playlist>>
+    val collectionSortingInformation: Flow<SortingInformation<SortType.Collection>>
 
     fun setMusicSortType(type: SortType.Music)
-    fun setArtistSortType(type: SortType.Generic)
-    fun setAlbumSortType(type: SortType.Generic)
-    fun setPlaylistSortType(type: SortType.Generic)
-    fun setCollectionSortType(type: SortType.Generic)
+    fun setArtistSortType(type: SortType.Artist)
+    fun setAlbumSortType(type: SortType.Album)
+    fun setPlaylistSortType(type: SortType.Playlist)
+    fun setCollectionSortType(type: SortType.Collection)
 
     fun setMusicSortDirection(direction: SortDirection)
     fun setArtistSortDirection(direction: SortDirection)
@@ -40,28 +40,28 @@ class SortingInformationDelegateImpl(
         settingsRepository.observeSettings().map { settings -> selector(settings).let { SortingInformation(it.type, it.direction) } }
 
     override val musicSortingInformation: Flow<SortingInformation<SortType.Music>> = settingsFlow { it.musicSortSetup }
-    override val artistSortingInformation: Flow<SortingInformation<SortType.Generic>> = settingsFlow { it.artistSortSetup }
-    override val albumSortingInformation: Flow<SortingInformation<SortType.Generic>> = settingsFlow { it.albumSortSetup }
-    override val playlistSortingInformation: Flow<SortingInformation<SortType.Generic>> = settingsFlow { it.playlistSortSetup }
-    override val collectionSortingInformation: Flow<SortingInformation<SortType.Generic>> = settingsFlow { it.collectionSortSetup }
+    override val artistSortingInformation: Flow<SortingInformation<SortType.Artist>> = settingsFlow { it.artistSortSetup }
+    override val albumSortingInformation: Flow<SortingInformation<SortType.Album>> = settingsFlow { it.albumSortSetup }
+    override val playlistSortingInformation: Flow<SortingInformation<SortType.Playlist>> = settingsFlow { it.playlistSortSetup }
+    override val collectionSortingInformation: Flow<SortingInformation<SortType.Collection>> = settingsFlow { it.collectionSortSetup }
 
     override fun setMusicSortType(type: SortType.Music) {
         scope.launch { settingsRepository.setMusicSortType(type) }
     }
 
-    override fun setArtistSortType(type: SortType.Generic) {
+    override fun setArtistSortType(type: SortType.Artist) {
         scope.launch { settingsRepository.setArtistSortType(type) }
     }
 
-    override fun setAlbumSortType(type: SortType.Generic) {
+    override fun setAlbumSortType(type: SortType.Album) {
         scope.launch { settingsRepository.setAlbumSortType(type) }
     }
 
-    override fun setPlaylistSortType(type: SortType.Generic) {
+    override fun setPlaylistSortType(type: SortType.Playlist) {
         scope.launch { settingsRepository.setPlaylistSortType(type) }
     }
 
-    override fun setCollectionSortType(type: SortType.Generic) {
+    override fun setCollectionSortType(type: SortType.Collection) {
         scope.launch { settingsRepository.setCollectionSortType(type) }
     }
 

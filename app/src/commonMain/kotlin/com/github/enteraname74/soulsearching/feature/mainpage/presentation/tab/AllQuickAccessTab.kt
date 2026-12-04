@@ -40,16 +40,14 @@ fun allQuickAccessTab(
     screen = {
         val quickAccessState: AllQuickAccessState by mainPageViewModel.allQuickAccessState.collectAsState()
 
-        MainPageList(
+        MainPageList<QuickAccessible, SortType>(
             list = quickAccessState.allQuickAccess,
             title = CoreRes.string.quick_access.toTextSpec(),
-            isUsingSort = false,
+            sortUiSpec = null,
             key = null,
             contentType = { ALL_QUICK_ACCESS_CONTENT_TYPE },
             emptyTitle = CoreRes.string.empty_quick_access.toTextSpec(),
             emptyDescription = CoreRes.string.empty_quick_access_explanations.toTextSpec(),
-            sortOptions = SortType.Generic.ALL,
-            sortType = SortType.DEFAULT,
         ) { element ->
             element.ToPreview(
                 modifier = Modifier

@@ -35,6 +35,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 
 class ModifyCollectionViewModel(
     private val commonCollectionUseCase: CommonCollectionUseCase,
@@ -173,13 +174,23 @@ class ModifyCollectionViewModel(
                     feedbackPopUpManager.showErrorIfAny(newCoverResult)
                 }
                 is SoulResult.Success -> {
-                    commonCollectionUseCase.upsert(
-                        state.initialCollection.collection.copy(
-                            name = form.getCollectionName().trim(),
-                            cover = newCoverResult.data,
+                    val initialCollection = state.initialCollection.collection
+                    val newName = form.getCollectionName()
+
+                    // The edit state starts from the displayed cover (CollectionWithMusics.cover), which can be
+                    // derived from the songs, so the comparison must be made against it, not the stored one.
+                    val isCoverUnchanged = newCoverResult.data == state.initialCollection.cover
+                    val isNameUnchanged = newName == initialCollection.name
+
+                    if (!isCoverUnchanged || !isNameUnchanged) {
+                        commonCollectionUseCase.upsert(
+                            initialCollection.copy(
+                                name = newName,
+                                cover = if (isCoverUnchanged) initialCollection.cover else newCoverResult.data,
+                                userUpdatedAt = DateUtils.nowInstant(),
+                            )
                         )
-                    )
-                    loadingManager.stopLoading()
+                    }
                     loadingManager.stopLoading()
                     navigation.value = ModifyCollectionNavigationState.Back
                 }

@@ -3,10 +3,9 @@ package com.github.enteraname74.soulsearching.domain.model
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.domain.util.serializer.InstantSerializer
 import kotlinx.serialization.Serializable
-import kotlin.time.Clock
+import kotlin.math.max
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
-import kotlin.math.max
 
 /**
  * Represent an artist with information related to it.
@@ -19,7 +18,8 @@ data class Artist(
     val artistName: String,
     val cover: Cover.Simple? = null,
     @Serializable(with = InstantSerializer::class)
-    val addedDate: Instant = Clock.System.now(),
+    val addedDate: Instant,
+    val userUpdatedAt: Instant,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     val lastUpdatedMillis: Long? = DateUtils.now(),

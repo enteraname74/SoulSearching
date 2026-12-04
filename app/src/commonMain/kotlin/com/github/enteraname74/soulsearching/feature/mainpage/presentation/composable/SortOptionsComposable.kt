@@ -37,13 +37,17 @@ import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import org.jetbrains.compose.resources.DrawableResource
 
+data class SortUiSpec<T : SortType>(
+    val options: List<T>,
+    val setSortType: (T) -> Unit,
+    val toggleSortDirection: () -> Unit,
+    val sortType: T,
+    val sortDirection: SortDirection,
+)
+
 @Composable
 fun <T : SortType> SortOptionsComposable(
-    options: List<T>,
-    setSortType: (T) -> Unit,
-    toggleSortDirection: () -> Unit,
-    sortType: T,
-    sortDirection: SortDirection,
+    sortUiSpec: SortUiSpec<T>,
     colors: SoulButtonColors = SoulButtonDefaults.secondaryColors()
 ) {
     var isExpanded by rememberSaveable {
@@ -54,18 +58,18 @@ fun <T : SortType> SortOptionsComposable(
             colors = colors,
             buttons = listOf(
                 SoulSegmentedIconButton(
-                    data = sortType.icon(),
+                    data = sortUiSpec.sortType.icon(),
                     contentPadding = SoulButtonDefaults.contentPadding(
                         horizontal = 0.dp,
                     ),
                     onClick = { isExpanded = !isExpanded },
                 ),
                 SoulSegmentedIconButton(
-                    data = sortDirection.icon(),
+                    data = sortUiSpec.sortDirection.icon(),
                     contentPadding = SoulButtonDefaults.contentPadding(
                         horizontal = 0.dp,
                     ),
-                    onClick = toggleSortDirection,
+                    onClick = sortUiSpec.toggleSortDirection,
                 )
             )
         )
@@ -74,12 +78,12 @@ fun <T : SortType> SortOptionsComposable(
             containerColor = colors.containerColor,
             onDismissRequest = { isExpanded = false },
         ) {
-            options.forEach { type ->
+            sortUiSpec.options.forEach { type ->
                 SortTypeItem(
                     sortType = type,
                     contentColor = colors.contentColor,
                     onClick = {
-                        setSortType(type)
+                        sortUiSpec.setSortType(type)
                         isExpanded = false
                     },
                 )
@@ -119,7 +123,7 @@ private fun SortType.icon(): DrawableResource =
         SortType.Generic.AddedDate -> CoreRes.drawable.ic_schedule
         SortType.Generic.Name -> CoreRes.drawable.ic_sort_by_alpha
         SortType.Generic.NbPlayed -> CoreRes.drawable.ic_pin_filled
-        SortType.Music.ModifiedDate -> CoreRes.drawable.ic_edit_filled
+        SortType.Generic.ModifiedDate -> CoreRes.drawable.ic_edit_filled
     }
 
 @Composable
@@ -128,7 +132,7 @@ private fun SortType.title(): SoulTextSpec =
         SortType.Generic.AddedDate -> CoreRes.string.sort_by_added_date
         SortType.Generic.Name -> CoreRes.string.sort_by_name
         SortType.Generic.NbPlayed -> CoreRes.string.sort_by_most_listened
-        SortType.Music.ModifiedDate -> CoreRes.string.sort_by_modified_date
+        SortType.Generic.ModifiedDate -> CoreRes.string.sort_by_modified_date
     }.toTextSpec()
 
 private fun SortDirection.icon(): DrawableResource =
