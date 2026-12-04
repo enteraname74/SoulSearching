@@ -83,4 +83,6 @@ interface ArtistDataSource {
      * Retrieves a flow of the total of artists shown in the library.
      */
     fun getTotal(): Flow<Int>
+
+    suspend fun incrementNbPlayed(artistId: Uuid)
 }

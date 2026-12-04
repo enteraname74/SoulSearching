@@ -296,4 +296,14 @@ interface PlaylistDao {
 
     @Query("SELECT COUNT(*) FROM RoomPlaylistPreview")
     fun getTotal(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomPlaylist
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdatedMillis = :lastUpdatedMillis
+        WHERE playlistId = :playlistId
+        """
+    )
+    suspend fun incrementNbPlayed(playlistId: Uuid, lastUpdatedMillis: Long)
 }

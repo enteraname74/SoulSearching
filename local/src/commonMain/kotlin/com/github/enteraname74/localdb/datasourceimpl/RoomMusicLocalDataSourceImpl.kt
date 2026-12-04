@@ -580,6 +580,13 @@ internal class RoomMusicLocalDataSourceImpl(
 
     override fun getTotalMusicFolders(): Flow<Int> =
         appDatabase.musicDao.getTotalMusicFolders()
+
+    override suspend fun incrementNbPlayed(musicId: Uuid) {
+        appDatabase.musicDao.incrementNbPlayed(
+            musicId = musicId,
+            lastUpdatedMillis = DateUtils.now(),
+        )
+    }
 }
 
 private const val DEFAULT_ANDROID_AUTO_PAGE_SIZE: Int = 50

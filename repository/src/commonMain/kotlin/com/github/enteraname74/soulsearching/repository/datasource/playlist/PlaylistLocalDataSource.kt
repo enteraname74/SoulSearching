@@ -80,4 +80,6 @@ interface PlaylistLocalDataSource {
      * Retrieves a flow of the total of playlists shown in the library.
      */
     fun getTotal(): Flow<Int>
+
+    suspend fun incrementNbPlayed(playlistId: Uuid)
 }

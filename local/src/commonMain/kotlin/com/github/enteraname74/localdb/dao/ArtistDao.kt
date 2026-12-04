@@ -271,4 +271,14 @@ interface ArtistDao {
 
     @Query("SELECT COUNT(*) FROM RoomArtistPreview")
     fun getTotal(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomArtist
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdatedMillis = :lastUpdatedMillis
+        WHERE artistId = :artistId
+        """
+    )
+    suspend fun incrementNbPlayed(artistId: Uuid, lastUpdatedMillis: Long)
 }

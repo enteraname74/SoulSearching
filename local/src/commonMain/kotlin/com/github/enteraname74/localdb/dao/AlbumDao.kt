@@ -307,4 +307,14 @@ interface AlbumDao {
 
     @Query("SELECT COUNT(*) FROM RoomAlbumPreview")
     fun getTotal(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomAlbum
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdatedMillis = :lastUpdatedMillis
+        WHERE albumId = :albumId
+        """
+    )
+    suspend fun incrementNbPlayed(albumId: Uuid, lastUpdatedMillis: Long)
 }

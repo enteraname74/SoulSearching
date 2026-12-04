@@ -89,4 +89,6 @@ interface AlbumDataSource {
      * Retrieves a flow of the total of albums shown in the library.
      */
     fun getTotal(): Flow<Int>
+
+    suspend fun incrementNbPlayed(albumId: Uuid)
 }

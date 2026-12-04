@@ -227,6 +227,13 @@ internal class RoomArtistDataSourceImpl(
 
     override fun getTotal(): Flow<Int> =
         appDatabase.artistDao.getTotal()
+
+    override suspend fun incrementNbPlayed(artistId: Uuid) {
+        appDatabase.artistDao.incrementNbPlayed(
+            artistId = artistId,
+            lastUpdatedMillis = DateUtils.now(),
+        )
+    }
 }
 
 private const val ARTIST_COVER_FOLDER_RETRIEVER_KEY = "ARTIST_COVER_FOLDER_RETRIEVER"

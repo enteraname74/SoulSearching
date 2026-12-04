@@ -334,4 +334,8 @@ class MusicRepositoryImpl(
 
     override fun getTotalMusicFolders(): Flow<Int> =
         musicLocalDataSource.getTotalMusicFolders()
+
+    override suspend fun incrementNbPlayed(musicId: Uuid) {
+        musicLocalDataSource.incrementNbPlayed(musicId)
+    }
 }

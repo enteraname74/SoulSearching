@@ -207,6 +207,13 @@ internal class RoomPlaylistLocalDataSourceImpl(
 
     override fun getTotal(): Flow<Int> =
         appDatabase.playlistDao.getTotal()
+
+    override suspend fun incrementNbPlayed(playlistId: Uuid) {
+        appDatabase.playlistDao.incrementNbPlayed(
+            playlistId = playlistId,
+            lastUpdatedMillis = DateUtils.now(),
+        )
+    }
 }
 
 private const val DEFAULT_ANDROID_AUTO_PAGE_SIZE: Int = 50

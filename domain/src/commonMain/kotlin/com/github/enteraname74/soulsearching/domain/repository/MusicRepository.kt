@@ -208,4 +208,9 @@ interface MusicRepository {
      * Retrieves a flow of the total of music folders shown in the library.
      */
     fun getTotalMusicFolders(): Flow<Int>
+
+    /**
+     * Increments the all time play counter in a single query, without saving the whole element.
+     */
+    suspend fun incrementNbPlayed(musicId: Uuid)
 }

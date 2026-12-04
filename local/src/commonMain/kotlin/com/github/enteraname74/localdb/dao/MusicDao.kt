@@ -1018,4 +1018,14 @@ interface MusicDao {
 
     @Query("SELECT COUNT(*) FROM RoomMusicFolderPreview")
     fun getTotalMusicFolders(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomMusic
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdateMillis = :lastUpdatedMillis
+        WHERE musicId = :musicId
+        """
+    )
+    suspend fun incrementNbPlayed(musicId: Uuid, lastUpdatedMillis: Long)
 }

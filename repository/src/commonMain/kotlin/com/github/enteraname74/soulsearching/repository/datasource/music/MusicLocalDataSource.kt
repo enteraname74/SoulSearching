@@ -189,4 +189,6 @@ interface MusicLocalDataSource {
      * Retrieves a flow of the total of music folders shown in the library.
      */
     fun getTotalMusicFolders(): Flow<Int>
+
+    suspend fun incrementNbPlayed(musicId: Uuid)
 }

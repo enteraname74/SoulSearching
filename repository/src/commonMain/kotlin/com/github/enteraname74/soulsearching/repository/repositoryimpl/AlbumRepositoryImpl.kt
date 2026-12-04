@@ -117,4 +117,8 @@ class AlbumRepositoryImpl(
 
     override fun getTotal(): Flow<Int> =
         albumDataSource.getTotal()
+
+    override suspend fun incrementNbPlayed(albumId: Uuid) {
+        albumDataSource.incrementNbPlayed(albumId)
+    }
 }

@@ -149,4 +149,8 @@ class PlaylistRepositoryImpl(
 
     override fun getTotal(): Flow<Int> =
         playlistLocalDataSource.getTotal()
+
+    override suspend fun incrementNbPlayed(playlistId: Uuid) {
+        playlistLocalDataSource.incrementNbPlayed(playlistId)
+    }
 }
