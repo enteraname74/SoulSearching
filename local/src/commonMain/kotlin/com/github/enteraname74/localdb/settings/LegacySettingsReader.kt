@@ -28,17 +28,17 @@ internal class LegacySettingsReader(private val settings: Settings) {
         artistSortSetup = sort(
             type = (SortType.from(settings[Keys.ArtistSortType, SortType.DEFAULT.value]) as? SortType.Artist)
                 ?: SortType.DEFAULT,
-            directionKey = Keys.AlbumSortDirection
+            directionKey = Keys.ArtistSortDirection
         ),
         playlistSortSetup = sort(
             type = (SortType.from(settings[Keys.PlaylistSortType, SortType.DEFAULT.value]) as? SortType.Playlist)
                 ?: SortType.DEFAULT,
-            directionKey = Keys.AlbumSortDirection
+            directionKey = Keys.PlaylistSortDirection
         ),
         collectionSortSetup = sort(
             type = (SortType.from(settings[Keys.CollectionSortType, SortType.DEFAULT.value]) as? SortType.Collection)
                 ?: SortType.DEFAULT,
-            directionKey = Keys.AlbumSortDirection
+            directionKey = Keys.CollectionSortDirection
         ),
         playerSettings = SoulSearchingSettings.PlayerSettings(
             isPlayerSwipeEnabled = settings[Keys.PlayerSwipe, true],

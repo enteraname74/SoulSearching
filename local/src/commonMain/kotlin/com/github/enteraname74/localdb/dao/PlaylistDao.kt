@@ -121,7 +121,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY userUpdatedAt ASC
+            ORDER BY userUpdatedAt ASC, id ASC
         """
     )
     fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomPlaylistPreview>
@@ -140,7 +140,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY userUpdatedAT ASC
+            ORDER BY userUpdatedAt ASC, id ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -159,7 +159,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY userUpdatedAt DESC
+            ORDER BY userUpdatedAt DESC, id DESC
         """
     )
     fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomPlaylistPreview>
@@ -178,7 +178,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview 
-            ORDER BY userUpdatedAt DESC
+            ORDER BY userUpdatedAt DESC, id DESC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -226,7 +226,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview
-            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC, id ASC
         """
     )
     fun getAllPagedByTotalMusicAsc(): PagingSource<Int, RoomPlaylistPreview>
@@ -235,7 +235,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview
-            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC, id ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -245,7 +245,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview
-            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC, id DESC
         """
     )
     fun getAllPagedByTotalMusicDesc(): PagingSource<Int, RoomPlaylistPreview>
@@ -254,7 +254,7 @@ interface PlaylistDao {
     @Query(
         """
             SELECT * FROM RoomPlaylistPreview
-            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC, id DESC
             LIMIT :limit OFFSET :offset
         """
     )

@@ -60,6 +60,7 @@ open class FetchAllMultipleArtistManagerImpl(
     override suspend fun unlinkMusicsOfArtist(artist: Artist) {
         val updatedAt = DateUtils.nowInstant()
         optimizedCachedData.musicsByPath.forEach { (key, value) ->
+            if (value.artists.none { it.artistId == artist.artistId }) return@forEach
             optimizedCachedData.musicsByPath[key] = value.copy(
                 artists = value.artists.filter { it.artistId != artist.artistId },
                 userUpdatedAt = updatedAt,

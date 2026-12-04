@@ -271,7 +271,7 @@ class ModifyMusicViewModel(
             formState.getAlbumPosition() == initialMusic.albumPosition &&
             formState.getAlbumArtist() == initialMusic.album.artist.artistName &&
             formState.getArtistsName() == initialMusic.artists.map { it.artistName } &&
-            dataState.coverEditMode.simple != initialMusic.cover
+            dataState.coverEditMode.simple.newCover == null
 
     fun navigateBack() {
         _navigationState.value = ModifyMusicNavigationState.Back

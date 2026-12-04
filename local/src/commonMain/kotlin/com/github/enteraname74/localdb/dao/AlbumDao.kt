@@ -117,7 +117,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY userUpdatedAt ASC
+            ORDER BY userUpdatedAt ASC, id ASC
         """
     )
     fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomAlbumPreview>
@@ -136,7 +136,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY userUpdatedAt ASC
+            ORDER BY userUpdatedAt ASC, id ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -155,7 +155,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY userUpdatedAt DESC
+            ORDER BY userUpdatedAt DESC, id DESC
         """
     )
     fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomAlbumPreview>
@@ -174,7 +174,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY userUpdatedAt DESC
+            ORDER BY userUpdatedAt DESC, id DESC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -222,7 +222,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview
-            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC
+            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC, id ASC
         """
     )
     fun getAllPagedByArtistNameAsc(): PagingSource<Int, RoomAlbumPreview>
@@ -231,7 +231,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview
-            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC
+            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC, id ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -241,7 +241,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview
-            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC
+            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC, id DESC
         """
     )
     fun getAllPagedByArtistNameDesc(): PagingSource<Int, RoomAlbumPreview>
@@ -250,7 +250,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview
-            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC
+            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC, id DESC
             LIMIT :limit OFFSET :offset
         """
     )

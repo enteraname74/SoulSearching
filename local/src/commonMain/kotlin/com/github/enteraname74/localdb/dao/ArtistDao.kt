@@ -109,7 +109,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
-            ORDER BY userUpdatedAt ASC
+            ORDER BY userUpdatedAt ASC, id ASC
         """
     )
     fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomArtistPreview>
@@ -128,7 +128,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
-            ORDER BY userUpdatedAt ASC
+            ORDER BY userUpdatedAt ASC, id ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -147,7 +147,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
-            ORDER BY userUpdatedAt DESC
+            ORDER BY userUpdatedAt DESC, id DESC
         """
     )
     fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomArtistPreview>
@@ -166,7 +166,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
-            ORDER BY userUpdatedAt DESC
+            ORDER BY userUpdatedAt DESC, id DESC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -214,7 +214,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview
-            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC, id ASC
         """
     )
     fun getAllPagedByTotalMusicAsc(): PagingSource<Int, RoomArtistPreview>
@@ -223,7 +223,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview
-            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC, id ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -233,7 +233,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview
-            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC, id DESC
         """
     )
     fun getAllPagedByTotalMusicDesc(): PagingSource<Int, RoomArtistPreview>
@@ -242,7 +242,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview
-            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC, id DESC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -293,7 +293,7 @@ interface ArtistDao {
     @Query(
         """
             SELECT * FROM RoomArtistPreview 
-            ORDER BY totalMusics DESC 
+            ORDER BY totalMusics DESC, id DESC
         """
     )
     fun getArtistsWithMostMusics(): PagingSource<Int, RoomArtistPreview>

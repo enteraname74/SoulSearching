@@ -53,6 +53,9 @@ data class Artist(
                 isInQuickAccess = cloudArtist.isInQuickAccess,
                 lastUpdatedMillis = cloudArtist.lastUpdateAtMillis,
                 scope = scope,
+                userUpdatedAt = Instant.fromEpochMilliseconds(
+                    max(userUpdatedAt.toEpochMilliseconds(), cloudArtist.userUpdatedAtMillis),
+                ),
             )
         }
 }
