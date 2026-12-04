@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">添加日期</string>
     <string name="sort_by_most_listened">最常收听</string>
     <string name="sort_by_name">字母顺序</string>
+    <string name="sort_by_modified_date">修改日期</string>
+    <string name="sort_by_album">专辑名称</string>
+    <string name="sort_by_artist">艺术家名称</string>
+    <string name="sort_by_total_of_musics">歌曲总数</string>
     <string name="remove_from_quick_access">从快捷访问中移除</string>
     <string name="remove_from_playlist">从歌单中移除</string>
     <string name="remove_from_played_list">从播放列表中移除</string>

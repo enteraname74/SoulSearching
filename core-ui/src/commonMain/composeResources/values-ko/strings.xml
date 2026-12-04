@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">추가한 날짜</string>
     <string name="sort_by_most_listened">가장 많이 들은 순</string>
     <string name="sort_by_name">가나다순</string>
+    <string name="sort_by_modified_date">수정한 날짜</string>
+    <string name="sort_by_album">앨범 이름</string>
+    <string name="sort_by_artist">아티스트 이름</string>
+    <string name="sort_by_total_of_musics">곡 수</string>
     <string name="remove_from_quick_access">빠른 액세스에서 제거</string>
     <string name="remove_from_playlist">플레이리스트에서 제거</string>
     <string name="remove_from_played_list">재생 대기열에서 제거</string>

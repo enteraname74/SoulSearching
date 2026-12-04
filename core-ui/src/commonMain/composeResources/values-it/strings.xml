@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">Data di aggiunta</string>
     <string name="sort_by_most_listened">Più ascoltati</string>
     <string name="sort_by_name">Alfabetico</string>
+    <string name="sort_by_modified_date">Data di modifica</string>
+    <string name="sort_by_album">Nome dell'album</string>
+    <string name="sort_by_artist">Nome dell'artista</string>
+    <string name="sort_by_total_of_musics">Totale dei brani</string>
     <string name="remove_from_quick_access">Rimuovi dall'accesso rapido</string>
     <string name="remove_from_playlist">Rimuovi dalla playlist</string>
     <string name="remove_from_played_list">Rimuovi dalla lista in riproduzione</string>

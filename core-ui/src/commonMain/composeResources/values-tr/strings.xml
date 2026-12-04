@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">Eklenme tarihi</string>
     <string name="sort_by_most_listened">En çok dinlenen</string>
     <string name="sort_by_name">Alfabetik</string>
+    <string name="sort_by_modified_date">Değiştirilme tarihi</string>
+    <string name="sort_by_album">Albüm adı</string>
+    <string name="sort_by_artist">Sanatçı adı</string>
+    <string name="sort_by_total_of_musics">Şarkı sayısı</string>
     <string name="remove_from_quick_access">Hızlı erişimden kaldır</string>
     <string name="remove_from_playlist">Çalma listesinden kaldır</string>
     <string name="remove_from_played_list">Çalma sırasından kaldır</string>

@@ -127,6 +127,7 @@ internal class RoomArtistDataSourceImpl(
                                 SortType.Generic.Name -> appDatabase.artistDao.getAllPagedByNameAsc()
                                 SortType.Generic.NbPlayed -> appDatabase.artistDao.getAllPagedByNbPlayedAsc()
                                 SortType.Generic.ModifiedDate -> appDatabase.artistDao.getAllPagedByUserUpdatedAtAsc()
+                                SortType.TotalMusic -> appDatabase.artistDao.getAllPagedByTotalMusicAsc()
                             }
                         }
                         SortDirection.DESC -> {
@@ -135,6 +136,7 @@ internal class RoomArtistDataSourceImpl(
                                 SortType.Generic.Name -> appDatabase.artistDao.getAllPagedByNameDesc()
                                 SortType.Generic.NbPlayed -> appDatabase.artistDao.getAllPagedByNbPlayedDesc()
                                 SortType.Generic.ModifiedDate -> appDatabase.artistDao.getAllPagedByUserUpdatedAtDesc()
+                                SortType.TotalMusic -> appDatabase.artistDao.getAllPagedByTotalMusicDesc()
                             }
                         }
                     }
@@ -160,6 +162,7 @@ internal class RoomArtistDataSourceImpl(
                         SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
                         SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
+                        SortType.TotalMusic -> getAllByTotalMusicAsc(limit = limit, offset = offset)
                     }
                 }
 
@@ -169,6 +172,7 @@ internal class RoomArtistDataSourceImpl(
                         SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
                         SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
+                        SortType.TotalMusic -> getAllByTotalMusicDesc(limit = limit, offset = offset)
                     }
                 }
             }

@@ -144,6 +144,7 @@ internal class RoomAlbumDataSourceImpl(
                                 SortType.Generic.Name -> appDatabase.albumDao.getAllPagedByNameAsc()
                                 SortType.Generic.NbPlayed -> appDatabase.albumDao.getAllPagedByNbPlayedAsc()
                                 SortType.Generic.ModifiedDate -> appDatabase.albumDao.getAllPagedByUserUpdatedAtAsc()
+                                SortType.ArtistName -> appDatabase.albumDao.getAllPagedByArtistNameAsc()
                             }
                         }
                         SortDirection.DESC -> {
@@ -152,6 +153,7 @@ internal class RoomAlbumDataSourceImpl(
                                 SortType.Generic.Name -> appDatabase.albumDao.getAllPagedByNameDesc()
                                 SortType.Generic.NbPlayed -> appDatabase.albumDao.getAllPagedByNbPlayedDesc()
                                 SortType.Generic.ModifiedDate -> appDatabase.albumDao.getAllPagedByUserUpdatedAtDesc()
+                                SortType.ArtistName -> appDatabase.albumDao.getAllPagedByArtistNameDesc()
                             }
                         }
                     }
@@ -177,6 +179,7 @@ internal class RoomAlbumDataSourceImpl(
                         SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
                         SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
+                        SortType.ArtistName -> getAllByArtistNameAsc(limit = limit, offset = offset)
                     }
                 }
 
@@ -186,6 +189,7 @@ internal class RoomAlbumDataSourceImpl(
                         SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
                         SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
                         SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
+                        SortType.ArtistName -> getAllByArtistNameDesc(limit = limit, offset = offset)
                     }
                 }
             }

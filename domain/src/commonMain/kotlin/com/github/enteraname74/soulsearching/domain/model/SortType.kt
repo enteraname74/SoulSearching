@@ -45,14 +45,33 @@ sealed interface SortType {
     }
 
     @Serializable
-    sealed interface Music : SortType {
+    @SerialName("AlbumName")
+    data object AlbumName : Music {
+        override val value: Int = 4
+    }
 
+    @Serializable
+    @SerialName("ArtistName")
+    data object ArtistName : Music, Album {
+        override val value: Int = 5
+    }
+
+    @Serializable
+    @SerialName("TotalMusic")
+    data object TotalMusic : Playlist, Collection, Artist {
+        override val value: Int = 6
+    }
+
+    @Serializable
+    sealed interface Music : SortType {
         companion object {
             val ALL: List<Music> = listOf(
                 Generic.Name,
+                AlbumName,
+                ArtistName,
                 Generic.AddedDate,
                 Generic.ModifiedDate,
-                Generic.NbPlayed
+                Generic.NbPlayed,
             )
         }
     }
@@ -65,7 +84,8 @@ sealed interface SortType {
                 Generic.Name,
                 Generic.AddedDate,
                 Generic.ModifiedDate,
-                Generic.NbPlayed
+                Generic.NbPlayed,
+                TotalMusic,
             )
         }
     }
@@ -78,7 +98,8 @@ sealed interface SortType {
                 Generic.Name,
                 Generic.AddedDate,
                 Generic.ModifiedDate,
-                Generic.NbPlayed
+                Generic.NbPlayed,
+                TotalMusic,
             )
         }
     }
@@ -91,7 +112,8 @@ sealed interface SortType {
                 Generic.Name,
                 Generic.AddedDate,
                 Generic.ModifiedDate,
-                Generic.NbPlayed
+                Generic.NbPlayed,
+                TotalMusic,
             )
         }
     }
@@ -102,6 +124,7 @@ sealed interface SortType {
         companion object {
             val ALL: List<Album> = listOf(
                 Generic.Name,
+                ArtistName,
                 Generic.AddedDate,
                 Generic.ModifiedDate,
                 Generic.NbPlayed
@@ -117,6 +140,9 @@ sealed interface SortType {
             Generic.AddedDate,
             Generic.ModifiedDate,
             Generic.NbPlayed,
+            AlbumName,
+            ArtistName,
+            TotalMusic,
         )
 
         fun from(value: Int): SortType? =

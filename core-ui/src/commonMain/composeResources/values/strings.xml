@@ -99,6 +99,9 @@
     <string name="sort_by_modified_date">Modified date</string>
     <string name="sort_by_most_listened">Most listened</string>
     <string name="sort_by_name">Alphabetical</string>
+    <string name="sort_by_album">Album name</string>
+    <string name="sort_by_artist">Artist name</string>
+    <string name="sort_by_total_of_musics">Songs total</string>
     <string name="remove_from_quick_access">Remove from quick access</string>
     <string name="remove_from_playlist">Remove from playlist</string>
     <string name="remove_from_played_list">Remove from played list</string>

@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">追加日</string>
     <string name="sort_by_most_listened">再生回数順</string>
     <string name="sort_by_name">名前順</string>
+    <string name="sort_by_modified_date">更新日</string>
+    <string name="sort_by_album">アルバム名</string>
+    <string name="sort_by_artist">アーティスト名</string>
+    <string name="sort_by_total_of_musics">曲数</string>
     <string name="remove_from_quick_access">クイックアクセスから削除</string>
     <string name="remove_from_playlist">プレイリストから削除</string>
     <string name="remove_from_played_list">再生キューから削除</string>

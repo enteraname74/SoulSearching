@@ -225,6 +225,44 @@ interface PlaylistDao {
     @Transaction
     @Query(
         """
+            SELECT * FROM RoomPlaylistPreview
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByTotalMusicAsc(): PagingSource<Int, RoomPlaylistPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomPlaylistPreview
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByTotalMusicAsc(limit: Int, offset: Int): List<RoomPlaylistPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomPlaylistPreview
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC
+        """
+    )
+    fun getAllPagedByTotalMusicDesc(): PagingSource<Int, RoomPlaylistPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomPlaylistPreview
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByTotalMusicDesc(limit: Int, offset: Int): List<RoomPlaylistPreview>
+
+    @Transaction
+    @Query(
+        """
             SELECT * FROM RoomPlaylistPreview 
             WHERE isInQuickAccess = 1
         """

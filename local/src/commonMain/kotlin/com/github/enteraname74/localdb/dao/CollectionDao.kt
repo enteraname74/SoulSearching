@@ -73,6 +73,22 @@ interface CollectionDao {
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY nbPlayed DESC, id ASC")
     fun getAllPagedByNbPlayedDesc(): PagingSource<Int, RoomCollectionPreview>
 
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC, id ASC
+        """
+    )
+    fun getAllPagedByTotalMusicAsc(): PagingSource<Int, RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC, id ASC
+        """
+    )
+    fun getAllPagedByTotalMusicDesc(): PagingSource<Int, RoomCollectionPreview>
+
     @Query("SELECT * FROM RoomCollectionPreview WHERE nbPlayed >= 1 ORDER BY nbPlayed DESC, id ASC")
     fun getMostListened(): PagingSource<Int, RoomCollectionPreview>
 

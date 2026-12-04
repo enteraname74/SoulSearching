@@ -219,6 +219,44 @@ interface AlbumDao {
     suspend fun getAllByNbPlayedDesc(limit: Int, offset: Int): List<RoomAlbumPreview>
 
     @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByArtistNameAsc(): PagingSource<Int, RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameAsc(limit: Int, offset: Int): List<RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC
+        """
+    )
+    fun getAllPagedByArtistNameDesc(): PagingSource<Int, RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameDesc(limit: Int, offset: Int): List<RoomAlbumPreview>
+
+    @Transaction
     @Query("SELECT * FROM RoomAlbum WHERE albumId = :albumId LIMIT 1")
     fun getFromId(albumId: Uuid): Flow<RoomCompleteAlbum?>
 

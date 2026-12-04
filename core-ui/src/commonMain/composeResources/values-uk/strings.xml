@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">Дата додавання</string>
     <string name="sort_by_most_listened">Найпрослуховуваніші</string>
     <string name="sort_by_name">За алфавітом</string>
+    <string name="sort_by_modified_date">Дата зміни</string>
+    <string name="sort_by_album">Назва альбому</string>
+    <string name="sort_by_artist">Ім'я виконавця</string>
+    <string name="sort_by_total_of_musics">Кількість треків</string>
     <string name="remove_from_quick_access">Прибрати зі швидкого доступу</string>
     <string name="remove_from_playlist">Прибрати з плейлиста</string>
     <string name="remove_from_played_list">Прибрати з черги відтворення</string>

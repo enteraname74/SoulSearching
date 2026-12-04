@@ -189,6 +189,148 @@ interface MusicDao {
     @Transaction
     @Query(
         """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE ASC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByAlbumNameAsc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE ASC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    suspend fun getAllByAlbumNameAsc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE ASC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByAlbumNameAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByArtistNameAsc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    suspend fun getAllByArtistNameAsc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE ASC, RoomMusic.name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE DESC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByAlbumNameDesc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE DESC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    suspend fun getAllByAlbumNameDesc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE DESC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByAlbumNameDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE DESC, RoomMusic.name COLLATE NOCASE DESC
+        """
+    )
+    fun getAllPagedByArtistNameDesc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE DESC, RoomMusic.name COLLATE NOCASE DESC
+        """
+    )
+    suspend fun getAllByArtistNameDesc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE DESC, RoomMusic.name COLLATE NOCASE DESC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
             SELECT * FROM RoomMusic 
             WHERE isHidden = 0 
             AND albumId = :albumId

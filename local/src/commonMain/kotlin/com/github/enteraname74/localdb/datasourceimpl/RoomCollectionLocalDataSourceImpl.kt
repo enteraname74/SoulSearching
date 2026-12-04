@@ -51,12 +51,14 @@ internal class RoomCollectionLocalDataSourceImpl(
                             SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameAsc()
                             SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedAsc()
                             SortType.Generic.ModifiedDate -> appDatabase.collectionDao.getAllPagedByUserUpdatedAtAsc()
+                            SortType.TotalMusic -> appDatabase.collectionDao.getAllPagedByTotalMusicAsc()
                         }
                         SortDirection.DESC -> when (sortType) {
                             SortType.Generic.AddedDate -> appDatabase.collectionDao.getAllPagedByDateDesc()
                             SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameDesc()
                             SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedDesc()
                             SortType.Generic.ModifiedDate -> appDatabase.collectionDao.getAllPagedByUserUpdatedAtDesc()
+                            SortType.TotalMusic -> appDatabase.collectionDao.getAllPagedByTotalMusicDesc()
                         }
                     }
                 },
