@@ -8,6 +8,7 @@ import com.github.enteraname74.soulsearching.domain.model.Scope
 import com.github.enteraname74.soulsearching.domain.model.Playlist
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
 import com.github.enteraname74.soulsearching.domain.util.AppDirectories
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlinx.coroutines.flow.firstOrNull
 import org.jaudiotagger.audio.AudioFile
 import org.jaudiotagger.audio.AudioFileIO
@@ -91,6 +92,7 @@ internal class MusicFetcherDesktopImpl(
                         add(Artist(artistName = artist))
                     }
 
+                    val addedDate = DateUtils.nowInstant()
                     val musicToAdd = Music(
                         name = tag.getFirst(FieldKey.TITLE),
                         album = Album(
@@ -109,6 +111,9 @@ internal class MusicFetcherDesktopImpl(
                         remoteId = null,
                         remotePath = null,
                         lastUpdatedMillis = null,
+                        addedDate = addedDate,
+                        // A new music shares value for addedDate and userUpdatedAt fields.
+                        userUpdatedAt = addedDate,
                     )
                     onMusicFetched(musicToAdd)
                 } catch (e: Exception) {

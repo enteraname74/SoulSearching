@@ -119,24 +119,48 @@ interface MusicDao {
     fun getAllPagedByDateAsc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt ASC")
+    fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate ASC")
     suspend fun getAllByDateAsc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt ASC")
+    suspend fun getAllByUserUpdatedAtAsc(): List<RoomCompleteMusic>
 
     @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate ASC LIMIT :limit OFFSET :offset")
     suspend fun getAllByDateAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt ASC LIMIT :limit OFFSET :offset")
+    suspend fun getAllByUserUpdatedAtAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate DESC")
     fun getAllPagedByDateDesc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt DESC")
+    fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate DESC")
     suspend fun getAllByDateDesc(): List<RoomCompleteMusic>
 
     @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt DESC")
+    suspend fun getAllByUserUpdatedAtDesc(): List<RoomCompleteMusic>
+
+    @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate DESC LIMIT :limit OFFSET :offset")
     suspend fun getAllByDateDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt DESC LIMIT :limit OFFSET :offset")
+    suspend fun getAllByUserUpdatedAtDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY nbPlayed ASC")

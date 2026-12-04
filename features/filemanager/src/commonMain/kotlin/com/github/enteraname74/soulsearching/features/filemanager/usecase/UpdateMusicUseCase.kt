@@ -11,6 +11,7 @@ import com.github.enteraname74.soulsearching.domain.repository.MusicRepository
 import com.github.enteraname74.soulsearching.domain.usecase.album.DeleteAlbumIfEmptyUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.album.GetCorrespondingAlbumUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.features.filemanager.util.MusicFileUpdater
 
 class UpdateMusicUseCase(
@@ -111,7 +112,8 @@ class UpdateMusicUseCase(
             artists = buildList {
                 add(informationToSave.primaryArtist)
                 addAll(informationToSave.secondaryArtists)
-            }
+            },
+            userUpdatedAt = DateUtils.nowInstant(),
         )
 
     /**

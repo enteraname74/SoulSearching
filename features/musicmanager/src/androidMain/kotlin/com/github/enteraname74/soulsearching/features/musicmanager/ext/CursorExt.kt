@@ -6,6 +6,7 @@ import com.github.enteraname74.soulsearching.domain.model.Artist
 import com.github.enteraname74.soulsearching.domain.model.Cover
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.Scope
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import java.io.File
 
 private fun Cursor.getFilteredSafeString(index: Int): String =
@@ -23,6 +24,7 @@ fun Cursor.toMusic(): Music? =
             add(Artist(artistName = artist))
         }
 
+        val addedDate = DateUtils.nowInstant()
         Music(
             name = this.getFilteredSafeString(0),
             album = Album(
@@ -39,6 +41,9 @@ fun Cursor.toMusic(): Music? =
             remotePath = null,
             lastUpdatedMillis = null,
             scope = Scope.User,
+            addedDate = addedDate,
+            // A new music shares value for addedDate and userUpdatedAt fields.
+            userUpdatedAt = addedDate,
         )
     } catch (e: Exception) {
         println("MusicFetcher -- Exception while fetching song on the device: $e")

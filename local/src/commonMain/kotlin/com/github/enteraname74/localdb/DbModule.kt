@@ -27,6 +27,7 @@ import com.github.enteraname74.localdb.migration.Migration21To22
 import com.github.enteraname74.localdb.migration.Migration22To23
 import com.github.enteraname74.localdb.migration.Migration23To24
 import com.github.enteraname74.localdb.migration.Migration24To25
+import com.github.enteraname74.localdb.migration.Migration25To26
 import com.github.enteraname74.localdb.settings.LegacySettingsReader
 import com.github.enteraname74.soulsearching.repository.datasource.AlbumDataSource
 import com.github.enteraname74.soulsearching.repository.datasource.ArtistDataSource
@@ -73,6 +74,7 @@ private fun Scope.getAppDatabase(
             Migration22To23,
             Migration23To24,
             Migration24To25,
+            Migration25To26,
         )
         .addCallback(
             EndMigrationCallback(

@@ -9,6 +9,7 @@ import com.github.enteraname74.soulsearching.domain.repository.ArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicRepository
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 
 class UpdateArtistUseCase(
     private val artistRepository: ArtistRepository,
@@ -77,13 +78,15 @@ class UpdateArtistUseCase(
             if (entry.value == 2) {
                 // The album has a duplicate!
                 // We redirect the album's songs to the one with the actual artist id.
+                val updatedAt = DateUtils.nowInstant()
                 for (music in albumWithMusicToUpdate!!.musics) {
                     musicRepository.upsert(
                         music = music.copy(
                             album = legacyAlbumsOfArtist.find {
                                 (it.album.albumName == entry.key)
                                     && (it.album.artist.artistId == artist.artistId)
-                            }!!.album
+                            }!!.album,
+                            userUpdatedAt = updatedAt,
                         )
                     )
                 }

@@ -10,6 +10,7 @@ import com.github.enteraname74.soulsearching.domain.repository.ArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicRepository
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlin.uuid.Uuid
 
 class UpdateAlbumUseCase(
@@ -112,6 +113,8 @@ class UpdateAlbumUseCase(
             albumId = newAlbum.albumId
         )
 
+        val updatedDate = DateUtils.nowInstant()
+
         for (music in musicsFromAlbum) {
             val newMusic = music.copy(
                 album = newAlbum,
@@ -119,6 +122,7 @@ class UpdateAlbumUseCase(
                     fileCoverId = (newAlbum.cover as? Cover.CoverFile)?.fileCoverId
                         ?: (music.cover as? Cover.CoverFile)?.fileCoverId
                 ) ?: music.cover,
+                userUpdatedAt = updatedDate,
             )
 
             musicRepository.upsert(newMusic)
