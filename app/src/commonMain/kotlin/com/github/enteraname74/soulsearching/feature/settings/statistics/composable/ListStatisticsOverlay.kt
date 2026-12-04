@@ -53,6 +53,12 @@ internal fun ListStatisticsOverlay(
                         PaddingValues(
                             horizontal = UiConstants.Spacing.medium,
                         )
+                    } else if (overlayMode == OverlayAdaptiveMode.Swipeable) {
+                        PaddingValues(
+                            top = UiConstants.Spacing.medium,
+                            start = UiConstants.Spacing.medium,
+                            end = UiConstants.Spacing.medium,
+                        )
                     } else {
                         PaddingValues(
                             top = UiConstants.Spacing.large,
