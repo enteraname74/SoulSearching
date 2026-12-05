@@ -50,5 +50,12 @@ object Migration25To26 : Migration(25, 26) {
         previewViews.forEach { (viewName, query) ->
             connection.executeSQL("CREATE VIEW `$viewName` AS ${query.trim()}")
         }
+
+        connection.executeSQL(
+            """
+            UPDATE RoomCloudPreferences
+            SET lastSyncMillis = NULL
+            """.trimIndent()
+        )
     }
 }
