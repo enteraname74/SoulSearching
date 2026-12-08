@@ -9,7 +9,7 @@ import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
-internal const val ROOM_ARTIST_PREVIEW_QUERY_V26 = """
+internal const val ROOM_ARTIST_PREVIEW_QUERY_V24 = """
         SELECT 
         artist.artistId AS id, 
         artist.remoteId,
@@ -60,7 +60,7 @@ internal const val ROOM_ARTIST_PREVIEW_QUERY_V26 = """
         WHERE artist.scope != 'SharedPlayedList'
     """
 
-@DatabaseView(ROOM_ARTIST_PREVIEW_QUERY_V26)
+@DatabaseView(ROOM_ARTIST_PREVIEW_QUERY_V24)
 data class RoomArtistPreview(
     val id: Uuid,
     val remoteId: Uuid?,

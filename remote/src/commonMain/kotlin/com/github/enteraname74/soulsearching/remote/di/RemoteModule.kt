@@ -1,5 +1,6 @@
 package com.github.enteraname74.soulsearching.remote.di
 
+import com.github.enteraname74.soulsearching.remote.datasourceimpl.CloudCompatibilityRemoteDataSourceImpl
 import com.github.enteraname74.soulsearching.remote.datasourceimpl.CoverRemoteDataSourceImpl
 import com.github.enteraname74.soulsearching.remote.datasourceimpl.CollectionRemoteDataSourceImpl
 import com.github.enteraname74.soulsearching.remote.datasourceimpl.ListeningStatisticsRemoteDataSourceImpl
@@ -12,6 +13,7 @@ import com.github.enteraname74.soulsearching.remote.datasourceimpl.SettingsRemot
 import com.github.enteraname74.soulsearching.remote.datasourceimpl.UserInscriptionCodeRemoteDataSourceImpl
 import com.github.enteraname74.soulsearching.remote.datasourceimpl.UserRemoteDataSourceImpl
 import com.github.enteraname74.soulsearching.remote.utils.PlayerUserCommunication
+import com.github.enteraname74.soulsearching.repository.datasource.CloudCompatibilityRemoteDataSource
 import com.github.enteraname74.soulsearching.repository.datasource.ReleaseDataSource
 import com.github.enteraname74.soulsearching.repository.datasource.SettingsRemoteDataSource
 import com.github.enteraname74.soulsearching.repository.datasource.code.UserInscriptionCodeRemoteDataSource
@@ -48,6 +50,12 @@ val remoteModule: Module = module {
         )
     }
     factoryOf(::UserRemoteDataSourceImpl) bind UserRemoteDataSource::class
+    factory<CloudCompatibilityRemoteDataSource> {
+        CloudCompatibilityRemoteDataSourceImpl(
+            client = get(named(HttpClientNames.CLOUD)),
+            cloudPreferencesDataSource = get(),
+        )
+    }
     factory<SettingsRemoteDataSource> {
         SettingsRemoteDataSourceImpl(
             client = get(named(HttpClientNames.CLOUD)),

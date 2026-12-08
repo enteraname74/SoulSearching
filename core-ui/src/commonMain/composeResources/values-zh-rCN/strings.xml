@@ -507,6 +507,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">正在从云端获取收听统计</string>
     <string name="cloud_sync_notification_text_uploading_stats">正在将收听统计上传到云端</string>
     <string name="cloud_sync_notification_unknown_error">未知错误</string>
+    <string name="cloud_sync_incompatible_app_outdated">你的 Cloudy 实例需要更新版本的应用。请更新应用以继续同步。</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">你的 Cloudy 实例对于此版本的应用来说过旧。请更新 Cloudy 以继续同步。</string>
     <string name="search">搜索</string>
     <string name="all">全部</string>
 

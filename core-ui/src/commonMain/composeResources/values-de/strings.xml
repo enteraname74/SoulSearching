@@ -507,6 +507,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Hörstatistiken werden aus der Cloud abgerufen</string>
     <string name="cloud_sync_notification_text_uploading_stats">Hörstatistiken werden in die Cloud hochgeladen</string>
     <string name="cloud_sync_notification_unknown_error">Unbekannter Fehler</string>
+    <string name="cloud_sync_incompatible_app_outdated">Deine Cloudy-Instanz erfordert eine neuere Version der App. Aktualisiere die App, um weiter zu synchronisieren.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Deine Cloudy-Instanz ist zu alt für diese Version der App. Aktualisiere Cloudy, um weiter zu synchronisieren.</string>
     <string name="search">Suchen</string>
     <string name="all">Alle</string>
 

@@ -21,6 +21,8 @@ import com.github.enteraname74.soulsearching.domain.model.PlaylistPreview
 import com.github.enteraname74.soulsearching.domain.model.QuickAccessible
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.model.SoulPlatform
+import com.github.enteraname74.soulsearching.domain.model.SoulResult
+import com.github.enteraname74.soulsearching.domain.repository.CloudCompatibilityRepository
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
 import com.github.enteraname74.soulsearching.domain.usecase.ShouldInformOfNewReleaseUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.album.CommonAlbumUseCase
@@ -99,6 +101,7 @@ class MainPageViewModel(
     private val tabManager: TabManager,
     private val commonUserUseCase: CommonUserUseCase,
     private val hasValidCloudInformationUseCase: HasValidCloudInformationUseCase,
+    private val cloudCompatibilityRepository: CloudCompatibilityRepository,
     private val cloudBackgroundSyncJob: CloudBackgroundSyncJob,
     private val observeDataChangedForCloudSync: ObserveDataChangedForCloudSync,
     workDispatcher: WorkDispatcher,
@@ -321,17 +324,13 @@ class MainPageViewModel(
     private var cleanMusicsLaunched: Boolean = false
 
     init {
-        if (!cleanMusicsLaunched) {
-            coroutineScope.launch {
-                cleanMusicsLaunched = true
-                checkAndDeleteMusicIfNotExist()
-            }
-        }
+        cleanAppFlow()
+        cloudRelatedElementFlow()
+        releaseFlow()
+        releaseBottomSheetFlow()
+    }
 
-        coroutineScope.launch {
-            commonCoverUseCase.deleteUnusedFileCovers()
-        }
-
+    private fun cloudRelatedElementFlow() {
         coroutineScope.launch {
             cloudBackgroundSyncJob.launchIfPossible(syncStats = true)
             hasValidCloudInformationUseCase().distinctUntilChanged().collectLatest { hasInfo ->
@@ -345,27 +344,59 @@ class MainPageViewModel(
 
         coroutineScope.launch {
             val canAccessCloud = hasValidCloudInformationUseCase().firstOrNull() == true
-            if (canAccessCloud) {
-                commonUserUseCase.fetchAll()
+            if (!canAccessCloud) return@launch
+
+            val compatibilityResult = cloudCompatibilityRepository.safeCheck()
+            when (compatibilityResult) {
+                is SoulResult.Error -> {
+                    feedbackPopUpManager.showErrorIfAny(compatibilityResult)
+                }
+                is SoulResult.Success -> {
+                    val compatibilityError = SoulTexts.cloudCompatibilityError(compatibilityResult.data)
+                    if (compatibilityError == null) {
+                        commonUserUseCase.fetchAll()
+                    } else {
+                        feedbackPopUpManager.showFeedback(compatibilityError)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun cleanAppFlow() {
+        // Music checks
+        if (!cleanMusicsLaunched) {
+            coroutineScope.launch {
+                cleanMusicsLaunched = true
+                checkAndDeleteMusicIfNotExist()
             }
         }
 
+        // Covers check
+        coroutineScope.launch {
+            commonCoverUseCase.deleteUnusedFileCovers()
+        }
+
+        // Folders checks
         coroutineScope.launch {
             val allFolders = commonFolderUseCase.getAll().first()
             val foldersToDelete = allFolders.filter { !pathExists(it.folderPath) }
             commonFolderUseCase.deleteAll(foldersToDelete)
         }
+    }
 
-
-        viewModelScope.launch {
+    private fun releaseFlow() {
+        coroutineScope.launch {
             settingsRepository.observeRelease().collectLatest { settings ->
                 if (settings.isFetchReleaseFromGithubEnabled) {
                     commonReleaseUseCase.fetchLatest()
                 }
             }
         }
+    }
 
-        coroutineScope.launch {
+    private fun releaseBottomSheetFlow() {
+        viewModelScope.launch {
             settingsRepository.observeRelease().map { it.shouldShowReleaseBottomEnableHint }
                 .collectLatest { shouldShow ->
                     if (shouldShow && SoulPlatformUtils.platform != SoulPlatform.Web) {

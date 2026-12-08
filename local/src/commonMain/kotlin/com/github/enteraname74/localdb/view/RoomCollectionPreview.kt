@@ -144,7 +144,7 @@ internal const val ROOM_COLLECTION_PREVIEW_QUERY_V22 = """
             )
 """
 
-internal const val ROOM_COLLECTION_PREVIEW_QUERY_V26 = """
+internal const val ROOM_COLLECTION_PREVIEW_QUERY_V24 = """
         WITH eligibleCollectionMusics AS (
             SELECT collectionAlbum.collectionId, music.musicId
             FROM RoomCollectionAlbum AS collectionAlbum
@@ -275,7 +275,7 @@ internal const val ROOM_COLLECTION_PREVIEW_QUERY_V26 = """
             )
 """
 
-@DatabaseView(ROOM_COLLECTION_PREVIEW_QUERY_V26)
+@DatabaseView(ROOM_COLLECTION_PREVIEW_QUERY_V24)
 data class RoomCollectionPreview(
     val id: Uuid,
     val remoteId: Uuid?,

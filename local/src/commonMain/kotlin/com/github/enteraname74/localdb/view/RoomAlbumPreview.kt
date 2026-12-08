@@ -8,7 +8,7 @@ import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
-internal const val ROOM_ALBUM_PREVIEW_QUERY_V26 = """
+internal const val ROOM_ALBUM_PREVIEW_QUERY_V24 = """
         SELECT 
         album.albumId AS id, 
         album.remoteId, 
@@ -52,7 +52,7 @@ internal const val ROOM_ALBUM_PREVIEW_QUERY_V26 = """
         WHERE album.scope != 'SharedPlayedList'
     """
 
-@DatabaseView(ROOM_ALBUM_PREVIEW_QUERY_V26)
+@DatabaseView(ROOM_ALBUM_PREVIEW_QUERY_V24)
 data class RoomAlbumPreview(
     val id: Uuid,
     val remoteId: Uuid?,

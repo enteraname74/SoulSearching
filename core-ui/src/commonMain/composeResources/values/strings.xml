@@ -515,6 +515,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Fetching listening statistics from cloud</string>
     <string name="cloud_sync_notification_text_uploading_stats">Uploading listening statistics to cloud</string>
     <string name="cloud_sync_notification_unknown_error">Unknown error</string>
+    <string name="cloud_sync_incompatible_app_outdated">Your Cloudy instance requires a newer version of the app. Update the app to keep syncing.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Your Cloudy instance is too old for this version of the app. Update Cloudy to keep syncing.</string>
     <string name="search">Search</string>
     <string name="all">All</string>
 

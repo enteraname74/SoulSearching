@@ -505,6 +505,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Téléchargement des statistiques d'écoutes du cloud</string>
     <string name="cloud_sync_notification_text_uploading_stats">Téléversement des statistiques d'écoutes vers le cloud</string>
     <string name="cloud_sync_notification_unknown_error">Erreur inconnue</string>
+    <string name="cloud_sync_incompatible_app_outdated">Votre instance Cloudy nécessite une version plus récente de l’application. Mettez à jour l’application pour continuer à synchroniser.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Votre instance Cloudy est trop ancienne pour cette version de l’application. Mettez à jour Cloudy pour continuer à synchroniser.</string>
     <string name="search">Rechercher</string>
     <string name="all">Tout</string>
 

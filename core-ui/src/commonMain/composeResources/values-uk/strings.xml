@@ -507,6 +507,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Отримання статистики прослуховувань із хмари</string>
     <string name="cloud_sync_notification_text_uploading_stats">Надсилання статистики прослуховувань у хмару</string>
     <string name="cloud_sync_notification_unknown_error">Невідома помилка</string>
+    <string name="cloud_sync_incompatible_app_outdated">Вашому екземпляру Cloudy потрібна новіша версія застосунку. Оновіть застосунок, щоб продовжити синхронізацію.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Ваш екземпляр Cloudy застарий для цієї версії застосунку. Оновіть Cloudy, щоб продовжити синхронізацію.</string>
     <string name="search">Пошук</string>
     <string name="all">Усе</string>
 

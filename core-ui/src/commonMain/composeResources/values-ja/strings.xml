@@ -507,6 +507,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">クラウドから再生統計を取得しています</string>
     <string name="cloud_sync_notification_text_uploading_stats">再生統計をクラウドにアップロードしています</string>
     <string name="cloud_sync_notification_unknown_error">不明なエラー</string>
+    <string name="cloud_sync_incompatible_app_outdated">Cloudy インスタンスには新しいバージョンのアプリが必要です。同期を続けるにはアプリを更新してください。</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Cloudy インスタンスはこのバージョンのアプリには古すぎます。同期を続けるには Cloudy を更新してください。</string>
     <string name="search">検索</string>
     <string name="all">すべて</string>
 

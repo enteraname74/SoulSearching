@@ -129,7 +129,7 @@ internal const val ROOM_PLAYLIST_PREVIEW_QUERY_V22 = """
             )
 """
 
-internal const val ROOM_PLAYLIST_PREVIEW_QUERY_V26 = """
+internal const val ROOM_PLAYLIST_PREVIEW_QUERY_V24 = """
         WITH distinctPlaylistMusicCovers AS (
             SELECT
                 musicPlaylist.playlistId,
@@ -245,7 +245,7 @@ internal const val ROOM_PLAYLIST_PREVIEW_QUERY_V26 = """
             )
 """
 
-@DatabaseView(ROOM_PLAYLIST_PREVIEW_QUERY_V26)
+@DatabaseView(ROOM_PLAYLIST_PREVIEW_QUERY_V24)
 data class RoomPlaylistPreview(
     val id: Uuid,
     val remoteId: Uuid?,
