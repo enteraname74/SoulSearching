@@ -18,11 +18,13 @@ import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
 import com.github.enteraname74.soulsearching.domain.model.AlbumPreview
 import com.github.enteraname74.soulsearching.domain.model.ArtistPreview
+import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.MusicFolderPreview
 import com.github.enteraname74.soulsearching.domain.model.PlaylistPreview
 import com.github.enteraname74.soulsearching.domain.usecase.album.CommonAlbumUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
+import com.github.enteraname74.soulsearching.domain.usecase.collection.CommonCollectionUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
@@ -56,6 +58,7 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.artists
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlists
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.folders
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collections
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.StringResource
@@ -65,6 +68,7 @@ import org.jetbrains.compose.resources.getString
 class PlayerLibraryService : MediaLibraryService(), KoinComponent {
     private val commonAlbumUseCase: CommonAlbumUseCase by inject()
     private val commonArtistUseCase: CommonArtistUseCase by inject()
+    private val commonCollectionUseCase: CommonCollectionUseCase by inject()
     private val commonMusicUseCase: CommonMusicUseCase by inject()
     private val commonPlaylistUseCase: CommonPlaylistUseCase by inject()
     private val mediaSessionManager: MediaSessionManager by inject()
@@ -101,6 +105,13 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
             iconResId = R.drawable.ic_queue_music,
         )
     }
+    private val allCollectionsItem: MediaItem by lazy {
+        AndroidAutoMediaIds.AllCollections.browsableItem(
+            title = resourceString(CoreRes.string.collections),
+            mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
+            iconResId = R.drawable.ic_library_music,
+        )
+    }
     private val allFoldersItem: MediaItem by lazy {
         AndroidAutoMediaIds.AllFolders.browsableItem(
             title = resourceString(CoreRes.string.folders),
@@ -118,6 +129,7 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
         get() = listOf(
             allSongsItem,
             allPlaylistsItem,
+            allCollectionsItem,
             allAlbumsItem,
             allArtistsItem,
             allFoldersItem,
@@ -178,6 +190,7 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
                         AndroidAutoMediaIds.AllArtists -> LibraryResult.ofItem(allArtistsItem, null)
                         AndroidAutoMediaIds.AllPlaylists -> LibraryResult.ofItem(allPlaylistsItem, null)
                         AndroidAutoMediaIds.AllFolders -> LibraryResult.ofItem(allFoldersItem, null)
+                        AndroidAutoMediaIds.AllCollections -> LibraryResult.ofItem(allCollectionsItem, null)
                         else -> getMediaItemFromMediaId(mediaId)
                             ?.let { LibraryResult.ofItem(it, null) }
                             ?: LibraryResult.ofError<MediaItem>(
@@ -219,6 +232,12 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
                             )
                             .map { it.toMediaItem() }
                         AndroidAutoMediaIds.AllPlaylists -> commonPlaylistUseCase
+                            .getAll(
+                                page = page,
+                                pageSize = pageSize,
+                            )
+                            .map { it.toMediaItem() }
+                        AndroidAutoMediaIds.AllCollections -> commonCollectionUseCase
                             .getAll(
                                 page = page,
                                 pageSize = pageSize,
@@ -384,6 +403,7 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
             is AndroidAutoPlaybackContext.Artist -> commonMusicUseCase.getAllMusicFromArtist(context.artistId)
             is AndroidAutoPlaybackContext.Playlist -> commonMusicUseCase.getAllMusicFromPlaylist(context.playlistId)
             is AndroidAutoPlaybackContext.Folder -> commonMusicUseCase.getAllMusicFromFolder(context.folder)
+            is AndroidAutoPlaybackContext.Collection -> commonMusicUseCase.getAllMusicsFromCollection(context.collectionId)
         }
 
     private suspend fun searchMediaItems(query: String): List<MediaItem> =
@@ -392,12 +412,14 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
             commonAlbumUseCase.searchAll(query),
             commonArtistUseCase.searchAll(query),
             commonPlaylistUseCase.searchAll(query),
-        ) { musics, albums, artists, playlists ->
+            commonCollectionUseCase.searchAll(query),
+        ) { musics, albums, artists, playlists, collections ->
             buildList {
                 addAll(musics.map { it.toMediaItem() })
                 addAll(albums.map { it.toMediaItem() })
                 addAll(artists.map { it.toMediaItem() })
                 addAll(playlists.map { it.toMediaItem() })
+                addAll(collections.map { it.toMediaItem() })
             }
         }.first()
 
@@ -407,6 +429,7 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
             ?: getArtistFromMediaId(mediaId)?.toMediaItem()
             ?: getPlaylistFromMediaId(mediaId)?.toMediaItem()
             ?: getFolderFromMediaId(mediaId)?.toMediaItem()
+            ?: getCollectionFromMediaId(mediaId)?.toMediaItem()
 
     private suspend fun getMusicItemFromMediaId(mediaId: String): MediaItem? {
         val musicRequest = AndroidAutoMediaIdsUtils.musicRequestFrom(mediaId) ?: return null
@@ -434,6 +457,11 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
     private suspend fun getFolderFromMediaId(mediaId: String): MusicFolderPreview? {
         val folder = AndroidAutoMediaIdsUtils.folderFrom(mediaId) ?: return null
         return commonMusicUseCase.getMusicFolderPreview(folder).firstOrNull()
+    }
+
+    private suspend fun getCollectionFromMediaId(mediaId: String): CollectionPreview? {
+        val collectionId = AndroidAutoMediaIdsUtils.collectionIdFrom(mediaId) ?: return null
+        return commonCollectionUseCase.getCollectionPreview(collectionId).firstOrNull()
     }
 
     private suspend fun getChildrenFromMediaId(
@@ -479,6 +507,16 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
                         pageSize = pageSize,
                     ).map { music ->
                         music.toMediaItem(AndroidAutoPlaybackContext.Folder(folder))
+                    }
+                }
+            ?: AndroidAutoMediaIdsUtils.collectionIdFrom(mediaId)
+                ?.let { collectionId ->
+                    commonMusicUseCase.getAllMusicsFromCollection(
+                        collectionId = collectionId,
+                        page = page,
+                        pageSize = pageSize,
+                    ).map { music ->
+                        music.toMediaItem(AndroidAutoPlaybackContext.Collection(collectionId))
                     }
                 }
             ?: emptyList()
@@ -566,6 +604,7 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
                 is AndroidAutoPlaybackContext.Artist -> artistId.toString()
                 is AndroidAutoPlaybackContext.Playlist -> playlistId.toString()
                 is AndroidAutoPlaybackContext.Folder -> folder
+                is AndroidAutoPlaybackContext.Collection -> collectionId.toString()
             }
 
     private fun AndroidAutoPlaybackContext.mediaIdFor(music: Music): String =
@@ -586,6 +625,10 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
             is AndroidAutoPlaybackContext.Folder -> AndroidAutoMediaIdsUtils.forMusicFromFolder(
                 musicId = music.musicId,
                 folder = folder,
+            )
+            is AndroidAutoPlaybackContext.Collection -> AndroidAutoMediaIdsUtils.forMusicFromCollection(
+                musicId = music.musicId,
+                collectionId = collectionId,
             )
         }
 
@@ -620,6 +663,18 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
                 mediaMetadataUtils
                     .fromPlaylist(
                         playlist = this,
+                        cover = null,
+                    ).build()
+            )
+            .build()
+
+    private fun CollectionPreview.toMediaItem(): MediaItem =
+        MediaItem.Builder()
+            .setMediaId(AndroidAutoMediaIdsUtils.forCollection(id))
+            .setMediaMetadata(
+                mediaMetadataUtils
+                    .fromCollection(
+                        collection = this,
                         cover = null,
                     ).build()
             )

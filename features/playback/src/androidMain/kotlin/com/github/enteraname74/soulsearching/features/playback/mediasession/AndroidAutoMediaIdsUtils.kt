@@ -9,10 +9,12 @@ internal object AndroidAutoMediaIdsUtils {
     private const val ARTIST_PREFIX: String = "soul_searching_artist:"
     private const val PLAYLIST_PREFIX: String = "soul_searching_playlist:"
     private const val FOLDER_PREFIX: String = "soul_searching_folder:"
+    private const val COLLECTION_PREFIX: String = "soul_searching_collection:"
     private const val ALBUM_MUSIC_PREFIX: String = "soul_searching_album_music:"
     private const val ARTIST_MUSIC_PREFIX: String = "soul_searching_artist_music:"
     private const val PLAYLIST_MUSIC_PREFIX: String = "soul_searching_playlist_music:"
     private const val FOLDER_MUSIC_PREFIX: String = "soul_searching_folder_music:"
+    private const val COLLECTION_MUSIC_PREFIX: String = "soul_searching_collection_music:"
     private const val CONTEXT_SEPARATOR: String = "|"
 
     fun forMusic(musicId: Uuid): String =
@@ -26,6 +28,9 @@ internal object AndroidAutoMediaIdsUtils {
 
     fun forMusicFromPlaylist(musicId: Uuid, playlistId: Uuid): String =
         "$PLAYLIST_MUSIC_PREFIX$playlistId$CONTEXT_SEPARATOR$musicId"
+
+    fun forMusicFromCollection(musicId: Uuid, collectionId: Uuid): String =
+        "$COLLECTION_MUSIC_PREFIX$collectionId$CONTEXT_SEPARATOR$musicId"
 
     fun forMusicFromFolder(musicId: Uuid, folder: String): String =
         "$FOLDER_MUSIC_PREFIX${Uri.encode(folder)}$CONTEXT_SEPARATOR$musicId"
@@ -41,6 +46,9 @@ internal object AndroidAutoMediaIdsUtils {
 
     fun forFolder(folder: String): String =
         "$FOLDER_PREFIX${Uri.encode(folder)}"
+
+    fun forCollection(collectionId: Uuid): String =
+        "$COLLECTION_PREFIX$collectionId"
 
     fun musicRequestFrom(mediaId: String): AndroidAutoMusicRequest? =
         uuidFrom(mediaId = mediaId, prefix = MUSIC_PREFIX)?.let { musicId ->
@@ -76,6 +84,15 @@ internal object AndroidAutoMediaIdsUtils {
                     context = AndroidAutoPlaybackContext.Playlist(playlistId),
                 )
             }
+            ?: contextualMusicRequestFrom(
+                mediaId = mediaId,
+                prefix = COLLECTION_MUSIC_PREFIX,
+            ) { collectionId, musicId ->
+                AndroidAutoMusicRequest(
+                    musicId = musicId,
+                    context = AndroidAutoPlaybackContext.Collection(collectionId),
+                )
+            }
             ?: folderMusicRequestFrom(mediaId)
 
     fun albumIdFrom(mediaId: String): Uuid? =
@@ -86,6 +103,9 @@ internal object AndroidAutoMediaIdsUtils {
 
     fun playlistIdFrom(mediaId: String): Uuid? =
         uuidFrom(mediaId = mediaId, prefix = PLAYLIST_PREFIX)
+
+    fun collectionIdFrom(mediaId: String): Uuid? =
+        uuidFrom(mediaId = mediaId, prefix = COLLECTION_PREFIX)
 
     fun folderFrom(mediaId: String): String? =
         mediaId
@@ -146,6 +166,7 @@ internal sealed interface AndroidAutoPlaybackContext {
     data class Artist(val artistId: Uuid) : AndroidAutoPlaybackContext
     data class Playlist(val playlistId: Uuid) : AndroidAutoPlaybackContext
     data class Folder(val folder: String) : AndroidAutoPlaybackContext
+    data class Collection(val collectionId: Uuid) : AndroidAutoPlaybackContext
 }
 
 enum class AndroidAutoMediaIds(val value: String) {
@@ -154,7 +175,8 @@ enum class AndroidAutoMediaIds(val value: String) {
     AllAlbums("albums"),
     AllArtists("artists"),
     AllPlaylists("playlists"),
-    AllFolders("folders");
+    AllFolders("folders"),
+    AllCollections("collections");
 
     companion object {
         fun fromString(string: String): AndroidAutoMediaIds? =

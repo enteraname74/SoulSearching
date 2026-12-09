@@ -8,7 +8,6 @@ import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -285,7 +284,6 @@ private suspend fun LazyListState.animateToHighlightedLine(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SyncedLyricsView(
     contentColor: Color,
@@ -492,7 +490,6 @@ private fun SyncedLyricsView(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PlainLyricsView(
     contentColor: Color,

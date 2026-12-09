@@ -26,6 +26,9 @@ class CollectionRepositoryImpl(
 
     override fun getAll(): Flow<List<CollectionPreview>> = collectionLocalDataSource.getAll()
 
+    override suspend fun getAll(page: Int, pageSize: Int): List<CollectionPreview> =
+        collectionLocalDataSource.getAll(page = page, pageSize = pageSize)
+
     override fun getCollectionPreview(collectionId: Uuid): Flow<CollectionPreview?> =
         collectionLocalDataSource.getCollectionPreview(collectionId)
 

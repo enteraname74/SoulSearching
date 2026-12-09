@@ -479,6 +479,39 @@ interface MusicDao {
               )
           )
         ORDER BY music.name COLLATE NOCASE ASC
+        LIMIT :limit OFFSET :offset
+    """
+    )
+    suspend fun getAllFromCollection(
+        collectionId: Uuid,
+        limit: Int,
+        offset: Int,
+    ): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+        SELECT music.*
+        FROM RoomMusic AS music
+        WHERE music.isHidden = 0
+          AND music.scope != 'SharedPlayedList'
+          AND (
+              EXISTS (
+                  SELECT 1
+                  FROM RoomCollectionAlbum AS collectionAlbum
+                  WHERE collectionAlbum.collectionId = :collectionId
+                    AND collectionAlbum.albumId = music.albumId
+              )
+              OR EXISTS (
+                  SELECT 1
+                  FROM RoomCollectionArtist AS collectionArtist
+                  INNER JOIN RoomMusicArtist AS musicArtist
+                      ON musicArtist.artistId = collectionArtist.artistId
+                  WHERE collectionArtist.collectionId = :collectionId
+                    AND musicArtist.musicId = music.musicId
+              )
+          )
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     fun observeAllFromCollection(

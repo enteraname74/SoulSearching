@@ -128,6 +128,8 @@ interface MusicRepository {
 
     suspend fun getAllMusicsFromCollection(collectionId: Uuid): List<Music>
 
+    suspend fun getAllMusicsFromCollection(collectionId: Uuid, page: Int, pageSize: Int): List<Music>
+
     suspend fun getAllMusicFromPlaylist(playlistId: Uuid, page: Int, pageSize: Int): List<Music>
 
     suspend fun getAllMusicFromMonth(month: String): List<Music>
