@@ -2,6 +2,7 @@ package com.github.enteraname74.soulsearching.domain.model
 
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -36,6 +37,12 @@ data class Album(
                 copy(
                     remoteId = cloudAlbum.id,
                     cover = cover?.takeIf { !it.isEmpty() } ?: cloudAlbum.coverPath?.let { Cover.Url(it, null) },
+                    addedDate = Instant.fromEpochMilliseconds(
+                        min(addedDate.toEpochMilliseconds(), cloudAlbum.addedDateMillis)
+                    ),
+                    userUpdatedAt = Instant.fromEpochMilliseconds(
+                        max(cloudAlbum.userUpdatedAtMillis, userUpdatedAt.toEpochMilliseconds()),
+                    )
                 )
             MergeMode.RemoteFirst -> copy(
                 remoteId = cloudAlbum.id,
@@ -47,6 +54,9 @@ data class Album(
                 isInQuickAccess = cloudAlbum.isInQuickAccess,
                 lastUpdateMillis = cloudAlbum.lastUpdateAtMillis,
                 scope = scope,
+                addedDate = Instant.fromEpochMilliseconds(
+                    min(addedDate.toEpochMilliseconds(), cloudAlbum.addedDateMillis)
+                ),
                 userUpdatedAt = Instant.fromEpochMilliseconds(
                     max(cloudAlbum.userUpdatedAtMillis, userUpdatedAt.toEpochMilliseconds()),
                 )

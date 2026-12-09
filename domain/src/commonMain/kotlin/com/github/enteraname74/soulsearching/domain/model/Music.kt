@@ -1,6 +1,7 @@
 package com.github.enteraname74.soulsearching.domain.model
 
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -72,6 +73,9 @@ data class Music(
                 nbPlayed = max(nbPlayed, cloudMusic.nbPlayed),
                 isInQuickAccess = cloudMusic.isInQuickAccess,
                 scope = cloudMusic.scope,
+                addedDate = Instant.fromEpochMilliseconds(
+                    min(addedDate.toEpochMilliseconds(), cloudMusic.addedDateMillis)
+                ),
                 userUpdatedAt = Instant.fromEpochMilliseconds(
                     max(userUpdatedAt.toEpochMilliseconds(), cloudMusic.userUpdatedAtMillis),
                 )
