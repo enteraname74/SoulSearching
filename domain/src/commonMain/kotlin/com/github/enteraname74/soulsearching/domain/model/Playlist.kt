@@ -2,7 +2,7 @@ package com.github.enteraname74.soulsearching.domain.model
 
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlin.math.max
-import kotlin.time.Clock
+import kotlin.math.min
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -16,7 +16,8 @@ data class Playlist(
     val name: String = "",
     val cover: Cover? = null,
     val isFavorite: Boolean = false,
-    val addedDate: Instant = Clock.System.now(),
+    val addedDate: Instant,
+    val userUpdatedAt: Instant,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     val lastUpdatedMillis: Long? = DateUtils.now(),
@@ -29,6 +30,12 @@ data class Playlist(
             MergeMode.LocalFirst -> copy(
                 remoteId = cloudPlaylistInfo.id,
                 cover = buildNewCover(remoteCover = cloudPlaylistInfo.cover),
+                addedDate = Instant.fromEpochMilliseconds(
+                    min(addedDate.toEpochMilliseconds(), cloudPlaylistInfo.addedDateMillis)
+                ),
+                userUpdatedAt = Instant.fromEpochMilliseconds(
+                    max(userUpdatedAt.toEpochMilliseconds(), cloudPlaylistInfo.userUpdatedAtMillis),
+                )
             )
             MergeMode.RemoteFirst -> copy(
                 remoteId = cloudPlaylistInfo.id,
@@ -38,6 +45,12 @@ data class Playlist(
                 nbPlayed = max(nbPlayed, cloudPlaylistInfo.nbPlayed),
                 isInQuickAccess = cloudPlaylistInfo.isInQuickAccess,
                 lastUpdatedMillis = cloudPlaylistInfo.lastUpdateAtMillis,
+                addedDate = Instant.fromEpochMilliseconds(
+                    min(addedDate.toEpochMilliseconds(), cloudPlaylistInfo.addedDateMillis)
+                ),
+                userUpdatedAt = Instant.fromEpochMilliseconds(
+                    max(userUpdatedAt.toEpochMilliseconds(), cloudPlaylistInfo.userUpdatedAtMillis),
+                )
             )
         }
     }

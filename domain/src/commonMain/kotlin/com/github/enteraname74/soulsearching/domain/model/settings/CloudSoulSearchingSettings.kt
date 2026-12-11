@@ -2,17 +2,19 @@ package com.github.enteraname74.soulsearching.domain.model.settings
 
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class CloudSoulSearchingSettings(
     val updatedAtMillis: Long,
     val isMusicFileModificationOn: Boolean,
-    val musicSortSetup: SortSetup,
-    val albumSortSetup: SortSetup,
-    val artistSortSetup: SortSetup,
-    val playlistSortSetup: SortSetup,
-    val collectionSortSetup: SortSetup,
+    val musicSortSetup: SortSetup<SortType.Music>,
+    val albumSortSetup: SortSetup<SortType.Album>,
+    val artistSortSetup: SortSetup<SortType.Artist>,
+    val playlistSortSetup: SortSetup<SortType.Playlist>,
+    val collectionSortSetup: SortSetup<SortType.Collection>,
     val playerSettings: PlayerSettings,
     val colorTheme: ColorTheme,
     val mainPage: MainPage,
@@ -20,8 +22,9 @@ data class CloudSoulSearchingSettings(
     val album: Album,
 ) {
     @Serializable
-    data class SortSetup(val type: SortType, val direction: SortDirection)
+    data class SortSetup<T : SortType>(val type: T, val direction: SortDirection)
 
+    @OptIn(ExperimentalSerializationApi::class)
     @Serializable
     data class PlayerSettings(
         val isPlayerSwipeEnabled: Boolean,
@@ -29,6 +32,12 @@ data class CloudSoulSearchingSettings(
         val isRewindEnabled: Boolean,
         val isMinimisedSongProgressionShown: Boolean,
         val isRemoteLyricsFetchEnabled: Boolean,
+        // Defaults let older cloud payloads (without these fields) deserialize.
+        // @EncodeDefault ensures they are always sent, even when equal to the default.
+        @EncodeDefault
+        val launchInitialPosition: PlayerViewLaunchInitialPosition = PlayerViewLaunchInitialPosition.Expanded,
+        @EncodeDefault
+        val greyOutPastSongs: Boolean = false,
     )
 
     @Serializable
@@ -77,6 +86,8 @@ fun SoulSearchingSettings.toCloud(): CloudSoulSearchingSettings = CloudSoulSearc
         isRewindEnabled = playerSettings.isRewindEnabled,
         isMinimisedSongProgressionShown = playerSettings.isMinimisedSongProgressionShown,
         isRemoteLyricsFetchEnabled = playerSettings.isRemoteLyricsFetchEnabled,
+        greyOutPastSongs = playerSettings.greyOutPastSongs,
+        launchInitialPosition = playerSettings.launchInitialPosition,
     ),
     colorTheme = CloudSoulSearchingSettings.ColorTheme(
         type = colorTheme.type,
@@ -103,7 +114,7 @@ fun SoulSearchingSettings.toCloud(): CloudSoulSearchingSettings = CloudSoulSearc
     album = CloudSoulSearchingSettings.Album(album.shouldShowTrackPositionInAlbumView),
 )
 
-private fun SoulSearchingSettings.SortSetup.toCloud() = CloudSoulSearchingSettings.SortSetup(type, direction)
+private fun <T : SortType> SoulSearchingSettings.SortSetup<T>.toCloud() = CloudSoulSearchingSettings.SortSetup(type, direction)
 
 fun SoulSearchingSettings.withCloud(settings: CloudSoulSearchingSettings): SoulSearchingSettings = copy(
     updatedAtMillis = settings.updatedAtMillis,
@@ -119,6 +130,8 @@ fun SoulSearchingSettings.withCloud(settings: CloudSoulSearchingSettings): SoulS
         isRewindEnabled = settings.playerSettings.isRewindEnabled,
         isMinimisedSongProgressionShown = settings.playerSettings.isMinimisedSongProgressionShown,
         isRemoteLyricsFetchEnabled = settings.playerSettings.isRemoteLyricsFetchEnabled,
+        greyOutPastSongs = settings.playerSettings.greyOutPastSongs,
+        launchInitialPosition = settings.playerSettings.launchInitialPosition,
     ),
     colorTheme = colorTheme.copy(
         type = settings.colorTheme.type,
@@ -145,4 +158,4 @@ fun SoulSearchingSettings.withCloud(settings: CloudSoulSearchingSettings): SoulS
     album = album.copy(shouldShowTrackPositionInAlbumView = settings.album.shouldShowTrackPositionInAlbumView),
 )
 
-private fun CloudSoulSearchingSettings.SortSetup.toLocal() = SoulSearchingSettings.SortSetup(type, direction)
+private fun <T : SortType> CloudSoulSearchingSettings.SortSetup<T>.toLocal() = SoulSearchingSettings.SortSetup(type, direction)

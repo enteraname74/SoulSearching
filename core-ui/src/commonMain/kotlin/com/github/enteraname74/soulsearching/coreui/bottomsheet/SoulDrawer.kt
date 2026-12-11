@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -32,9 +31,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.zIndex
 import com.github.enteraname74.soulsearching.coreui.UiConstants
-import com.github.enteraname74.soulsearching.coreui.multiselection.LocalMultiSelectionTopBarHeight
+import com.github.enteraname74.soulsearching.coreui.dialog.SoulFullScreenDialog
 import com.github.enteraname74.soulsearching.coreui.utils.rememberWindowWidth
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -74,34 +72,38 @@ internal fun SoulDrawer(
         }
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .zIndex(1f)
+    // Shown in a dialog so the drawer is drawn above any other dialog (e.g. the search view on large screens).
+    SoulFullScreenDialog(
+        onDismissRequest = { closeWithAnim {} },
     ) {
-        AnimatedVisibility(
-            visible = isShown == SoulDrawerState.Open,
-            enter = fadeIn(),
-            exit = fadeOut(),
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
         ) {
-            Scrim(onClose = closeWithAnim)
-        }
-        AnimatedVisibility(
-            modifier = Modifier.align(Alignment.TopEnd),
-            visible = isShown == SoulDrawerState.Open,
-            enter = slideInHorizontally(
-                initialOffsetX = { windowWidth },
-                animationSpec = tween(durationMillis = UiConstants.AnimationDuration.normal)
-            ),
-            exit = slideOutHorizontally(
-                targetOffsetX = { windowWidth },
-                animationSpec = tween(durationMillis = UiConstants.AnimationDuration.normal),
-            )
-        ) {
-            Drawer(
-                containerColor = colors.containerColor,
+            AnimatedVisibility(
+                visible = isShown == SoulDrawerState.Open,
+                enter = fadeIn(),
+                exit = fadeOut(),
             ) {
-                content(closeWithAnim)
+                Scrim(onClose = closeWithAnim)
+            }
+            AnimatedVisibility(
+                modifier = Modifier.align(Alignment.TopEnd),
+                visible = isShown == SoulDrawerState.Open,
+                enter = slideInHorizontally(
+                    initialOffsetX = { windowWidth },
+                    animationSpec = tween(durationMillis = UiConstants.AnimationDuration.normal)
+                ),
+                exit = slideOutHorizontally(
+                    targetOffsetX = { windowWidth },
+                    animationSpec = tween(durationMillis = UiConstants.AnimationDuration.normal),
+                )
+            ) {
+                Drawer(
+                    containerColor = colors.containerColor,
+                ) {
+                    content(closeWithAnim)
+                }
             }
         }
     }
@@ -116,8 +118,7 @@ private fun Drawer(
         modifier = Modifier
             .fillMaxHeight()
             .fillMaxWidth(.4f)
-            .background(color = containerColor)
-            .padding(top = LocalMultiSelectionTopBarHeight.current),
+            .background(color = containerColor),
     ) {
         content()
     }

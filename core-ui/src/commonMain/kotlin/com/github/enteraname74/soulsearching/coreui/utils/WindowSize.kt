@@ -35,3 +35,12 @@ expect fun rememberWindowHeightDp(): Dp
 
 @Composable
 expect fun rememberWindowWidthDp(): Dp
+
+@Composable
+fun isLargeWindow(): Boolean = rememberWindowSize() == WindowSize.Large
+
+@Composable
+fun isSmallWindow(): Boolean = rememberWindowSize() == WindowSize.Small
+
+@Composable
+fun isSmallHeight(): Boolean = rememberWindowHeightDp() < 500.dp

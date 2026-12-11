@@ -11,6 +11,8 @@ data class AlbumUpdate(
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
     val artist: ArtistUpdate,
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
 )
 
 fun Album.toAlbumUpdate(): AlbumUpdate =
@@ -20,4 +22,6 @@ fun Album.toAlbumUpdate(): AlbumUpdate =
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
         artist = artist.toArtistUpdate(),
+        addedDateMillis = addedDate.toEpochMilliseconds(),
+        userUpdatedAtMillis = userUpdatedAt.toEpochMilliseconds(),
     )

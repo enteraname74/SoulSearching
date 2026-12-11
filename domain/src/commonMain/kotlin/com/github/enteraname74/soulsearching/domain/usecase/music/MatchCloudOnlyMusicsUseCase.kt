@@ -41,8 +41,7 @@ class MatchCloudOnlyMusicsUseCase(
             val key = localMusic.toMusicMatchKey()
             val matchingCloudMusic: Music? = cloudOnlyByKey[key]
                 .orEmpty()
-                .filter { cloudMusic -> cloudMusic.isCompatibleWith(localMusic) }
-                .singleOrNull()
+                .singleOrNull { cloudMusic -> cloudMusic.isCompatibleWith(localMusic) }
 
             matchingCloudMusic?.withLocalInformationFrom(localMusic) ?: localMusic
         }

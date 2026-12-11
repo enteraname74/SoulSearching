@@ -9,7 +9,9 @@ data class ArtistUpdate(
     val id: Uuid? = null,
     val name: String,
     val nbPlayed: Int,
-    val isInQuickAccess: Boolean
+    val isInQuickAccess: Boolean,
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
 )
 
 fun Artist.toArtistUpdate(): ArtistUpdate =
@@ -18,4 +20,6 @@ fun Artist.toArtistUpdate(): ArtistUpdate =
         name = artistName,
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
+        addedDateMillis = addedDate.toEpochMilliseconds(),
+        userUpdatedAtMillis = userUpdatedAt.toEpochMilliseconds(),
     )

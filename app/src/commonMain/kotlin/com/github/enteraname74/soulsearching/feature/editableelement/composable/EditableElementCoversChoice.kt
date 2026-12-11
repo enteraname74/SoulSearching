@@ -22,7 +22,6 @@ import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
 
-
 fun LazyGridScope.editableElementCoversChoice(
     coverState: CoverListState,
     onCoverSelected: (ByteArray) -> Unit,
@@ -35,7 +34,7 @@ fun LazyGridScope.editableElementCoversChoice(
             SoulText(
                 text = title,
                 maxLines = 2,
-                color = SoulSearchingColorTheme.colorScheme.onSecondary,
+                color = SoulSearchingColorTheme.colorScheme.text,
                 style = UiConstants.Typography.bodyMediumTitle,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -72,7 +71,7 @@ fun LazyGridScope.editableElementCoversChoice(
                     ) {
                         SoulText(
                             text = CoreRes.string.no_available_covers.toTextSpec(),
-                            color = SoulSearchingColorTheme.colorScheme.onSecondary,
+                            color = SoulSearchingColorTheme.colorScheme.text,
                             style = UiConstants.Typography.body,
                         )
                     }

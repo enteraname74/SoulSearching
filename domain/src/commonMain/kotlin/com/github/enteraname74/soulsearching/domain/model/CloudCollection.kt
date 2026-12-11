@@ -17,6 +17,7 @@ data class CloudCollection(
         val name: String,
         val cover: RemoteCover?,
         val addedDateMillis: Long,
+        val userUpdatedAtMillis: Long,
         val nbPlayed: Int,
         val isInQuickAccess: Boolean,
         val lastUpdateAtMillis: Long,
@@ -32,6 +33,7 @@ data class CloudCollection(
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
             lastUpdatedMillis = lastUpdateAtMillis,
+            userUpdatedAt = Instant.fromEpochMilliseconds(userUpdatedAtMillis),
         )
     }
 }

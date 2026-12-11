@@ -62,9 +62,9 @@ class MultipleArtistsChoiceViewHolder(
                     optimizedCachedData = musicFetcher.optimizedCachedData,
                 ).getPotentialMultipleArtists()
                 is MultipleArtistsChoiceMode.NewSongs -> mode.multipleArtists
-            }.sortedBy {
-                it.artistName
-            }.map {
+            }.sortedWith(
+                compareBy(String.CASE_INSENSITIVE_ORDER) { it.artistName }
+            ).map {
                 ArtistChoice(artist = it)
             }
         }

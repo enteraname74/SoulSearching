@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Проводьте по обкладинці пісні, щоб переміщатися вперед або назад по черзі відтворення</string>
     <string name="player_rewind_title">Перемотувати поточну пісню на початок перед переходом до попередньої</string>
     <string name="player_minimised_progression_title">Показувати прогрес поточної пісні у згорнутому плеєрі</string>
+    <string name="player_grey_out_past_songs">Затіняти вже прослухані пісні</string>
+    <string name="player_initial_launch_position">Вигляд плеєра під час запуску пісні</string>
+    <string name="player_minimised_position">Згорнутий</string>
+    <string name="player_maximised_position">Розгорнутий</string>
     <string name="soul_mix_settings_title">Кількість пісень, що вибираються з кожної папки для Soul Mix</string>
     <string name="searching_songs_from_your_device">Пошук пісень на пристрої…</string>
     <string name="search_for_musics">Пошук пісні</string>
@@ -86,6 +90,10 @@
     <string name="sort_by_added_date">Дата додавання</string>
     <string name="sort_by_most_listened">Найпрослуховуваніші</string>
     <string name="sort_by_name">За алфавітом</string>
+    <string name="sort_by_modified_date">Дата зміни</string>
+    <string name="sort_by_album">Назва альбому</string>
+    <string name="sort_by_artist">Ім'я виконавця</string>
+    <string name="sort_by_total_of_musics">Кількість треків</string>
     <string name="remove_from_quick_access">Прибрати зі швидкого доступу</string>
     <string name="remove_from_playlist">Прибрати з плейлиста</string>
     <string name="remove_from_played_list">Прибрати з черги відтворення</string>
@@ -235,6 +243,11 @@
     <string name="statistics_text">Статистика ваших прослуховувань</string>
     <string name="most_played_songs">Найпопулярніші пісні (за кількістю прослуховувань)</string>
     <string name="most_listened_songs">Найпопулярніші пісні (за часом прослуховування)</string>
+    <string name="time_listened">Час прослуховування</string>
+    <string name="most_plays">Найбільше прослуховувань</string>
+    <string name="most_songs">Найбільше пісень</string>
+    <string name="most_played_song">Найчастіше прослуховуваний трек</string>
+    <string name="most_listened_song">Найдовше прослуховуваний трек</string>
     <string name="listening_time">Загальний час прослуховування</string>
     <string name="no_data_on_this_period">Немає даних за цей період</string>
     <string name="most_played_albums">Найпрослуховуваніші альбоми</string>
@@ -313,6 +326,7 @@
     <string name="element_detail_edit">Змінити</string>
     <string name="element_detail_play">Слухати</string>
     <string name="element_detail_shuffle">Перемішати</string>
+    <string name="element_detail_add_to_playlist">Додати</string>
     <string name="element_detail_titles">Назва</string>
     <string name="and">і</string>
     <string name="continue_played_list_title">Продовжити з того ж місця</string>
@@ -398,6 +412,14 @@
     <string name="statistics_all_period_label">За весь час</string>
     <string name="statistics_year_period_label">За роками</string>
     <string name="statistics_month_period_label">За місяцями</string>
+    <string name="statistics_listening_time_label">Час прослуховування</string>
+    <string name="statistics_songs_played_label">Прослухано треків</string>
+    <string name="statistics_unique_songs_label">Унікальних треків</string>
+    <string name="statistics_unique_artists_label">Унікальних виконавців</string>
+    <string name="statistics_listening_time_subtitle">За всіма прослуханими треками</string>
+    <string name="statistics_songs_played_subtitle">Враховано кожне прослуховування</string>
+    <string name="statistics_unique_songs_subtitle">Різних треків прослухано</string>
+    <string name="statistics_unique_artists_subtitle">Різних виконавців прослухано</string>
     <string name="playback_error_player_error">Не вдалося відтворити вибрану пісню</string>
     <string name="simple_cover_type">Проста</string>
     <string name="grid_cover_type">Сітка</string>
@@ -405,6 +427,9 @@
     <string name="add_to_playlist_search_placeholder">Пошук пісень для додавання до плейлиста</string>
     <string name="add_to_playlist_empty_title">Немає пісень</string>
     <string name="add_to_playlist_empty_text">Не знайдено пісень для додавання до плейлиста</string>
+    <string name="music_already_in_playlist">Вже додано</string>
+    <string name="element_already_in_collection">Вже додано</string>
+    <string name="see_more">Показати більше</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -482,6 +507,10 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Отримання статистики прослуховувань із хмари</string>
     <string name="cloud_sync_notification_text_uploading_stats">Надсилання статистики прослуховувань у хмару</string>
     <string name="cloud_sync_notification_unknown_error">Невідома помилка</string>
+    <string name="cloud_sync_incompatible_app_outdated">Вашому екземпляру Cloudy потрібна новіша версія застосунку. Оновіть застосунок, щоб продовжити синхронізацію.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Ваш екземпляр Cloudy застарий для цієї версії застосунку. Оновіть Cloudy, щоб продовжити синхронізацію.</string>
+    <string name="search">Пошук</string>
+    <string name="all">Усе</string>
 
     <!-- userType(type) -->
     <string name="user_type_user">Користувач</string>
@@ -518,6 +547,11 @@
 
     <!-- duration(duration): e.g. "2 hours and 3 minutes" -->
     <string name="duration_format">%1$s і %2$s</string>
+    <!-- compactDuration(duration): abbreviated units, e.g. "1 h 32 min" -->
+    <string name="duration_compact_format">%1$s %2$s</string>
+    <string name="duration_compact_hours">%1$d год</string>
+    <string name="duration_compact_minutes">%1$d хв</string>
+    <string name="duration_compact_seconds">%1$d с</string>
     <!-- period(period) for Period.Month: "<month> <year>" -->
     <string name="period_month_format">%1$s %2$d</string>
 
@@ -542,6 +576,12 @@
         <item quantity="few">%1$d прослуховування</item>
         <item quantity="many">%1$d прослуховувань</item>
         <item quantity="other">%1$d прослуховування</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">прослуховування</item>
+        <item quantity="few">прослуховування</item>
+        <item quantity="many">прослуховувань</item>
+        <item quantity="other">прослуховування</item>
     </plurals>
     <string name="selected_elements_zero">Немає вибраних елементів</string>
     <plurals name="selected_elements">

@@ -13,6 +13,7 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.domain.ext.gridCoverWithEmpty
 import com.github.enteraname74.soulsearching.domain.model.MonthMusicsPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
@@ -148,6 +149,7 @@ class MonthBottomSheetViewModel(
                         CoreRes.string.delete_selected_months_musics.toTextSpec()
                     },
                     onClick = ::showDeleteDialog,
+                    color = { SoulSearchingColorTheme.colorScheme.danger },
                 )
             )
         }

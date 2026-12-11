@@ -32,7 +32,8 @@ data class RoomAlbum(
     val remoteId: Uuid?,
     val albumName: String,
     @Embedded("cover_") val cover: RoomSimpleCover?,
-    val addedDate: Instant = Clock.System.now(),
+    val addedDate: Instant,
+    val userUpdatedAt: Instant,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean = false,
     @ColumnInfo(index = true)
@@ -55,4 +56,5 @@ internal fun Album.toRoomAlbum(): RoomAlbum = RoomAlbum(
     remoteId = remoteId,
     lastUpdatedMillis = lastUpdateMillis,
     scope = scope,
+    userUpdatedAt = userUpdatedAt,
 )

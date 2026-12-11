@@ -79,6 +79,10 @@
     <string name="player_swipe_title">Przesuń okładkę utworu, aby przejść dalej lub cofnąć się w kolejce odtwarzania</string>
     <string name="player_rewind_title">Przewiń bieżący utwór do początku przed odtworzeniem poprzedniego</string>
     <string name="player_minimised_progression_title">Pokaż postęp bieżącego utworu w zminimalizowanym odtwarzaczu</string>
+    <string name="player_grey_out_past_songs">Wyszarz już odtworzone utwory</string>
+    <string name="player_initial_launch_position">Widok odtwarzacza po uruchomieniu utworu</string>
+    <string name="player_minimised_position">Zminimalizowany</string>
+    <string name="player_maximised_position">Rozwinięty</string>
     <string name="soul_mix_settings_title">Liczba utworów pobieranych z każdego folderu do Soul Mix</string>
     <string name="searching_songs_from_your_device">Wyszukiwanie utworów na urządzeniu…</string>
     <string name="search_for_musics">Szukaj utworu</string>
@@ -86,6 +90,10 @@
     <string name="sort_by_added_date">Data dodania</string>
     <string name="sort_by_most_listened">Najczęściej słuchane</string>
     <string name="sort_by_name">Alfabetycznie</string>
+    <string name="sort_by_modified_date">Data modyfikacji</string>
+    <string name="sort_by_album">Nazwa albumu</string>
+    <string name="sort_by_artist">Nazwa wykonawcy</string>
+    <string name="sort_by_total_of_musics">Liczba utworów</string>
     <string name="remove_from_quick_access">Usuń z szybkiego dostępu</string>
     <string name="remove_from_playlist">Usuń z playlisty</string>
     <string name="remove_from_played_list">Usuń z kolejki odtwarzania</string>
@@ -235,6 +243,11 @@
     <string name="statistics_text">Statystyki Twoich odtworzeń</string>
     <string name="most_played_songs">Najczęściej odtwarzane utwory (liczba odtworzeń)</string>
     <string name="most_listened_songs">Najczęściej odtwarzane utwory (czas słuchania)</string>
+    <string name="time_listened">Czas słuchania</string>
+    <string name="most_plays">Najwięcej odtworzeń</string>
+    <string name="most_songs">Najwięcej utworów</string>
+    <string name="most_played_song">Najczęściej odtwarzany utwór</string>
+    <string name="most_listened_song">Najdłużej słuchany utwór</string>
     <string name="listening_time">Łączny czas słuchania</string>
     <string name="no_data_on_this_period">Brak danych z tego okresu</string>
     <string name="most_played_albums">Najczęściej odtwarzane albumy</string>
@@ -313,6 +326,7 @@
     <string name="element_detail_edit">Edytuj</string>
     <string name="element_detail_play">Odtwórz</string>
     <string name="element_detail_shuffle">Losowo</string>
+    <string name="element_detail_add_to_playlist">Dodaj</string>
     <string name="element_detail_titles">Utwory</string>
     <string name="and">i</string>
     <string name="continue_played_list_title">Wróć tam, gdzie skończyłeś</string>
@@ -398,6 +412,14 @@
     <string name="statistics_all_period_label">Cały okres</string>
     <string name="statistics_year_period_label">Według roku</string>
     <string name="statistics_month_period_label">Według miesiąca</string>
+    <string name="statistics_listening_time_label">Czas słuchania</string>
+    <string name="statistics_songs_played_label">Odtworzone utwory</string>
+    <string name="statistics_unique_songs_label">Unikalne utwory</string>
+    <string name="statistics_unique_artists_label">Unikalni wykonawcy</string>
+    <string name="statistics_listening_time_subtitle">Ze wszystkich odtworzonych utworów</string>
+    <string name="statistics_songs_played_subtitle">Każde odtworzenie się liczy</string>
+    <string name="statistics_unique_songs_subtitle">Różne wysłuchane utwory</string>
+    <string name="statistics_unique_artists_subtitle">Różni wysłuchani wykonawcy</string>
     <string name="playback_error_player_error">Nie można odtworzyć wybranego utworu</string>
     <string name="simple_cover_type">Prosta</string>
     <string name="grid_cover_type">Siatka</string>
@@ -405,6 +427,9 @@
     <string name="add_to_playlist_search_placeholder">Szukaj utworów do dodania do playlisty</string>
     <string name="add_to_playlist_empty_title">Brak utworów</string>
     <string name="add_to_playlist_empty_text">Nie znaleziono utworów do dodania do playlisty</string>
+    <string name="music_already_in_playlist">Już dodano</string>
+    <string name="element_already_in_collection">Już dodano</string>
+    <string name="see_more">Zobacz więcej</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">
@@ -482,6 +507,10 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Pobieranie statystyk słuchania z chmury</string>
     <string name="cloud_sync_notification_text_uploading_stats">Przesyłanie statystyk słuchania do chmury</string>
     <string name="cloud_sync_notification_unknown_error">Nieznany błąd</string>
+    <string name="cloud_sync_incompatible_app_outdated">Twoja instancja Cloudy wymaga nowszej wersji aplikacji. Zaktualizuj aplikację, aby kontynuować synchronizację.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Twoja instancja Cloudy jest zbyt stara dla tej wersji aplikacji. Zaktualizuj Cloudy, aby kontynuować synchronizację.</string>
+    <string name="search">Szukaj</string>
+    <string name="all">Wszystko</string>
 
     <!-- userType(type) -->
     <string name="user_type_user">Użytkownik</string>
@@ -518,6 +547,11 @@
 
     <!-- duration(duration): e.g. "2 hours and 3 minutes" -->
     <string name="duration_format">%1$s i %2$s</string>
+    <!-- compactDuration(duration): abbreviated units, e.g. "1 h 32 min" -->
+    <string name="duration_compact_format">%1$s %2$s</string>
+    <string name="duration_compact_hours">%1$d godz.</string>
+    <string name="duration_compact_minutes">%1$d min</string>
+    <string name="duration_compact_seconds">%1$d s</string>
     <!-- period(period) for Period.Month: "<month> <year>" -->
     <string name="period_month_format">%1$s %2$d</string>
 
@@ -543,6 +577,12 @@
         <item quantity="few">%1$d odtworzenia</item>
         <item quantity="many">%1$d odtworzeń</item>
         <item quantity="other">%1$d odtworzenia</item>
+    </plurals>
+    <plurals name="plays_template">
+        <item quantity="one">odtworzenie</item>
+        <item quantity="few">odtworzenia</item>
+        <item quantity="many">odtworzeń</item>
+        <item quantity="other">odtworzenia</item>
     </plurals>
     <string name="selected_elements_zero">Brak wybranych elementów</string>
     <plurals name="selected_elements">

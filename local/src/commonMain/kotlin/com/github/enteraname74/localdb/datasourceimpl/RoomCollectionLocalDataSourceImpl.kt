@@ -4,6 +4,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import androidx.room3.withWriteTransaction
 import com.github.enteraname74.localdb.AppDatabase
 import com.github.enteraname74.localdb.model.collection.RoomCollectionAlbum
 import com.github.enteraname74.localdb.model.collection.RoomCollectionArtist
@@ -13,19 +14,19 @@ import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.domain.model.Collection
 import com.github.enteraname74.soulsearching.domain.model.CollectionElementPreview
 import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
-import com.github.enteraname74.soulsearching.domain.model.CollectionWithMusics
 import com.github.enteraname74.soulsearching.domain.model.CollectionSyncData
+import com.github.enteraname74.soulsearching.domain.model.CollectionWithMusics
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.repository.datasource.collection.CollectionLocalDataSource
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.combine
 import kotlin.math.max
 import kotlin.uuid.Uuid
 
@@ -36,34 +37,66 @@ internal class RoomCollectionLocalDataSourceImpl(
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun getAllPaged(): Flow<PagingData<CollectionPreview>> =
         settingsRepository.observeSettings().flatMapLatest { settings ->
-                val sortDirection = settings.collectionSortSetup.direction
-                val sortType = settings.collectionSortSetup.type
-                Pager(
-                    config = PagingConfig(
-                        pageSize = PagingUtils.PAGE_SIZE,
-                        enablePlaceholders = false,
-                    ),
-                    pagingSourceFactory = {
-                        when (sortDirection) {
-                            SortDirection.ASC -> when (sortType) {
-                                SortType.NAME -> appDatabase.collectionDao.getAllPagedByNameAsc()
-                                SortType.ADDED_DATE -> appDatabase.collectionDao.getAllPagedByDateAsc()
-                                SortType.NB_PLAYED -> appDatabase.collectionDao.getAllPagedByNbPlayedAsc()
-                            }
-                            SortDirection.DESC -> when (sortType) {
-                                SortType.NAME -> appDatabase.collectionDao.getAllPagedByNameDesc()
-                                SortType.ADDED_DATE -> appDatabase.collectionDao.getAllPagedByDateDesc()
-                                SortType.NB_PLAYED -> appDatabase.collectionDao.getAllPagedByNbPlayedDesc()
-                            }
+            val sortDirection = settings.collectionSortSetup.direction
+            val sortType = settings.collectionSortSetup.type
+            Pager(
+                config = PagingConfig(
+                    pageSize = PagingUtils.PAGE_SIZE,
+                    enablePlaceholders = false,
+                ),
+                pagingSourceFactory = {
+                    when (sortDirection) {
+                        SortDirection.ASC -> when (sortType) {
+                            SortType.Generic.AddedDate -> appDatabase.collectionDao.getAllPagedByDateAsc()
+                            SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameAsc()
+                            SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedAsc()
+                            SortType.Generic.ModifiedDate -> appDatabase.collectionDao.getAllPagedByUserUpdatedAtAsc()
+                            SortType.TotalMusic -> appDatabase.collectionDao.getAllPagedByTotalMusicAsc()
                         }
-                    },
-                ).flow.map { pagingData -> pagingData.map { it.toCollectionPreview() } }
+                        SortDirection.DESC -> when (sortType) {
+                            SortType.Generic.AddedDate -> appDatabase.collectionDao.getAllPagedByDateDesc()
+                            SortType.Generic.Name -> appDatabase.collectionDao.getAllPagedByNameDesc()
+                            SortType.Generic.NbPlayed -> appDatabase.collectionDao.getAllPagedByNbPlayedDesc()
+                            SortType.Generic.ModifiedDate -> appDatabase.collectionDao.getAllPagedByUserUpdatedAtDesc()
+                            SortType.TotalMusic -> appDatabase.collectionDao.getAllPagedByTotalMusicDesc()
+                        }
+                    }
+                },
+            ).flow.map { pagingData -> pagingData.map { it.toCollectionPreview() } }
         }
 
     override fun getAll(): Flow<List<CollectionPreview>> =
         appDatabase.collectionDao.getAllPreviews().map { previews ->
             previews.map { it.toCollectionPreview() }
         }
+
+    override suspend fun getAll(page: Int, pageSize: Int): List<CollectionPreview> {
+        val sortSettings = settingsRepository.getSettings().collectionSortSetup
+        val direction = sortSettings.direction
+        val type = sortSettings.type
+
+        val limit = pageSize.takeIf { it > 0 } ?: DEFAULT_ANDROID_AUTO_PAGE_SIZE
+        val offset = page.coerceAtLeast(0) * limit
+
+        return with(appDatabase.collectionDao) {
+            when (direction) {
+                SortDirection.ASC -> when (type) {
+                    SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
+                    SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
+                    SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                    SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
+                    SortType.TotalMusic -> getAllByTotalMusicAsc(limit = limit, offset = offset)
+                }
+                SortDirection.DESC -> when (type) {
+                    SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
+                    SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
+                    SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                    SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
+                    SortType.TotalMusic -> getAllByTotalMusicDesc(limit = limit, offset = offset)
+                }
+            }
+        }.map { it.toCollectionPreview() }
+    }
 
     override fun getCollectionPreview(collectionId: Uuid): Flow<CollectionPreview?> =
         appDatabase.collectionDao.getCollectionPreview(collectionId).map {
@@ -77,7 +110,7 @@ internal class RoomCollectionLocalDataSourceImpl(
         buildList {
             addAll(albums.map { CollectionElementPreview.Album(it.toAlbumPreview()) })
             addAll(artists.map { CollectionElementPreview.Artist(it.toArtistPreview()) })
-        }.sortedWith(compareBy<CollectionElementPreview> { it.name }.thenBy { it.id.toString() })
+        }.sortedWith(compareBy<CollectionElementPreview, String>(String.CASE_INSENSITIVE_ORDER) { it.name }.thenBy { it.id.toString() })
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -109,10 +142,21 @@ internal class RoomCollectionLocalDataSourceImpl(
             previews.map { it.toCollectionPreview() }
         }
 
-    override suspend fun create(name: String): Collection =
-        Collection(name = name.trim()).also {
+    override fun searchAll(search: String): Flow<List<CollectionPreview>> =
+        appDatabase.collectionDao.searchAll(search).map { previews ->
+            previews.map { it.toCollectionPreview() }
+        }
+
+    override suspend fun create(name: String): Collection {
+        val addedDate = DateUtils.nowInstant()
+        return Collection(
+            name = name.trim(),
+            addedDate = addedDate,
+            userUpdatedAt = addedDate,
+        ).also {
             appDatabase.collectionDao.upsert(it.toRoomCollection())
         }
+    }
 
     override suspend fun upsertAll(collections: List<Collection>, keepUpdatedAt: Boolean) {
         appDatabase.collectionDao.upsertAll(
@@ -166,6 +210,38 @@ internal class RoomCollectionLocalDataSourceImpl(
     override suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid) {
         appDatabase.collectionDao.removeAlbum(collectionId, albumId)
         touch(listOf(collectionId))
+    }
+
+    override suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>) {
+        appDatabase.withWriteTransaction {
+            val currentIds = appDatabase.collectionDao.getCollectionIdsOfArtist(artistId).toSet()
+            val newIds = collectionIds.toSet()
+            val toRemove = (currentIds - newIds).toList()
+            val toAdd = (newIds - currentIds).toList()
+            if (toRemove.isNotEmpty()) {
+                appDatabase.collectionDao.removeArtistFromCollections(artistId, toRemove)
+            }
+            if (toAdd.isNotEmpty()) {
+                appDatabase.collectionDao.addArtists(toAdd.map { RoomCollectionArtist(it, artistId) })
+            }
+            touch(toRemove + toAdd)
+        }
+    }
+
+    override suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>) {
+        appDatabase.withWriteTransaction {
+            val currentIds = appDatabase.collectionDao.getCollectionIdsOfAlbum(albumId).toSet()
+            val newIds = collectionIds.toSet()
+            val toRemove = (currentIds - newIds).toList()
+            val toAdd = (newIds - currentIds).toList()
+            if (toRemove.isNotEmpty()) {
+                appDatabase.collectionDao.removeAlbumFromCollections(albumId, toRemove)
+            }
+            if (toAdd.isNotEmpty()) {
+                appDatabase.collectionDao.addAlbums(toAdd.map { RoomCollectionAlbum(it, albumId) })
+            }
+            touch(toRemove + toAdd)
+        }
     }
 
     override fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>> =
@@ -237,4 +313,9 @@ internal class RoomCollectionLocalDataSourceImpl(
             appDatabase.collectionDao.touch(collectionIds, DateUtils.now())
         }
     }
+
+    override fun getTotal(): Flow<Int> =
+        appDatabase.collectionDao.getTotal()
 }
+
+private const val DEFAULT_ANDROID_AUTO_PAGE_SIZE: Int = 50

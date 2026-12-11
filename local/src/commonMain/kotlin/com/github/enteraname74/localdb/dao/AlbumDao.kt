@@ -61,7 +61,7 @@ interface AlbumDao {
             INNER JOIN RoomAlbum AS album ON album.albumId = preview.id
             WHERE album.artistId = :artistId
               AND album.scope != 'SharedPlayedList'
-            ORDER BY preview.name ASC, preview.id ASC
+            ORDER BY preview.name COLLATE NOCASE ASC, preview.id ASC
         """
     )
     fun getAlbumPreviewsFromArtist(artistId: Uuid): Flow<List<RoomAlbumPreview>>
@@ -70,7 +70,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomAlbumPreview>
@@ -79,7 +79,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -89,7 +89,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
         """
     )
     fun getAllPagedByNameDesc(): PagingSource<Int, RoomAlbumPreview>
@@ -98,7 +98,7 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
-            ORDER BY name DESC
+            ORDER BY name COLLATE NOCASE DESC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -117,11 +117,30 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
+            ORDER BY userUpdatedAt ASC, id ASC
+        """
+    )
+    fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview 
             ORDER BY addedDate ASC
             LIMIT :limit OFFSET :offset
         """
     )
     suspend fun getAllByDateAsc(limit: Int, offset: Int): List<RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview 
+            ORDER BY userUpdatedAt ASC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByUserUpdatedAtAsc(limit: Int, offset: Int): List<RoomAlbumPreview>
 
     @Transaction
     @Query(
@@ -136,11 +155,30 @@ interface AlbumDao {
     @Query(
         """
             SELECT * FROM RoomAlbumPreview 
+            ORDER BY userUpdatedAt DESC, id DESC
+        """
+    )
+    fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview 
             ORDER BY addedDate DESC
             LIMIT :limit OFFSET :offset
         """
     )
     suspend fun getAllByDateDesc(limit: Int, offset: Int): List<RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview 
+            ORDER BY userUpdatedAt DESC, id DESC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByUserUpdatedAtDesc(limit: Int, offset: Int): List<RoomAlbumPreview>
 
     @Transaction
     @Query(
@@ -179,6 +217,44 @@ interface AlbumDao {
         """
     )
     suspend fun getAllByNbPlayedDesc(limit: Int, offset: Int): List<RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC, id ASC
+        """
+    )
+    fun getAllPagedByArtistNameAsc(): PagingSource<Int, RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE ASC, name COLLATE NOCASE ASC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameAsc(limit: Int, offset: Int): List<RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC, id DESC
+        """
+    )
+    fun getAllPagedByArtistNameDesc(): PagingSource<Int, RoomAlbumPreview>
+
+    @Transaction
+    @Query(
+        """
+            SELECT * FROM RoomAlbumPreview
+            ORDER BY artist COLLATE NOCASE DESC, name COLLATE NOCASE DESC, id DESC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameDesc(limit: Int, offset: Int): List<RoomAlbumPreview>
 
     @Transaction
     @Query("SELECT * FROM RoomAlbum WHERE albumId = :albumId LIMIT 1")
@@ -285,7 +361,7 @@ interface AlbumDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY preview.name ASC
+            ORDER BY preview.name COLLATE NOCASE ASC
         """
     )
     fun searchAll(search: String): Flow<List<RoomAlbumPreview>>
@@ -304,4 +380,17 @@ interface AlbumDao {
 
     @Query("SELECT albumId AS localId, remoteId FROM RoomAlbum WHERE remoteId IS NOT NULL")
     suspend fun getAllRemoteToLocalIds(): List<GenericLocalIdToRemoteId>
+
+    @Query("SELECT COUNT(*) FROM RoomAlbumPreview")
+    fun getTotal(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomAlbum
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdatedMillis = :lastUpdatedMillis
+        WHERE albumId = :albumId
+        """
+    )
+    suspend fun incrementNbPlayed(albumId: Uuid, lastUpdatedMillis: Long)
 }

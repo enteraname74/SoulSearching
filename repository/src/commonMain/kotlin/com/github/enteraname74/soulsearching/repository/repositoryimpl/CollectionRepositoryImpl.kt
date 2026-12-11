@@ -26,6 +26,9 @@ class CollectionRepositoryImpl(
 
     override fun getAll(): Flow<List<CollectionPreview>> = collectionLocalDataSource.getAll()
 
+    override suspend fun getAll(page: Int, pageSize: Int): List<CollectionPreview> =
+        collectionLocalDataSource.getAll(page = page, pageSize = pageSize)
+
     override fun getCollectionPreview(collectionId: Uuid): Flow<CollectionPreview?> =
         collectionLocalDataSource.getCollectionPreview(collectionId)
 
@@ -37,6 +40,9 @@ class CollectionRepositoryImpl(
 
     override fun getAllFromQuickAccess(): Flow<List<CollectionPreview>> =
         collectionLocalDataSource.getAllFromQuickAccess()
+
+    override fun searchAll(search: String): Flow<List<CollectionPreview>> =
+        collectionLocalDataSource.searchAll(search)
 
     override suspend fun create(name: String): Collection = collectionLocalDataSource.create(name)
 
@@ -77,6 +83,14 @@ class CollectionRepositoryImpl(
 
     override suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid): SoulResult<Unit> =
         SoulResult.runCatching { collectionLocalDataSource.removeAlbum(collectionId, albumId) }
+
+    override suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>) {
+        collectionLocalDataSource.setArtistCollections(artistId, collectionIds)
+    }
+
+    override suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>) {
+        collectionLocalDataSource.setAlbumCollections(albumId, collectionIds)
+    }
 
     override fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>> =
         collectionLocalDataSource.getCollectionIdsContainingArtist(artistId)
@@ -148,4 +162,7 @@ class CollectionRepositoryImpl(
 
     override suspend fun getLocalAlbumIdsFromRemoteIds(remoteIds: List<Uuid>): List<Uuid> =
         collectionLocalDataSource.getLocalAlbumIdsFromRemoteIds(remoteIds)
+
+    override fun getTotal(): Flow<Int> =
+        collectionLocalDataSource.getTotal()
 }

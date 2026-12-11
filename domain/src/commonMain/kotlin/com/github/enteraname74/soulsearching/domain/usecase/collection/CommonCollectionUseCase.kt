@@ -17,6 +17,9 @@ class CommonCollectionUseCase(
 
     fun getAll(): Flow<List<CollectionPreview>> = collectionRepository.getAll()
 
+    suspend fun getAll(page: Int, pageSize: Int): List<CollectionPreview> =
+        collectionRepository.getAll(page = page, pageSize = pageSize)
+
     fun getCollectionPreview(collectionId: Uuid): Flow<CollectionPreview?> =
         collectionRepository.getCollectionPreview(collectionId)
 
@@ -28,6 +31,9 @@ class CommonCollectionUseCase(
 
     fun getAllFromQuickAccess(): Flow<List<CollectionPreview>> =
         collectionRepository.getAllFromQuickAccess()
+
+    fun searchAll(search: String): Flow<List<CollectionPreview>> =
+        collectionRepository.searchAll(search)
 
     suspend fun create(name: String): Collection = collectionRepository.create(name.trim())
 
@@ -64,6 +70,14 @@ class CommonCollectionUseCase(
     suspend fun removeAlbum(collectionId: Uuid, albumId: Uuid): SoulResult<Unit> =
         collectionRepository.removeAlbum(collectionId, albumId)
 
+    suspend fun setArtistCollections(artistId: Uuid, collectionIds: List<Uuid>) {
+        collectionRepository.setArtistCollections(artistId, collectionIds)
+    }
+
+    suspend fun setAlbumCollections(albumId: Uuid, collectionIds: List<Uuid>) {
+        collectionRepository.setAlbumCollections(albumId, collectionIds)
+    }
+
     fun getCollectionIdsContainingArtist(artistId: Uuid): Flow<List<Uuid>> =
         collectionRepository.getCollectionIdsContainingArtist(artistId)
 
@@ -73,4 +87,7 @@ class CommonCollectionUseCase(
     suspend fun cleanAllCovers() {
         collectionRepository.cleanAllCovers()
     }
+
+    fun getTotal(): Flow<Int> =
+        collectionRepository.getTotal()
 }

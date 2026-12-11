@@ -34,6 +34,7 @@ import kotlinx.coroutines.plus
 import kotlin.uuid.Uuid
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 
 class ModifyArtistViewModel(
     private val commonArtistUseCase: CommonArtistUseCase,
@@ -152,10 +153,19 @@ class ModifyArtistViewModel(
             val form = (formState.value as? ModifyArtistFormState.Data)?.takeIf { it.isFormValid() } ?: return@launch
 
             loadingManager.withLoading {
+                val newCover = coverEditManager.getSimpleCover(state.coverEditMode.simple)
+
+                // The edit state starts from the displayed cover (ArtistWithMusics.cover), which can be
+                // derived from the songs, so the comparison must be made against it, not the stored one.
+                val isCoverUnchanged = newCover == state.initialArtist.cover
+                val isNameUnchanged = form.getArtistName() == state.initialArtist.artist.artistName
+                if (isCoverUnchanged && isNameUnchanged) return@withLoading
+
                 val newArtistInformation = state.initialArtist.copy(
                     artist = state.initialArtist.artist.copy(
-                        cover = coverEditManager.getSimpleCover(state.coverEditMode.simple),
+                        cover = if (isCoverUnchanged) state.initialArtist.artist.cover else newCover,
                         artistName = form.getArtistName(),
+                        userUpdatedAt = DateUtils.nowInstant(),
                     )
                 )
 

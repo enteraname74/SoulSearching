@@ -2,6 +2,7 @@ package com.github.enteraname74.soulsearching.repository.di
 
 import com.github.enteraname74.soulsearching.domain.repository.AlbumRepository
 import com.github.enteraname74.soulsearching.domain.repository.ArtistRepository
+import com.github.enteraname74.soulsearching.domain.repository.CloudCompatibilityRepository
 import com.github.enteraname74.soulsearching.domain.repository.CloudPreferencesRepository
 import com.github.enteraname74.soulsearching.domain.repository.CollectionRepository
 import com.github.enteraname74.soulsearching.domain.repository.CoverRepository
@@ -21,6 +22,7 @@ import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.repository.datasource.lyrics.LyricsLocalDataSource
 import com.github.enteraname74.soulsearching.repository.repositoryimpl.AlbumRepositoryImpl
 import com.github.enteraname74.soulsearching.repository.repositoryimpl.ArtistRepositoryImpl
+import com.github.enteraname74.soulsearching.repository.repositoryimpl.CloudCompatibilityRepositoryImpl
 import com.github.enteraname74.soulsearching.repository.repositoryimpl.CloudPreferencesRepositoryImpl
 import com.github.enteraname74.soulsearching.repository.repositoryimpl.CollectionRepositoryImpl
 import com.github.enteraname74.soulsearching.repository.repositoryimpl.CoverRepositoryImpl
@@ -65,6 +67,7 @@ val repositoryModule: Module = module {
     singleOf(::PlaylistRepositoryImpl) bind PlaylistRepository::class
     singleOf(::ReleaseRepositoryImpl) bind ReleaseRepository::class
     singleOf(::SettingsRepositoryImpl) bind SettingsRepository::class
+    singleOf(::CloudCompatibilityRepositoryImpl) bind CloudCompatibilityRepository::class
     singleOf(::UserRepositoryImpl) bind UserRepository::class
     singleOf(::CloudPreferencesRepositoryImpl) bind CloudPreferencesRepository::class
     singleOf(::LyricsLocalDataSource)

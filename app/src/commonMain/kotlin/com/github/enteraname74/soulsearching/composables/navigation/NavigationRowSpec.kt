@@ -16,6 +16,7 @@ sealed interface NavigationRowSpec {
     val title: SoulTextSpec
     val filledIcon: DrawableResource
     val outlinedIcon: DrawableResource
+    val trailingText: SoulTextSpec?
     val onClick: () -> Unit
 
     fun icon(isSelected: Boolean): DrawableResource =
@@ -29,13 +30,24 @@ sealed interface NavigationRowSpec {
         val isBadged: Boolean,
         override val onClick: () -> Unit,
     ) : NavigationRowSpec {
+        override val trailingText: SoulTextSpec? = null
         override val title: SoulTextSpec = CoreRes.string.settings.toTextSpec()
         override val filledIcon: DrawableResource = CoreRes.drawable.ic_settings_filled
         override val outlinedIcon: DrawableResource = CoreRes.drawable.ic_settings
     }
 
+    data class Search(
+        override val onClick: () -> Unit,
+    ) : NavigationRowSpec {
+        override val title: SoulTextSpec = CoreRes.string.search.toTextSpec()
+        override val filledIcon: DrawableResource = CoreRes.drawable.ic_search
+        override val outlinedIcon: DrawableResource = CoreRes.drawable.ic_search
+        override val trailingText: SoulTextSpec? = null
+    }
+
     data class MainTabElement(
         private val element: ElementEnum,
+        override val trailingText: SoulTextSpec?,
         val isCurrentPage: Boolean,
         override val onClick: () -> Unit,
     ) : NavigationRowSpec {

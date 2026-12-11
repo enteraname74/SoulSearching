@@ -1,20 +1,22 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab
 
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.composables.BigPreviewComposable
-import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
-import com.github.enteraname74.soulsearching.feature.multiselection.SelectionMode
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.albums
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_albums
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_albums_explanations
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllAlbumsState
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.viewmodel.MainPageViewModel
 import com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable.MainPageListPaged
+import com.github.enteraname74.soulsearching.feature.multiselection.SelectionMode
+import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import kotlin.uuid.Uuid
 
 fun allAlbumsTab(
@@ -32,18 +34,7 @@ fun allAlbumsTab(
         MainPageListPaged(
             list = albums,
             title = CoreRes.string.albums.toTextSpec(),
-            setSortType = mainPageViewModel::setAlbumSortType,
-            toggleSortDirection = {
-                val newDirection =
-                    if (albumState.sortDirection == SortDirection.ASC) {
-                        SortDirection.DESC
-                    } else {
-                        SortDirection.ASC
-                    }
-                mainPageViewModel.setAlbumSortDirection(newDirection)
-            },
-            sortType = albumState.sortType,
-            sortDirection = albumState.sortDirection,
+            sortUiSpec = albumState.sortUiSpec,
             key = { it?.id },
             contentType = ALL_ALBUMS_CONTENT_TYPE,
             emptyTitle = CoreRes.string.empty_albums.toTextSpec(),

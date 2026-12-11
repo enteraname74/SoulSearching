@@ -9,6 +9,8 @@ data class AlbumUpload(
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
     val artistUpload: ArtistUpload,
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
 )
 
 fun Album.toAlbumUpload(): AlbumUpload =
@@ -17,4 +19,6 @@ fun Album.toAlbumUpload(): AlbumUpload =
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
         artistUpload = artist.toArtistUpload(),
+        addedDateMillis = addedDate.toEpochMilliseconds(),
+        userUpdatedAtMillis = userUpdatedAt.toEpochMilliseconds(),
     )

@@ -48,8 +48,8 @@ sealed interface ModifyAlbumFormState {
 
         fun isFormValid(): Boolean = textFields.all { it.isValid() }
 
-        fun getAlbumName(): String = textFields[0].value
-        fun getArtistName(): String = textFields[1].value
+        fun getAlbumName(): String = textFields[0].value.trim()
+        fun getArtistName(): String = textFields[1].value.trim()
 
         companion object {
             private const val ALBUM_NAME = "ALBUM_NAME"

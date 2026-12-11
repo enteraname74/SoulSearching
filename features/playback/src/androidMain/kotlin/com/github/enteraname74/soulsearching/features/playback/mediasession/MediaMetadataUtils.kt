@@ -7,6 +7,7 @@ import androidx.core.graphics.scale
 import androidx.media3.common.MediaMetadata
 import com.github.enteraname74.soulsearching.domain.model.AlbumPreview
 import com.github.enteraname74.soulsearching.domain.model.ArtistPreview
+import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.MusicFolderPreview
 import com.github.enteraname74.soulsearching.domain.model.PlaylistPreview
@@ -73,6 +74,16 @@ class MediaMetadataUtils(
             title = playlist.name,
             cover = cover,
             mediaType = MediaMetadata.MEDIA_TYPE_PLAYLIST,
+        )
+
+    fun fromCollection(
+        collection: CollectionPreview,
+        cover: Bitmap?,
+    ): MediaMetadata.Builder =
+        browsableMetadata(
+            title = collection.name,
+            cover = cover,
+            mediaType = MediaMetadata.MEDIA_TYPE_FOLDER_MIXED,
         )
 
     fun fromFolder(

@@ -12,17 +12,17 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 interface SortingInformationDelegate {
-    val musicSortingInformation: Flow<SortingInformation>
-    val artistSortingInformation: Flow<SortingInformation>
-    val albumSortingInformation: Flow<SortingInformation>
-    val playlistSortingInformation: Flow<SortingInformation>
-    val collectionSortingInformation: Flow<SortingInformation>
+    val musicSortingInformation: Flow<SortingInformation<SortType.Music>>
+    val artistSortingInformation: Flow<SortingInformation<SortType.Artist>>
+    val albumSortingInformation: Flow<SortingInformation<SortType.Album>>
+    val playlistSortingInformation: Flow<SortingInformation<SortType.Playlist>>
+    val collectionSortingInformation: Flow<SortingInformation<SortType.Collection>>
 
-    fun setMusicSortType(type: SortType)
-    fun setArtistSortType(type: SortType)
-    fun setAlbumSortType(type: SortType)
-    fun setPlaylistSortType(type: SortType)
-    fun setCollectionSortType(type: SortType)
+    fun setMusicSortType(type: SortType.Music)
+    fun setArtistSortType(type: SortType.Artist)
+    fun setAlbumSortType(type: SortType.Album)
+    fun setPlaylistSortType(type: SortType.Playlist)
+    fun setCollectionSortType(type: SortType.Collection)
 
     fun setMusicSortDirection(direction: SortDirection)
     fun setArtistSortDirection(direction: SortDirection)
@@ -34,34 +34,34 @@ interface SortingInformationDelegate {
 class SortingInformationDelegateImpl(
     private val settingsRepository: SettingsRepository,
     workDispatcher: WorkDispatcher,
-): SortingInformationDelegate {
+) : SortingInformationDelegate {
     private val scope = CoroutineScope(workDispatcher.dispatcher)
-    private fun settingsFlow(selector: (SoulSearchingSettings) -> SoulSearchingSettings.SortSetup) =
+    private fun <T : SortType> settingsFlow(selector: (SoulSearchingSettings) -> SoulSearchingSettings.SortSetup<T>) =
         settingsRepository.observeSettings().map { settings -> selector(settings).let { SortingInformation(it.type, it.direction) } }
 
-    override val musicSortingInformation = settingsFlow { it.musicSortSetup }
-    override val artistSortingInformation = settingsFlow { it.artistSortSetup }
-    override val albumSortingInformation = settingsFlow { it.albumSortSetup }
-    override val playlistSortingInformation = settingsFlow { it.playlistSortSetup }
-    override val collectionSortingInformation = settingsFlow { it.collectionSortSetup }
+    override val musicSortingInformation: Flow<SortingInformation<SortType.Music>> = settingsFlow { it.musicSortSetup }
+    override val artistSortingInformation: Flow<SortingInformation<SortType.Artist>> = settingsFlow { it.artistSortSetup }
+    override val albumSortingInformation: Flow<SortingInformation<SortType.Album>> = settingsFlow { it.albumSortSetup }
+    override val playlistSortingInformation: Flow<SortingInformation<SortType.Playlist>> = settingsFlow { it.playlistSortSetup }
+    override val collectionSortingInformation: Flow<SortingInformation<SortType.Collection>> = settingsFlow { it.collectionSortSetup }
 
-    override fun setMusicSortType(type: SortType) {
+    override fun setMusicSortType(type: SortType.Music) {
         scope.launch { settingsRepository.setMusicSortType(type) }
     }
 
-    override fun setArtistSortType(type: SortType) {
+    override fun setArtistSortType(type: SortType.Artist) {
         scope.launch { settingsRepository.setArtistSortType(type) }
     }
 
-    override fun setAlbumSortType(type: SortType) {
+    override fun setAlbumSortType(type: SortType.Album) {
         scope.launch { settingsRepository.setAlbumSortType(type) }
     }
 
-    override fun setPlaylistSortType(type: SortType) {
+    override fun setPlaylistSortType(type: SortType.Playlist) {
         scope.launch { settingsRepository.setPlaylistSortType(type) }
     }
 
-    override fun setCollectionSortType(type: SortType) {
+    override fun setCollectionSortType(type: SortType.Collection) {
         scope.launch { settingsRepository.setCollectionSortType(type) }
     }
 

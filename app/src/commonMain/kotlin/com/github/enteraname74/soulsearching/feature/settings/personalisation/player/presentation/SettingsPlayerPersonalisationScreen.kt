@@ -1,7 +1,12 @@
 package com.github.enteraname74.soulsearching.feature.settings.personalisation.player.presentation
 
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -10,19 +15,32 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import com.github.enteraname74.soulsearching.coreui.UiConstants
+import com.github.enteraname74.soulsearching.coreui.button.SoulChoiceButtonData
 import com.github.enteraname74.soulsearching.coreui.composable.SoulPlayerSpacer
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.manage_player_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_grey_out_past_songs
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_initial_launch_position
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_maximised_position
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_minimised_position
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_minimised_progression_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_rewind_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_swipe_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.player_volume
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.soul_mix_settings_title
+import com.github.enteraname74.soulsearching.coreui.menu.SoulMenuDropdown
 import com.github.enteraname74.soulsearching.coreui.menu.SoulMenuSwitch
 import com.github.enteraname74.soulsearching.coreui.slider.SoulSlider
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.textfield.SoulTextFieldHolder
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
+import com.github.enteraname74.soulsearching.domain.model.settings.PlayerViewLaunchInitialPosition
 import com.github.enteraname74.soulsearching.feature.settings.personalisation.player.domain.SettingsPlayerPersonalisationState
 import com.github.enteraname74.soulsearching.feature.settings.personalisation.player.domain.SettingsPlayerPersonalisationViewModel
 import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
 import org.koin.compose.viewmodel.koinViewModel
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 @Composable
 fun SettingsPlayerPersonalisationRoute(
@@ -39,8 +57,11 @@ fun SettingsPlayerPersonalisationRoute(
         toggleRewind = viewModel::toggleRewind,
         toggleMinimisedProgression = viewModel::toggleMinimisedProgression,
         setVolumePlayer = viewModel::setVolumePlayer,
+        toggleGreyOutPastSongs = viewModel::toggleGreyOutPastSongs,
+        setLaunchInitialPosition = viewModel::setLaunchInitialPosition,
     )
 }
+
 @Composable
 private fun SettingsPlayerPersonalisationScreenView(
     navigateBack: () -> Unit,
@@ -49,6 +70,8 @@ private fun SettingsPlayerPersonalisationScreenView(
     toggleRewind: () -> Unit,
     toggleMinimisedProgression: () -> Unit,
     setVolumePlayer: (Float) -> Unit,
+    toggleGreyOutPastSongs: () -> Unit,
+    setLaunchInitialPosition: (PlayerViewLaunchInitialPosition) -> Unit,
     soulMixTextField: SoulTextFieldHolder
 ) {
 
@@ -103,6 +126,37 @@ private fun SettingsPlayerPersonalisationScreenView(
             )
         }
         item {
+            SoulMenuSwitch(
+                title = CoreRes.string.player_grey_out_past_songs.toTextSpec(),
+                toggleAction = toggleGreyOutPastSongs,
+                isChecked = state.greyOutPastSongs,
+                maxLines = 3,
+                padding = PaddingValues(
+                    horizontal = UiConstants.Spacing.large,
+                    vertical = UiConstants.Spacing.large,
+                ),
+            )
+        }
+        item {
+            SoulMenuDropdown(
+                title = CoreRes.string.player_initial_launch_position.toTextSpec(),
+                subTitle = null,
+                padding = PaddingValues(
+                    horizontal = UiConstants.Spacing.large,
+                    vertical = UiConstants.Spacing.large,
+                ),
+                choices = PlayerViewLaunchInitialPosition.entries.map {
+                    SoulChoiceButtonData(
+                        icon = null,
+                        data = it,
+                        title = it.text(),
+                    )
+                },
+                selectedChoiceName = state.launchInitialPosition.text(),
+                onChoice = setLaunchInitialPosition,
+            )
+        }
+        item {
             Column(
                 modifier = Modifier
                     .padding(
@@ -114,7 +168,7 @@ private fun SettingsPlayerPersonalisationScreenView(
                 SoulText(
                     text = CoreRes.string.soul_mix_settings_title.toTextSpec(),
                     style = UiConstants.Typography.bodyTitle,
-                    color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                 )
                 soulMixTextField.TextField(
                     focusManager = focusManager,
@@ -137,7 +191,7 @@ private fun SettingsPlayerPersonalisationScreenView(
                 SoulText(
                     text = CoreRes.string.player_volume.toTextSpec(),
                     style = UiConstants.Typography.bodyTitle,
-                    color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -147,7 +201,7 @@ private fun SettingsPlayerPersonalisationScreenView(
                 ) {
                     SoulText(
                         text = "${uiVolume.toInt()}".toTextSpec(),
-                        color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                        color = SoulSearchingColorTheme.colorScheme.text,
                         style = UiConstants.Typography.body,
                     )
                     SoulSlider(
@@ -174,3 +228,9 @@ private fun SettingsPlayerPersonalisationScreenView(
         }
     }
 }
+
+private fun PlayerViewLaunchInitialPosition.text(): SoulTextSpec =
+    when (this) {
+        PlayerViewLaunchInitialPosition.Expanded -> CoreRes.string.player_maximised_position.toTextSpec()
+        PlayerViewLaunchInitialPosition.Minimised -> CoreRes.string.player_minimised_position.toTextSpec()
+    }

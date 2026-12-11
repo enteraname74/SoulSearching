@@ -1,6 +1,7 @@
 package com.github.enteraname74.soulsearching.domain.usecase.music
 
 import com.github.enteraname74.soulsearching.domain.model.*
+import com.github.enteraname74.soulsearching.domain.repository.CloudCompatibilityRepository
 import com.github.enteraname74.soulsearching.domain.repository.CloudPreferencesRepository
 import com.github.enteraname74.soulsearching.domain.repository.CollectionRepository
 import com.github.enteraname74.soulsearching.domain.repository.ListeningStatisticsRepository
@@ -40,6 +41,7 @@ class SyncDataWithCloudUseCase(
     private val upsertCloudCollectionUseCase: UpsertCloudCollectionUseCase,
     private val listeningStatisticsRepository: ListeningStatisticsRepository,
     private val settingsRepository: SettingsRepository,
+    private val cloudCompatibilityRepository: CloudCompatibilityRepository,
 ) {
     private val _state: MutableStateFlow<State> = MutableStateFlow(State.Idle)
     val state: StateFlow<State> = _state.asStateFlow()
@@ -49,6 +51,12 @@ class SyncDataWithCloudUseCase(
         onlySettings: Boolean = false,
     ): SoulResult<Unit> {
         val result: SoulResult<Unit> = SoulResult.runCatching {
+            // Nothing is synced with an incompatible Cloudy instance, so the next sync starts from the same point.
+            val compatibility = cloudCompatibilityRepository.check()
+            if (compatibility != CloudCompatibility.Compatible) {
+                throw CloudIncompatibleException(compatibility)
+            }
+
             syncSettings()
             if (onlySettings) return@runCatching
 
@@ -193,7 +201,9 @@ class SyncDataWithCloudUseCase(
             }
         }
         _state.value = when (result) {
-            is SoulResult.Error -> State.Failure(result.error)
+            is SoulResult.Error -> (result.throwable as? CloudIncompatibleException)
+                ?.let { State.Incompatible(it.compatibility) }
+                ?: State.Failure(result.error)
             is SoulResult.Success -> State.Finish
         }
 
@@ -378,6 +388,12 @@ class SyncDataWithCloudUseCase(
 
         data class Failure(val error: String?) : EndState
 
+        data class Incompatible(val compatibility: CloudCompatibility) : EndState
+
         data object Finish : EndState
     }
+
+    private class CloudIncompatibleException(
+        val compatibility: CloudCompatibility,
+    ) : Exception("Incompatible Cloudy instance: $compatibility")
 }
