@@ -83,6 +83,12 @@ class CommonMusicUseCase(
     suspend fun getAllMusicFromPlaylist(playlistId: Uuid, page: Int, pageSize: Int): List<Music> =
         musicRepository.getAllMusicFromPlaylist(playlistId = playlistId, page = page, pageSize = pageSize)
 
+    suspend fun getAllMusicsFromCollection(collectionId: Uuid): List<Music> =
+        musicRepository.getAllMusicsFromCollection(collectionId)
+
+    suspend fun getAllMusicsFromCollection(collectionId: Uuid, page: Int, pageSize: Int): List<Music> =
+        musicRepository.getAllMusicsFromCollection(collectionId = collectionId, page = page, pageSize = pageSize)
+
     suspend fun getAllMusicFromAlbum(albumId: Uuid): List<Music> =
         musicRepository.getAllMusicFromAlbum(albumId)
 

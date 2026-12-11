@@ -70,6 +70,34 @@ internal class RoomCollectionLocalDataSourceImpl(
             previews.map { it.toCollectionPreview() }
         }
 
+    override suspend fun getAll(page: Int, pageSize: Int): List<CollectionPreview> {
+        val sortSettings = settingsRepository.getSettings().collectionSortSetup
+        val direction = sortSettings.direction
+        val type = sortSettings.type
+
+        val limit = pageSize.takeIf { it > 0 } ?: DEFAULT_ANDROID_AUTO_PAGE_SIZE
+        val offset = page.coerceAtLeast(0) * limit
+
+        return with(appDatabase.collectionDao) {
+            when (direction) {
+                SortDirection.ASC -> when (type) {
+                    SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
+                    SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
+                    SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                    SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
+                    SortType.TotalMusic -> getAllByTotalMusicAsc(limit = limit, offset = offset)
+                }
+                SortDirection.DESC -> when (type) {
+                    SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
+                    SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
+                    SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                    SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
+                    SortType.TotalMusic -> getAllByTotalMusicDesc(limit = limit, offset = offset)
+                }
+            }
+        }.map { it.toCollectionPreview() }
+    }
+
     override fun getCollectionPreview(collectionId: Uuid): Flow<CollectionPreview?> =
         appDatabase.collectionDao.getCollectionPreview(collectionId).map {
             it?.toCollectionPreview()
@@ -289,3 +317,5 @@ internal class RoomCollectionLocalDataSourceImpl(
     override fun getTotal(): Flow<Int> =
         appDatabase.collectionDao.getTotal()
 }
+
+private const val DEFAULT_ANDROID_AUTO_PAGE_SIZE: Int = 50

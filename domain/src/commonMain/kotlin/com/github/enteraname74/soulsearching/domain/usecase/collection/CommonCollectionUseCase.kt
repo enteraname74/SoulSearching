@@ -17,6 +17,9 @@ class CommonCollectionUseCase(
 
     fun getAll(): Flow<List<CollectionPreview>> = collectionRepository.getAll()
 
+    suspend fun getAll(page: Int, pageSize: Int): List<CollectionPreview> =
+        collectionRepository.getAll(page = page, pageSize = pageSize)
+
     fun getCollectionPreview(collectionId: Uuid): Flow<CollectionPreview?> =
         collectionRepository.getCollectionPreview(collectionId)
 

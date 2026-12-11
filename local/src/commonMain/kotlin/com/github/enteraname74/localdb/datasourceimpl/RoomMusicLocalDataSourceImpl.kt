@@ -421,6 +421,20 @@ internal class RoomMusicLocalDataSourceImpl(
     override suspend fun getAllMusicsFromCollection(collectionId: Uuid): List<Music> =
         appDatabase.musicDao.getAllFromCollection(collectionId).map { it.toMusic() }
 
+    override suspend fun getAllMusicsFromCollection(
+        collectionId: Uuid,
+        page: Int,
+        pageSize: Int,
+    ): List<Music> {
+        val (limit, offset) = androidAutoLimitAndOffset(page = page, pageSize = pageSize)
+
+        return appDatabase.musicDao.getAllFromCollection(
+            collectionId = collectionId,
+            limit = limit,
+            offset = offset,
+        ).map { it.toMusic() }
+    }
+
     override suspend fun getAllMusicFromPlaylist(
         playlistId: Uuid,
         page: Int,
