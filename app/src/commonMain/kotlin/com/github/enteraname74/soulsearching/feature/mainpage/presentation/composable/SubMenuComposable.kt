@@ -15,19 +15,14 @@ import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.utils.isLargeWindow
-import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 
 @Composable
-fun SubMenuComposable(
+fun <T : SortType> SubMenuComposable(
     modifier: Modifier = Modifier,
     title: SoulTextSpec,
-    setSortType: (SortType) -> Unit,
-    toggleSortDirection: () -> Unit,
     rightComposable: @Composable (() -> Unit) = {},
-    sortType: SortType,
-    sortDirection: SortDirection,
-    isUsingSort: Boolean = true,
+    sortUiSpec: SortUiSpec<T>?,
 ) {
     val paddingValues = if (isLargeWindow()) {
         PaddingValues(
@@ -69,13 +64,8 @@ fun SubMenuComposable(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(UiConstants.Spacing.medium)
         ) {
-            if (isUsingSort) {
-                SortOptionsComposable(
-                    setSortType = setSortType,
-                    toggleSortDirection = toggleSortDirection,
-                    sortDirection = sortDirection,
-                    sortType = sortType
-                )
+            sortUiSpec?.let {
+                SortOptionsComposable(sortUiSpec = it)
             }
             rightComposable()
         }

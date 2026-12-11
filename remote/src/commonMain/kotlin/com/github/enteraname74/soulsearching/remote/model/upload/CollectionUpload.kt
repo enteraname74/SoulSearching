@@ -14,7 +14,9 @@ data class CollectionUpload(
     val isInQuickAccess: Boolean,
     val artistIds: List<Uuid>,
     val albumIds: List<Uuid>,
-    val coverMode: CoverMode? = null,
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
+    val coverMode: CoverMode?,
 )
 
 fun CollectionSyncData.toCollectionUpload(): CollectionUpload = CollectionUpload(
@@ -25,4 +27,6 @@ fun CollectionSyncData.toCollectionUpload(): CollectionUpload = CollectionUpload
     artistIds = artistRemoteIds,
     albumIds = albumRemoteIds,
     coverMode = collection.cover.toCoverMode(),
+    addedDateMillis = collection.addedDate.toEpochMilliseconds(),
+    userUpdatedAtMillis = collection.userUpdatedAt.toEpochMilliseconds(),
 )

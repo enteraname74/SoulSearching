@@ -174,17 +174,23 @@ internal class RoomMusicLocalDataSourceImpl(
             when (direction) {
                 SortDirection.ASC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameAsc()
-                        SortType.ADDED_DATE -> getAllByDateAsc()
-                        SortType.NB_PLAYED -> getAllByNbPlayedAsc()
+                        SortType.Generic.AddedDate -> getAllByDateAsc()
+                        SortType.Generic.Name -> getAllByNameAsc()
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedAsc()
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc()
+                        SortType.AlbumName -> getAllByAlbumNameAsc()
+                        SortType.ArtistName -> getAllByArtistNameAsc()
                     }
                 }
 
                 SortDirection.DESC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameDesc()
-                        SortType.ADDED_DATE -> getAllByDateDesc()
-                        SortType.NB_PLAYED -> getAllByNbPlayedDesc()
+                        SortType.Generic.AddedDate -> getAllByDateDesc()
+                        SortType.Generic.Name -> getAllByNameDesc()
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedDesc()
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc()
+                        SortType.AlbumName -> getAllByAlbumNameDesc()
+                        SortType.ArtistName -> getAllByArtistNameDesc()
                     }
                 }
             }
@@ -202,17 +208,23 @@ internal class RoomMusicLocalDataSourceImpl(
             when (direction) {
                 SortDirection.ASC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameAsc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateAsc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
+                        SortType.AlbumName -> getAllByAlbumNameAsc(limit = limit, offset = offset)
+                        SortType.ArtistName -> getAllByArtistNameAsc(limit = limit, offset = offset)
                     }
                 }
 
                 SortDirection.DESC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameDesc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateDesc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
+                        SortType.AlbumName -> getAllByAlbumNameDesc(limit = limit, offset = offset)
+                        SortType.ArtistName -> getAllByArtistNameDesc(limit = limit, offset = offset)
                     }
                 }
             }
@@ -240,17 +252,23 @@ internal class RoomMusicLocalDataSourceImpl(
                         when (sortDirection) {
                             SortDirection.ASC -> {
                                 when (sortType) {
-                                    SortType.NAME -> appDatabase.musicDao.getAllPagedByNameAsc()
-                                    SortType.ADDED_DATE -> appDatabase.musicDao.getAllPagedByDateAsc()
-                                    SortType.NB_PLAYED -> appDatabase.musicDao.getAllPagedByNbPlayedAsc()
+                                    SortType.Generic.AddedDate -> appDatabase.musicDao.getAllPagedByDateAsc()
+                                    SortType.Generic.Name -> appDatabase.musicDao.getAllPagedByNameAsc()
+                                    SortType.Generic.NbPlayed -> appDatabase.musicDao.getAllPagedByNbPlayedAsc()
+                                    SortType.Generic.ModifiedDate -> appDatabase.musicDao.getAllPagedByUserUpdatedAtAsc()
+                                    SortType.AlbumName -> appDatabase.musicDao.getAllPagedByAlbumNameAsc()
+                                    SortType.ArtistName -> appDatabase.musicDao.getAllPagedByArtistNameAsc()
                                 }
                             }
 
                             SortDirection.DESC -> {
                                 when (sortType) {
-                                    SortType.NAME -> appDatabase.musicDao.getAllPagedByNameDesc()
-                                    SortType.ADDED_DATE -> appDatabase.musicDao.getAllPagedByDateDesc()
-                                    SortType.NB_PLAYED -> appDatabase.musicDao.getAllPagedByNbPlayedDesc()
+                                    SortType.Generic.AddedDate -> appDatabase.musicDao.getAllPagedByDateDesc()
+                                    SortType.Generic.Name -> appDatabase.musicDao.getAllPagedByNameDesc()
+                                    SortType.Generic.NbPlayed -> appDatabase.musicDao.getAllPagedByNbPlayedDesc()
+                                    SortType.Generic.ModifiedDate -> appDatabase.musicDao.getAllPagedByUserUpdatedAtDesc()
+                                    SortType.AlbumName -> appDatabase.musicDao.getAllPagedByAlbumNameDesc()
+                                    SortType.ArtistName -> appDatabase.musicDao.getAllPagedByArtistNameDesc()
                                 }
                             }
                         }
@@ -402,6 +420,20 @@ internal class RoomMusicLocalDataSourceImpl(
 
     override suspend fun getAllMusicsFromCollection(collectionId: Uuid): List<Music> =
         appDatabase.musicDao.getAllFromCollection(collectionId).map { it.toMusic() }
+
+    override suspend fun getAllMusicsFromCollection(
+        collectionId: Uuid,
+        page: Int,
+        pageSize: Int,
+    ): List<Music> {
+        val (limit, offset) = androidAutoLimitAndOffset(page = page, pageSize = pageSize)
+
+        return appDatabase.musicDao.getAllFromCollection(
+            collectionId = collectionId,
+            limit = limit,
+            offset = offset,
+        ).map { it.toMusic() }
+    }
 
     override suspend fun getAllMusicFromPlaylist(
         playlistId: Uuid,

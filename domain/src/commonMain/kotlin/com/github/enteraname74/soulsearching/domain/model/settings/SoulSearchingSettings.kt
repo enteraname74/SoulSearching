@@ -4,18 +4,16 @@ import com.github.enteraname74.soulsearching.domain.model.CoverFolderRetriever
 import com.github.enteraname74.soulsearching.domain.model.Release
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
-import kotlinx.serialization.Serializable
 
-@Serializable
 data class SoulSearchingSettings(
     val updatedAtMillis: Long = 0L,
     val hasMusicsBeenFetched: Boolean = false,
     val isMusicFileModificationOn: Boolean = true,
-    val musicSortSetup: SortSetup = SortSetup(),
-    val albumSortSetup: SortSetup = SortSetup(),
-    val artistSortSetup: SortSetup = SortSetup(),
-    val playlistSortSetup: SortSetup = SortSetup(),
-    val collectionSortSetup: SortSetup = SortSetup(),
+    val musicSortSetup: SortSetup<SortType.Music> = SortSetup(SortType.DEFAULT),
+    val albumSortSetup: SortSetup<SortType.Album> = SortSetup(SortType.DEFAULT),
+    val artistSortSetup: SortSetup<SortType.Artist> = SortSetup(SortType.DEFAULT),
+    val playlistSortSetup: SortSetup<SortType.Playlist> = SortSetup(SortType.DEFAULT),
+    val collectionSortSetup: SortSetup<SortType.Collection> = SortSetup(SortType.DEFAULT),
     val playerSettings: PlayerSettings = PlayerSettings(),
     val colorTheme: ColorTheme = ColorTheme(),
     val mainPage: MainPage = MainPage(),
@@ -24,13 +22,11 @@ data class SoulSearchingSettings(
     val release: ReleaseSettings = ReleaseSettings(),
     val album: Album = Album(),
 ) {
-    @Serializable
-    data class SortSetup(
-        val type: SortType = SortType.DEFAULT,
+    data class SortSetup<T : SortType>(
+        val type: T,
         val direction: SortDirection = SortDirection.DEFAULT,
     )
 
-    @Serializable
     data class PlayerSettings(
         val isPlayerSwipeEnabled: Boolean = true,
         val soulMixTotalByList: Int = 50,
@@ -43,7 +39,6 @@ data class SoulSearchingSettings(
         val greyOutPastSongs: Boolean = false,
     )
 
-    @Serializable
     data class ColorTheme(
         val type: ColorThemeType = ColorThemeType.DYNAMIC,
         val dynamicPlayerTheme: Boolean = false,
@@ -55,7 +50,6 @@ data class SoulSearchingSettings(
         val paletteSeed: String = "DarkVibrant",
     )
 
-    @Serializable
     data class MainPage(
         val isQuickAccessShown: Boolean = true,
         val arePlaylistsShown: Boolean = true,
@@ -68,19 +62,16 @@ data class SoulSearchingSettings(
         val initialTab: String = "QUICK_ACCESS",
     )
 
-    @Serializable
     data class Cover(
         val artistCoverFolderRetriever: CoverFolderRetriever = CoverFolderRetriever.default,
     )
 
-    @Serializable
     data class Desktop(
         val windowHeight: Float = 600f,
         val windowWidth: Float = 800f,
         val isFullscreen: Boolean = false,
     )
 
-    @Serializable
     data class ReleaseSettings(
         val isFetchReleaseFromGithubEnabled: Boolean = false,
         val shouldShowReleaseBottomEnableHint: Boolean = true,
@@ -88,7 +79,6 @@ data class SoulSearchingSettings(
         val latestRelease: Release? = null,
     )
 
-    @Serializable
     data class Album(
         val shouldShowTrackPositionInAlbumView: Boolean = true,
     )

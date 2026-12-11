@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">Дата добавления</string>
     <string name="sort_by_most_listened">Самые прослушиваемые</string>
     <string name="sort_by_name">По алфавиту</string>
+    <string name="sort_by_modified_date">Дата изменения</string>
+    <string name="sort_by_album">Название альбома</string>
+    <string name="sort_by_artist">Имя исполнителя</string>
+    <string name="sort_by_total_of_musics">Количество треков</string>
     <string name="remove_from_quick_access">Убрать из быстрого доступа</string>
     <string name="remove_from_playlist">Убрать из плейлиста</string>
     <string name="remove_from_played_list">Убрать из очереди воспроизведения</string>
@@ -503,6 +507,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Получение статистики прослушиваний из облака</string>
     <string name="cloud_sync_notification_text_uploading_stats">Отправка статистики прослушиваний в облако</string>
     <string name="cloud_sync_notification_unknown_error">Неизвестная ошибка</string>
+    <string name="cloud_sync_incompatible_app_outdated">Вашему экземпляру Cloudy нужна более новая версия приложения. Обновите приложение, чтобы продолжить синхронизацию.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Ваш экземпляр Cloudy слишком старый для этой версии приложения. Обновите Cloudy, чтобы продолжить синхронизацию.</string>
     <string name="search">Поиск</string>
     <string name="all">Все</string>
 

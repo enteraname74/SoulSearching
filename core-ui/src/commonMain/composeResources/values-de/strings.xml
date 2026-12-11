@@ -90,6 +90,10 @@
     <string name="sort_by_added_date">Hinzugefügt am</string>
     <string name="sort_by_most_listened">Meistgehört</string>
     <string name="sort_by_name">Alphabetisch</string>
+    <string name="sort_by_modified_date">Änderungsdatum</string>
+    <string name="sort_by_album">Albumname</string>
+    <string name="sort_by_artist">Künstlername</string>
+    <string name="sort_by_total_of_musics">Anzahl der Titel</string>
     <string name="remove_from_quick_access">Aus Schnellzugriff entfernen</string>
     <string name="remove_from_playlist">Aus Playlist entfernen</string>
     <string name="remove_from_played_list">Aus Warteschlange entfernen</string>
@@ -503,6 +507,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Hörstatistiken werden aus der Cloud abgerufen</string>
     <string name="cloud_sync_notification_text_uploading_stats">Hörstatistiken werden in die Cloud hochgeladen</string>
     <string name="cloud_sync_notification_unknown_error">Unbekannter Fehler</string>
+    <string name="cloud_sync_incompatible_app_outdated">Deine Cloudy-Instanz erfordert eine neuere Version der App. Aktualisiere die App, um weiter zu synchronisieren.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Deine Cloudy-Instanz ist zu alt für diese Version der App. Aktualisiere Cloudy, um weiter zu synchronisieren.</string>
     <string name="search">Suchen</string>
     <string name="all">Alle</string>
 

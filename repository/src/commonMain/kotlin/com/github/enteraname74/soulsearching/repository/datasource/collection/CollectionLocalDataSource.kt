@@ -14,6 +14,8 @@ interface CollectionLocalDataSource {
 
     fun getAll(): Flow<List<CollectionPreview>>
 
+    suspend fun getAll(page: Int, pageSize: Int): List<CollectionPreview>
+
     fun getCollectionPreview(collectionId: Uuid): Flow<CollectionPreview?>
 
     fun getElements(collectionId: Uuid): Flow<List<CollectionElementPreview>>

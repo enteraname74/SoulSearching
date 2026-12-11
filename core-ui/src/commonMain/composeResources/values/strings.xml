@@ -96,8 +96,12 @@
     <string name="search_for_musics">Search a song</string>
     <string name="search_all">Search a song, an artist, an album, a playlist…</string>
     <string name="sort_by_added_date">Added date</string>
+    <string name="sort_by_modified_date">Modified date</string>
     <string name="sort_by_most_listened">Most listened</string>
     <string name="sort_by_name">Alphabetical</string>
+    <string name="sort_by_album">Album name</string>
+    <string name="sort_by_artist">Artist name</string>
+    <string name="sort_by_total_of_musics">Songs total</string>
     <string name="remove_from_quick_access">Remove from quick access</string>
     <string name="remove_from_playlist">Remove from playlist</string>
     <string name="remove_from_played_list">Remove from played list</string>
@@ -511,6 +515,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Fetching listening statistics from cloud</string>
     <string name="cloud_sync_notification_text_uploading_stats">Uploading listening statistics to cloud</string>
     <string name="cloud_sync_notification_unknown_error">Unknown error</string>
+    <string name="cloud_sync_incompatible_app_outdated">Your Cloudy instance requires a newer version of the app. Update the app to keep syncing.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Your Cloudy instance is too old for this version of the app. Update Cloudy to keep syncing.</string>
     <string name="search">Search</string>
     <string name="all">All</string>
 

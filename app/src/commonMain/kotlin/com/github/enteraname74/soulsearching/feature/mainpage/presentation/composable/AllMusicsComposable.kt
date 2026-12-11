@@ -1,7 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable
 
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,20 +11,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.github.enteraname74.soulsearching.domain.model.Music
-import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.composables.MusicItemComposable
 import com.github.enteraname74.soulsearching.composables.navigation.NavigationPanelUiUtils
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulIconButton
 import com.github.enteraname74.soulsearching.coreui.composable.SoulPlayerSpacer
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_musics
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_musics_explanations
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_shuffle
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.musics
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shuffle_button
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
-import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.di.injectElement
+import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.ViewSettingsManager
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllMusicsState
+import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
@@ -38,9 +40,6 @@ fun AllMusicsComposable(
     multiSelectionState: MultiSelectionState,
     navigateToMonth: (month: String) -> Unit,
     toggleMonthSelection: (month: String) -> Unit,
-    setSortType: (SortType) -> Unit,
-    toggleSortDirection: () -> Unit = {},
-    isUsingSort: Boolean = true,
     onClick: (Music) -> Unit,
     onPlayAll: () -> Unit,
     onLongClick: (Music) -> Unit,
@@ -77,11 +76,7 @@ fun AllMusicsComposable(
         ) {
             SubMenuComposable(
                 title = CoreRes.string.musics.toTextSpec(),
-                setSortType = setSortType,
-                toggleSortDirection = toggleSortDirection,
-                sortType = musicState.sortType,
-                sortDirection = musicState.sortDirection,
-                isUsingSort = isUsingSort,
+                sortUiSpec = musicState.sortUiSpec,
                 rightComposable = {
                     SoulIconButton(
                         icon = CoreRes.drawable.ic_shuffle,

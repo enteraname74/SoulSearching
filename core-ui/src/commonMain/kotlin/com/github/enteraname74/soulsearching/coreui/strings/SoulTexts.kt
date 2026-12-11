@@ -2,6 +2,7 @@ package com.github.enteraname74.soulsearching.coreui.strings
 
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.theme.color.ColorPaletteSeed
+import com.github.enteraname74.soulsearching.domain.model.CloudCompatibility
 import com.github.enteraname74.soulsearching.domain.model.player.SharedPlayedListPreview
 import com.github.enteraname74.soulsearching.domain.model.statistics.Period
 import com.github.enteraname74.soulsearching.domain.model.user.UserType
@@ -80,6 +81,7 @@ object SoulTexts {
         when (state) {
             SyncDataWithCloudUseCase.State.SyncingSettings -> CoreRes.string.cloud_sync_notification_title_syncing_settings
             is SyncDataWithCloudUseCase.State.Failure -> CoreRes.string.cloud_sync_notification_title_failure
+            is SyncDataWithCloudUseCase.State.Incompatible -> CoreRes.string.cloud_sync_notification_title_failure
             SyncDataWithCloudUseCase.State.Idle -> CoreRes.string.cloud_sync_notification_title_idle
             SyncDataWithCloudUseCase.State.NoMusicsToSend -> CoreRes.string.cloud_sync_notification_title_no_musics_to_send
             SyncDataWithCloudUseCase.State.CheckingMusicsToSend -> CoreRes.string.cloud_sync_notification_title_checking_musics_to_send
@@ -108,6 +110,11 @@ object SoulTexts {
             is SyncDataWithCloudUseCase.State.Failure -> CoreRes.string.cloud_sync_notification_text_failure.toTextSpec(
                 state.error?.toTextSpec() ?: CoreRes.string.cloud_sync_notification_unknown_error.toTextSpec(),
             )
+            is SyncDataWithCloudUseCase.State.Incompatible -> when (state.compatibility) {
+                CloudCompatibility.AppOutdated -> CoreRes.string.cloud_sync_incompatible_app_outdated
+                CloudCompatibility.CloudOutdated,
+                CloudCompatibility.Compatible -> CoreRes.string.cloud_sync_incompatible_cloud_outdated
+            }.toTextSpec()
             SyncDataWithCloudUseCase.State.Finish -> CoreRes.string.cloud_sync_notification_text_finish.toTextSpec()
             SyncDataWithCloudUseCase.State.Idle -> CoreRes.string.cloud_sync_notification_text_idle.toTextSpec()
             SyncDataWithCloudUseCase.State.NoMusicsToSend -> CoreRes.string.cloud_sync_notification_text_no_musics_to_send.toTextSpec()
@@ -128,6 +135,13 @@ object SoulTexts {
             SyncDataWithCloudUseCase.State.ClearingRemoteCollectionIds -> CoreRes.string.cloud_sync_notification_text_clearing_remote_collection_ids.toTextSpec()
             SyncDataWithCloudUseCase.State.FetchingRemoteStats -> CoreRes.string.cloud_sync_notification_text_fetching_remote_stats.toTextSpec()
             is SyncDataWithCloudUseCase.State.UploadingStats -> CoreRes.string.cloud_sync_notification_text_uploading_stats.toTextSpec()
+        }
+
+    fun cloudCompatibilityError(compatibility: CloudCompatibility): SoulTextSpec? =
+        when (compatibility) {
+            CloudCompatibility.Compatible -> null
+            CloudCompatibility.AppOutdated -> CoreRes.string.cloud_sync_incompatible_app_outdated.toTextSpec()
+            CloudCompatibility.CloudOutdated -> CoreRes.string.cloud_sync_incompatible_cloud_outdated.toTextSpec()
         }
 
     fun duration(duration: Duration): SoulTextSpec {

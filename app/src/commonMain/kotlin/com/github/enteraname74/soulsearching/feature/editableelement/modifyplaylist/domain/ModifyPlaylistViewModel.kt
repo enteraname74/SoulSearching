@@ -3,13 +3,16 @@ package com.github.enteraname74.soulsearching.feature.editableelement.modifyplay
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.domain.model.Cover
 import com.github.enteraname74.soulsearching.domain.model.PlaylistWithMusics
 import com.github.enteraname74.soulsearching.domain.model.SoulResult
 import com.github.enteraname74.soulsearching.domain.usecase.cover.CommonCoverUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.feature.editableelement.composable.EditableElementCoversBottomSheet
 import com.github.enteraname74.soulsearching.feature.editableelement.domain.CoverEditManager
@@ -33,8 +36,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlin.uuid.Uuid
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 class ModifyPlaylistViewModel(
     private val commonPlaylistUseCase: CommonPlaylistUseCase,
@@ -176,14 +177,22 @@ class ModifyPlaylistViewModel(
                     feedbackPopUpManager.showErrorIfAny(newCoverResult)
                 }
                 is SoulResult.Success -> {
-                    val newPlaylistInformation = state.initialPlaylist.playlist.copy(
-                        cover = newCoverResult.data,
-                        name = form.getPlaylistName().trim(),
-                    )
+                    // The edit state starts from the displayed cover (PlaylistWithMusics.cover), which can be
+                    // derived from the songs, so the comparison must be made against it, not the stored one.
+                    val isCoverUnchanged = newCoverResult.data == state.initialPlaylist.cover
+                    val isNameUnchanged = form.getPlaylistName() == state.initialPlaylist.playlist.name
 
-                    commonPlaylistUseCase.upsert(
-                        playlist = newPlaylistInformation,
-                    )
+                    if (!isCoverUnchanged || !isNameUnchanged) {
+                        val newPlaylistInformation = state.initialPlaylist.playlist.copy(
+                            cover = if (isCoverUnchanged) state.initialPlaylist.playlist.cover else newCoverResult.data,
+                            name = form.getPlaylistName(),
+                            userUpdatedAt = DateUtils.nowInstant(),
+                        )
+
+                        commonPlaylistUseCase.upsert(
+                            playlist = newPlaylistInformation,
+                        )
+                    }
                     loadingManager.stopLoading()
                     _navigationState.value = ModifyPlaylistNavigationState.Back
                 }

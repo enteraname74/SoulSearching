@@ -86,8 +86,12 @@
     <string name="search_for_musics">Rechercher une musique</string>
     <string name="search_all">Rechercher une musique, un album, un artiste, une playlist…</string>
     <string name="sort_by_added_date">Date d'ajout</string>
+    <string name="sort_by_modified_date">Date de modification</string>
     <string name="sort_by_most_listened">Nombre d'écoutes</string>
     <string name="sort_by_name">Alphabétique</string>
+    <string name="sort_by_album">Nom d'album</string>
+    <string name="sort_by_artist">Nom d'artiste</string>
+    <string name="sort_by_total_of_musics">Total de musiques</string>
     <string name="remove_from_quick_access">Retirer des accès rapides</string>
     <string name="remove_from_playlist">Retirer de la playlist</string>
     <string name="remove_from_played_list">Retirer de la liste jouée</string>
@@ -501,6 +505,8 @@
     <string name="cloud_sync_notification_text_fetching_remote_stats">Téléchargement des statistiques d'écoutes du cloud</string>
     <string name="cloud_sync_notification_text_uploading_stats">Téléversement des statistiques d'écoutes vers le cloud</string>
     <string name="cloud_sync_notification_unknown_error">Erreur inconnue</string>
+    <string name="cloud_sync_incompatible_app_outdated">Votre instance Cloudy nécessite une version plus récente de l’application. Mettez à jour l’application pour continuer la synchronisation.</string>
+    <string name="cloud_sync_incompatible_cloud_outdated">Votre instance Cloudy est trop ancienne pour cette version de l’application. Mettez à jour Cloudy pour continuer la synchronisation.</string>
     <string name="search">Rechercher</string>
     <string name="all">Tout</string>
 

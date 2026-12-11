@@ -6,7 +6,6 @@ import androidx.room3.PrimaryKey
 import com.github.enteraname74.localdb.model.cover.RoomCover
 import com.github.enteraname74.localdb.model.cover.toRoomCover
 import com.github.enteraname74.soulsearching.domain.model.Collection
-import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -17,7 +16,8 @@ data class RoomCollection(
     val remoteId: Uuid?,
     val name: String,
     @Embedded("cover_") val cover: RoomCover?,
-    val addedDate: Instant = Clock.System.now(),
+    val addedDate: Instant,
+    val userUpdatedAt: Instant,
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
     val lastUpdatedMillis: Long?,
@@ -33,6 +33,7 @@ internal fun RoomCollection.toCollection(): Collection =
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
         lastUpdatedMillis = lastUpdatedMillis,
+        userUpdatedAt = userUpdatedAt,
     )
 
 internal fun Collection.toRoomCollection(): RoomCollection = RoomCollection(
@@ -44,4 +45,5 @@ internal fun Collection.toRoomCollection(): RoomCollection = RoomCollection(
     isInQuickAccess = isInQuickAccess,
     lastUpdatedMillis = lastUpdatedMillis,
     cover = cover?.toRoomCover(),
+    userUpdatedAt = userUpdatedAt,
 )

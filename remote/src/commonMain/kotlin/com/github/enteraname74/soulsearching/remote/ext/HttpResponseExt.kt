@@ -12,5 +12,8 @@ suspend inline fun <reified T> HttpResponse.bodyOrThrow(): T =
         throw Exception(bodyAsText())
     }
 
+suspend inline fun <reified T> HttpResponse.bodyOrNull(): T? =
+    runCatching { body<T>() }.getOrNull()
+
 suspend fun HttpResponse.successOrThrow(): Unit =
     if (!status.isSuccess()) throw Exception(bodyAsText()) else Unit

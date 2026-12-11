@@ -61,11 +61,123 @@ interface CollectionDao {
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY addedDate DESC, id ASC")
     fun getAllPagedByDateDesc(): PagingSource<Int, RoomCollectionPreview>
 
+    @Query("SELECT * FROM RoomCollectionPreview ORDER BY userUpdatedAt ASC, id ASC")
+    fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomCollectionPreview>
+
+    @Query("SELECT * FROM RoomCollectionPreview ORDER BY userUpdatedAt DESC, id ASC")
+    fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomCollectionPreview>
+
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY nbPlayed ASC, id ASC")
     fun getAllPagedByNbPlayedAsc(): PagingSource<Int, RoomCollectionPreview>
 
     @Query("SELECT * FROM RoomCollectionPreview ORDER BY nbPlayed DESC, id ASC")
     fun getAllPagedByNbPlayedDesc(): PagingSource<Int, RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC, id ASC
+        """
+    )
+    fun getAllPagedByTotalMusicAsc(): PagingSource<Int, RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC, id ASC
+        """
+    )
+    fun getAllPagedByTotalMusicDesc(): PagingSource<Int, RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY name COLLATE NOCASE ASC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByNameAsc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY name COLLATE NOCASE DESC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByNameDesc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY addedDate ASC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByDateAsc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY addedDate DESC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByDateDesc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY userUpdatedAt ASC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByUserUpdatedAtAsc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY userUpdatedAt DESC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByUserUpdatedAtDesc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY nbPlayed ASC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByNbPlayedAsc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY nbPlayed DESC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByNbPlayedDesc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY totalMusics ASC, name COLLATE NOCASE ASC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByTotalMusicAsc(limit: Int, offset: Int): List<RoomCollectionPreview>
+
+    @Query(
+        """
+            SELECT * FROM RoomCollectionPreview
+            ORDER BY totalMusics DESC, name COLLATE NOCASE DESC, id ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByTotalMusicDesc(limit: Int, offset: Int): List<RoomCollectionPreview>
 
     @Query("SELECT * FROM RoomCollectionPreview WHERE nbPlayed >= 1 ORDER BY nbPlayed DESC, id ASC")
     fun getMostListened(): PagingSource<Int, RoomCollectionPreview>

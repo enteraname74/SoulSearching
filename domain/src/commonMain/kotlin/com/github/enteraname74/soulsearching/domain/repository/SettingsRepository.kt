@@ -4,8 +4,8 @@ import com.github.enteraname74.soulsearching.domain.model.CoverFolderRetriever
 import com.github.enteraname74.soulsearching.domain.model.Release
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
-import com.github.enteraname74.soulsearching.domain.model.settings.ColorThemeType
 import com.github.enteraname74.soulsearching.domain.model.settings.CloudSoulSearchingSettings
+import com.github.enteraname74.soulsearching.domain.model.settings.ColorThemeType
 import com.github.enteraname74.soulsearching.domain.model.settings.PlayerViewLaunchInitialPosition
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingSettings
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingTheme
@@ -29,15 +29,15 @@ interface SettingsRepository {
 
     suspend fun setHasMusicsBeenFetched(value: Boolean)
     suspend fun setMusicFileModification(value: Boolean)
-    suspend fun setMusicSortType(value: SortType)
+    suspend fun setMusicSortType(value: SortType.Music)
     suspend fun setMusicSortDirection(value: SortDirection)
-    suspend fun setAlbumSortType(value: SortType)
+    suspend fun setAlbumSortType(value: SortType.Album)
     suspend fun setAlbumSortDirection(value: SortDirection)
-    suspend fun setArtistSortType(value: SortType)
+    suspend fun setArtistSortType(value: SortType.Artist)
     suspend fun setArtistSortDirection(value: SortDirection)
-    suspend fun setPlaylistSortType(value: SortType)
+    suspend fun setPlaylistSortType(value: SortType.Playlist)
     suspend fun setPlaylistSortDirection(value: SortDirection)
-    suspend fun setCollectionSortType(value: SortType)
+    suspend fun setCollectionSortType(value: SortType.Collection)
     suspend fun setCollectionSortDirection(value: SortDirection)
     suspend fun setPlayerSwipeEnabled(value: Boolean)
     suspend fun setSoulMixTotalByList(value: Int)

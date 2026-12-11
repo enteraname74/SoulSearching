@@ -17,6 +17,7 @@ data class CloudPlaylist(
         val cover: RemoteCover?,
         val isFavorite: Boolean,
         val addedDateMillis: Long,
+        val userUpdatedAtMillis: Long,
         val nbPlayed: Int,
         val isInQuickAccess: Boolean,
         val lastUpdateAtMillis: Long,
@@ -34,6 +35,7 @@ data class CloudPlaylist(
                 nbPlayed = nbPlayed,
                 isInQuickAccess = isInQuickAccess,
                 lastUpdatedMillis = lastUpdateAtMillis,
+                userUpdatedAt = Instant.fromEpochMilliseconds(userUpdatedAtMillis),
             )
         }
 }

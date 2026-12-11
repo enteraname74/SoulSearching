@@ -155,13 +155,26 @@ class ModifyAlbumViewModel(
             val form = (formState.value as? ModifyAlbumFormState.Data)?.takeIf { it.isFormValid() } ?: return@launch
 
             loadingManager.withLoading {
+                val initialAlbum = state.initialAlbum.album
+                val newName = form.getAlbumName()
+                val newArtistName = form.getArtistName()
+                val newCover = coverEditManager.getSimpleCover(state.coverEditMode.simple)
+
+                // The edit state starts from the displayed cover (AlbumWithMusics.cover), which can be
+                // derived from the songs, so the comparison must be made against it, not the stored one.
+                val isCoverUnchanged = newCover == state.initialAlbum.cover
+                val isAlbumUnchanged = isCoverUnchanged &&
+                    newName == initialAlbum.albumName &&
+                    newArtistName == initialAlbum.artist.artistName
+                if (isAlbumUnchanged) return@withLoading
+
                 // We update the information of the album.
                 updateAlbumUseCase(
                     updateInformation = UpdateAlbumUseCase.UpdateInformation(
-                        legacyAlbum = state.initialAlbum.album,
-                        newName = form.getAlbumName().trim(),
-                        newArtistName = form.getArtistName().trim(),
-                        newCover = coverEditManager.getSimpleCover(state.coverEditMode.simple),
+                        legacyAlbum = initialAlbum,
+                        newName = newName,
+                        newArtistName = newArtistName,
+                        newCover = if (isCoverUnchanged) initialAlbum.cover else newCover,
                     )
                 )
             }

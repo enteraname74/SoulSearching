@@ -10,6 +10,7 @@ import com.github.enteraname74.soulsearching.domain.model.MusicPlaylist
 import com.github.enteraname74.soulsearching.domain.model.Playlist
 import com.github.enteraname74.soulsearching.domain.usecase.musicplaylist.CommonMusicPlaylistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.feature.multiselection.MultiSelectionManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -98,7 +99,12 @@ class AddToPlaylistBottomSheetViewModel(
                 viewModelScope.launch {
                     loadingManager.withLoading {
                         if (playlistName.isNotBlank()) {
-                            val newPlaylist = Playlist(name = playlistName.trim())
+                            val addedDate = DateUtils.nowInstant()
+                            val newPlaylist = Playlist(
+                                name = playlistName.trim(),
+                                addedDate = addedDate,
+                                userUpdatedAt = addedDate,
+                            )
                             commonPlaylistUseCase.upsert(playlist = newPlaylist)
                             addMusicsToPlaylist(
                                 playlistIds = listOf(newPlaylist.playlistId),

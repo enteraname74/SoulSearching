@@ -9,7 +9,6 @@ import com.github.enteraname74.localdb.model.cover.RoomSimpleCover
 import com.github.enteraname74.localdb.model.cover.toRoomSimpleCover
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.Scope
-import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -31,18 +30,19 @@ data class RoomMusic(
     val musicId: Uuid = Uuid.random(),
     val remoteId: String?,
     val lastUpdateMillis: Long?,
-    var name: String = "",
+    val name: String = "",
     @Embedded("cover_") val cover: RoomSimpleCover,
-    var duration: Long = 0L,
+    val duration: Long = 0L,
     val path: String?,
-    var localPath: String?,
+    val localPath: String?,
     val remotePath: String?,
-    var folder: String = "",
-    var addedDate: Instant = Clock.System.now(),
-    var nbPlayed: Int = 0,
-    var isInQuickAccess: Boolean = false,
-    var isHidden: Boolean = false,
-    var albumPosition: Int?,
+    val folder: String = "",
+    val addedDate: Instant,
+    val userUpdatedAt: Instant,
+    val nbPlayed: Int = 0,
+    val isInQuickAccess: Boolean = false,
+    val isHidden: Boolean = false,
+    val albumPosition: Int?,
     @ColumnInfo(index = true)
     val albumId: Uuid,
     val scope: Scope,
@@ -69,4 +69,5 @@ internal fun Music.toRoomMusic(): RoomMusic = RoomMusic(
     path = path,
     scope = scope,
     cover = cover.toRoomSimpleCover(),
+    userUpdatedAt = userUpdatedAt,
 )

@@ -10,6 +10,7 @@ import com.github.enteraname74.soulsearching.domain.repository.ArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicRepository
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlin.uuid.Uuid
 
 class UpdateAlbumUseCase(
@@ -22,6 +23,8 @@ class UpdateAlbumUseCase(
     suspend operator fun invoke(
         updateInformation: UpdateInformation
     ): Album {
+        val updatedAt = DateUtils.nowInstant()
+
         var albumArtistToSave = updateInformation.legacyAlbum.artist
         if (updateInformation.newArtistName != updateInformation.legacyAlbum.artist.artistName) {
             // We first try to find if there is an existing artist with the new artist name.
@@ -33,6 +36,8 @@ class UpdateAlbumUseCase(
                 newArtist = Artist(
                     artistName = updateInformation.newArtistName,
                     cover = updateInformation.newCover,
+                    addedDate = updatedAt,
+                    userUpdatedAt = updatedAt,
                 )
                 artistRepository.upsert(
                     artist = newArtist
@@ -54,6 +59,7 @@ class UpdateAlbumUseCase(
             isInQuickAccess = updateInformation.legacyAlbum.isInQuickAccess
                 || duplicateAlbum?.isInQuickAccess == true,
             cover = updateInformation.newCover,
+            userUpdatedAt = updatedAt,
         )
 
         // If so, we need to merge the two album.
@@ -112,6 +118,8 @@ class UpdateAlbumUseCase(
             albumId = newAlbum.albumId
         )
 
+        val updatedDate = DateUtils.nowInstant()
+
         for (music in musicsFromAlbum) {
             val newMusic = music.copy(
                 album = newAlbum,
@@ -119,6 +127,7 @@ class UpdateAlbumUseCase(
                     fileCoverId = (newAlbum.cover as? Cover.CoverFile)?.fileCoverId
                         ?: (music.cover as? Cover.CoverFile)?.fileCoverId
                 ) ?: music.cover,
+                userUpdatedAt = updatedDate,
             )
 
             musicRepository.upsert(newMusic)

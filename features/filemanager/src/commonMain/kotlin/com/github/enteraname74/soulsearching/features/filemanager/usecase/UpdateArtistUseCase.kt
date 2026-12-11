@@ -9,6 +9,7 @@ import com.github.enteraname74.soulsearching.domain.repository.ArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicArtistRepository
 import com.github.enteraname74.soulsearching.domain.repository.MusicRepository
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 
 class UpdateArtistUseCase(
     private val artistRepository: ArtistRepository,
@@ -69,6 +70,7 @@ class UpdateArtistUseCase(
         val albumsOrderedByAppearance =
             legacyAlbumsOfArtist.groupingBy { it.album.albumName }.eachCount()
 
+        val updatedAt = DateUtils.nowInstant()
         for (entry in albumsOrderedByAppearance.entries) {
             val albumWithMusicToUpdate = legacyAlbumsOfArtist.find {
                 (it.album.albumName == entry.key)
@@ -83,7 +85,8 @@ class UpdateArtistUseCase(
                             album = legacyAlbumsOfArtist.find {
                                 (it.album.albumName == entry.key)
                                     && (it.album.artist.artistId == artist.artistId)
-                            }!!.album
+                            }!!.album,
+                            userUpdatedAt = updatedAt,
                         )
                     )
                 }
@@ -96,6 +99,7 @@ class UpdateArtistUseCase(
                 albumRepository.upsert(
                     album = albumWithMusicToUpdate.album.copy(
                         artist = artist,
+                        userUpdatedAt = updatedAt,
                     )
                 )
             }
