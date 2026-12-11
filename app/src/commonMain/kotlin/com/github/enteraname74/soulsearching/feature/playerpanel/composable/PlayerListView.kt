@@ -29,6 +29,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -101,7 +102,7 @@ fun PlayerListView(
     val coroutineScope = rememberCoroutineScope()
     val playerListState = rememberLazyListState()
 
-    val currentFocusedMusicIndex = remember {
+    val currentFocusedMusicIndex by derivedStateOf {
         playerListState.firstVisibleItemIndex
     }
 
@@ -116,18 +117,14 @@ fun PlayerListView(
     - current played song is the song just after the current visually focused song
      */
     LaunchedEffect(currentMusicIndex) {
-        currentSavedSongIndex?.let { savedIndex ->
-            if (savedIndex == currentFocusedMusicIndex && isNextInQueue(
-                    currentIndex = currentMusicIndex,
-                    previousIndex = savedIndex,
-                    queueSize = playedList.size,
-                )
-            ) {
-                playerListState.animateScrollToItem(currentMusicIndex)
-            }
+        if (isNextInQueue(
+                currentIndex = currentMusicIndex,
+                previousIndex = currentFocusedMusicIndex,
+                queueSize = playedList.size,
+            )
+        ) {
+            playerListState.animateScrollToItem(currentMusicIndex)
         }
-
-        currentSavedSongIndex = currentMusicIndex
     }
 
     Column(
@@ -149,7 +146,8 @@ fun PlayerListView(
             )
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1f),
+                contentAlignment = Alignment.CenterEnd,
             ) {
                 SoulButton(
                     colors = buttonColors,
