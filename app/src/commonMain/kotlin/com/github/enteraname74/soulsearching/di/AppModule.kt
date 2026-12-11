@@ -2,6 +2,7 @@ package com.github.enteraname74.soulsearching.di
 
 import androidx.compose.ui.focus.FocusRequester
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.domain.usecase.CheckAndDeleteMusicsIfNotExistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.ShouldInformOfNewReleaseUseCase
 import com.github.enteraname74.soulsearching.feature.editableelement.domain.CoverEditManager
 import com.github.enteraname74.soulsearching.feature.multiselection.MultiSelectionManager
@@ -33,6 +34,7 @@ val appModule: Module = module {
     singleOf(::MultiSelectionManager)
 
     singleOf(::ShouldInformOfNewReleaseUseCase)
+    singleOf(::CheckAndDeleteMusicsIfNotExistUseCase)
     factoryOf(::CoverEditManager)
 
     single(named(DiConstants.SearchAllFocusRequester)) {

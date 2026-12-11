@@ -24,6 +24,7 @@ import com.github.enteraname74.soulsearching.domain.model.SoulPlatform
 import com.github.enteraname74.soulsearching.domain.model.SoulResult
 import com.github.enteraname74.soulsearching.domain.repository.CloudCompatibilityRepository
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
+import com.github.enteraname74.soulsearching.domain.usecase.CheckAndDeleteMusicsIfNotExistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.ShouldInformOfNewReleaseUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.album.CommonAlbumUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
@@ -34,7 +35,6 @@ import com.github.enteraname74.soulsearching.domain.usecase.cover.CommonCoverUse
 import com.github.enteraname74.soulsearching.domain.usecase.folder.CommonFolderUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.ObserveDataChangedForCloudSync
-import com.github.enteraname74.soulsearching.domain.usecase.music.RemoveLocallyOrDeleteMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.quickaccess.GetAllQuickAccessElementsUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.release.CommonReleaseUseCase
@@ -104,12 +104,12 @@ class MainPageViewModel(
     private val cloudCompatibilityRepository: CloudCompatibilityRepository,
     private val cloudBackgroundSyncJob: CloudBackgroundSyncJob,
     private val observeDataChangedForCloudSync: ObserveDataChangedForCloudSync,
+    private val checkAndDeleteMusicsIfNotExistUseCase: CheckAndDeleteMusicsIfNotExistUseCase,
     workDispatcher: WorkDispatcher,
 ) : ViewModel(), KoinComponent,
     SortingInformationDelegate by sortingInformationDelegateImpl {
 
     private val settingsRepository: SettingsRepository by inject()
-    private val removeLocallyOrDeleteMusicUseCase: RemoveLocallyOrDeleteMusicUseCase by inject()
     private val feedbackPopUpManager: FeedbackPopUpManager by inject()
 
     private val commonMusicUseCase: CommonMusicUseCase by inject()
@@ -352,6 +352,7 @@ class MainPageViewModel(
                     feedbackPopUpManager.showErrorIfAny(compatibilityResult)
                 }
                 is SoulResult.Success -> {
+                    println("CLUELESS -- there amogus")
                     val compatibilityError = SoulTexts.cloudCompatibilityError(compatibilityResult.data)
                     if (compatibilityError == null) {
                         commonUserUseCase.fetchAll()
@@ -368,7 +369,7 @@ class MainPageViewModel(
         if (!cleanMusicsLaunched) {
             coroutineScope.launch {
                 cleanMusicsLaunched = true
-                checkAndDeleteMusicIfNotExist()
+                checkAndDeleteMusicsIfNotExistUseCase()
             }
         }
 
@@ -421,36 +422,6 @@ class MainPageViewModel(
 
     fun setCurrentPage(page: ElementEnum) {
         tabManager.setCurrentPage(page)
-    }
-
-    /**
-     * Check all musics and delete the one that does not exist (if the path of the music is not valid).
-     */
-    fun checkAndDeleteMusicIfNotExist() {
-        coroutineScope.launch {
-            var deleteCount = 0
-            // TODO OPTIMIZATION: Improve check?
-            val all = commonMusicUseCase.getAllLocalMusic()
-            for (music in all) {
-                music.localPath?.let {
-                    if (!pathExists(it)) {
-                        playbackManager.removeSongsFromPlayedList(
-                            musicIds = listOf(music.musicId)
-                        )
-                        val hasBeenDeleted = removeLocallyOrDeleteMusicUseCase(music = music)
-                        if (hasBeenDeleted) {
-                            deleteCount += 1
-                        }
-                    }
-                }
-            }
-
-            if (deleteCount > 0) {
-                feedbackPopUpManager.showFeedback(
-                    feedback = SoulTexts.deletedMusicsAutomatically(total = deleteCount)
-                )
-            }
-        }
     }
 
     /**
