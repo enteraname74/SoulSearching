@@ -43,7 +43,6 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import kotlin.uuid.Uuid
 
 class ModifyMusicViewModel(
@@ -72,7 +71,6 @@ class ModifyMusicViewModel(
     private val _bottomSheetState: MutableStateFlow<SoulBottomSheet?> = MutableStateFlow(null)
     val bottomSheetState: StateFlow<SoulBottomSheet?> = _bottomSheetState.asStateFlow()
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val initialMusic: Flow<Music?> = commonMusicUseCase.getFromId(musicId = musicId)
 
     val state: StateFlow<ModifyMusicState> = combine(
@@ -213,7 +211,6 @@ class ModifyMusicViewModel(
     /**
      * Update selected music information.
      */
-    @OptIn(ExperimentalResourceApi::class)
     fun updateMusic() {
         CoroutineScope(workDispatcher.dispatcher).launch {
 

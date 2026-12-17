@@ -78,6 +78,9 @@ class PlayerRepositoryImpl(
     override fun getCachedPlayedList(playlistId: String): Flow<PlayedListToContinue?> =
         playerLocalDataSource.getCachedPlayedList(playlistId)
 
+    override fun getCachedMainPlayedList(): Flow<PlayedListToContinue?> =
+        playerLocalDataSource.getCachedMainPlayedList()
+
     override fun getCurrentPosition(): Flow<Int?> =
         playerLocalDataSource.getCurrentPosition()
 

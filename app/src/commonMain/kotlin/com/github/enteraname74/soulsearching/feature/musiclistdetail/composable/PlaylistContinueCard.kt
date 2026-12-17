@@ -28,7 +28,7 @@ import com.github.enteraname74.soulsearching.domain.model.CachedPlayedListUiSpec
 import com.github.enteraname74.soulsearching.domain.model.player.PlayedListToContinue
 
 @Composable
-internal fun PlaylistContinueCard(
+fun PlaylistContinueCard(
     spec: CachedPlayedListUiSpec,
     modifier: Modifier = Modifier,
 ) {

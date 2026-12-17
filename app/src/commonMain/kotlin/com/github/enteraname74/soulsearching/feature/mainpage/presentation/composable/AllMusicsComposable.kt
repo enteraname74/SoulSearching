@@ -29,6 +29,7 @@ import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.ViewSettingsManager
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllMusicsState
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
+import com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.PlaylistContinueCard
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
@@ -90,6 +91,16 @@ fun AllMusicsComposable(
                     )
                 }
             )
+        }
+        musicState.cachedPlayedListUiSpec?.let {
+            item(
+                key = ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_KEY,
+                contentType = ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_CONTENT_TYPE,
+            ) {
+                PlaylistContinueCard(
+                    spec = it,
+                )
+            }
         }
         if (musics.itemCount > 0) {
             items(
@@ -154,8 +165,11 @@ private const val ALL_MUSICS_MONTH_KEY: String = "ALL_MUSICS_MONTH_KEY"
 private const val ALL_MUSICS_MONTH_STICKY_HEADER: String = "ALL_MUSICS_MONTH_STICKY_HEADER"
 private const val ALL_MUSICS_STICKY_HEADER_KEY: String = "ALL_MUSICS_STICKY_HEADER_KEY"
 private const val ALL_MUSICS_STICKY_CONTENT_TYPE: String = "ALL_MUSICS_STICKY_CONTENT_TYPE"
+private const val ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_CONTENT_TYPE: String = "ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_CONTENT_TYPE"
 private const val ALL_MUSICS_CONTENT_TYPE: String = "ALL_MUSICS_CONTENT_TYPE"
 private const val ALL_MUSICS_SPACER_KEY: String = "ALL_MUSICS_SPACER_KEY"
 private const val ALL_MUSICS_SPACER_CONTENT_TYPE: String = "ALL_MUSICS_SPACER_CONTENT_TYPE"
+
+private const val ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_KEY: String = "ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_KEY"
 private const val ALL_MUSICS_NO_ELEMENT_KEY: String = "ALL_MUSICS_NO_ELEMENT_KEY"
 private const val ALL_MUSICS_NO_ELEMENT_CONTENT_TYPE: String = "ALL_MUSICS_NO_ELEMENT_CONTENT_TYPE"
