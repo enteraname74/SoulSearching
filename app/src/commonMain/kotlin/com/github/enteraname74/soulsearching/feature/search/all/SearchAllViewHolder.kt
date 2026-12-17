@@ -19,7 +19,7 @@ import com.github.enteraname74.soulsearching.feature.musiclistdetail.MusicListDe
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
 import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManager
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,7 +40,7 @@ class SearchAllViewHolder(
     private val focusRequester: FocusRequester,
     private val playbackManager: PlaybackManager,
     private val playerViewManager: PlayerViewManager,
-) : SoulViewModelHolderV2<SearchAllNavScope, SearchAllState>() {
+) : SoulViewModelHolder<SearchAllNavScope, SearchAllState>() {
     private val search: MutableStateFlow<String> = MutableStateFlow("")
     val swipeableViewManager: SwipeableViewManager = SwipeableViewManager()
 

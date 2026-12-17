@@ -12,7 +12,7 @@ import com.github.enteraname74.soulsearching.features.musicmanager.fetching.Musi
 import com.github.enteraname74.soulsearching.features.musicmanager.multipleartists.AddNewSongsMultipleArtistManagerImpl
 import com.github.enteraname74.soulsearching.features.musicmanager.multipleartists.FetchAllMultipleArtistManagerImpl
 import com.github.enteraname74.soulsearching.features.musicmanager.multipleartists.RepositoryMultipleArtistManagerImpl
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -26,7 +26,7 @@ class MultipleArtistsChoiceViewHolder(
     destination: MultipleArtistsChoiceDestination,
     private val workDispatcher: WorkDispatcher,
     private val saveInitialFetchedMusicsUseCase: SaveInitialFetchedMusicsUseCase,
-) : SoulViewModelHolderV2<MultipleArtistsChoiceNavScope, MultipleArtistChoiceState>() {
+) : SoulViewModelHolder<MultipleArtistsChoiceNavScope, MultipleArtistChoiceState>() {
 
     override fun getInitialState(): MultipleArtistChoiceState = MultipleArtistChoiceState.Loading
 

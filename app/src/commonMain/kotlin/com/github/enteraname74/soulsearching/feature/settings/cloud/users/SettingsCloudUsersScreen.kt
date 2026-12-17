@@ -24,13 +24,12 @@ import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 @Composable
 fun SettingsCloudUsersScreen(
-    actions: SettingsCloudUsersActions,
     state: SettingsCloudUsersState,
 ) {
     state.dialog?.Dialog()
 
     SettingPage(
-        navigateBack = actions::navigateBack,
+        navigateBack = state.navigateBack,
         title = CoreRes.string.cloud_users_title.toTextSpec(),
         verticalPadding = UiConstants.Spacing.small,
         contentPadding = PaddingValues(all = UiConstants.Spacing.large)

@@ -47,14 +47,13 @@ import com.github.enteraname74.soulsearching.feature.settings.presentation.compo
 
 @Composable
 fun SettingsCloudScreen(
-    actions: SettingsCloudActions,
     state: SettingsCloudState,
 ) {
     SettingPage(
-        navigateBack = actions::navigateBack,
+        navigateBack = state.navigateBack,
         rightAction = SoulTopBarAction.icon(
             icon = CoreRes.drawable.ic_info_outlined,
-            onClick = actions::toExplanations,
+            onClick = state.toExplanations,
         ),
         title = CoreRes.string.cloud_title.toTextSpec(),
     ) {
@@ -69,7 +68,7 @@ fun SettingsCloudScreen(
                     state.user.username.toTextSpec()
                 },
                 subTitle = state.user?.let { SoulTexts.userType(it.type) },
-                onClick = actions::onUserClick,
+                onClick = state.onUserClick,
                 leadIcon = CoreRes.drawable.ic_person_filled,
                 trailIcon = CoreRes.drawable.ic_chevron_right,
             )
@@ -79,7 +78,7 @@ fun SettingsCloudScreen(
             SoulMenuElement(
                 title = CoreRes.string.cloud_settings_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_settings_text.toTextSpec(),
-                onClick = actions::toSettings,
+                onClick = state.toSettings,
                 leadIcon = CoreRes.drawable.ic_settings_filled,
                 trailIcon = CoreRes.drawable.ic_warning_filled.takeIf { state.hasUrl == false },
             )
@@ -90,7 +89,7 @@ fun SettingsCloudScreen(
                 enabled = state.connectedFeaturesEnabled,
                 title = CoreRes.string.cloud_users_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_users_text.toTextSpec(),
-                onClick = actions::toUsers,
+                onClick = state.toUsers,
                 leadIcon = CoreRes.drawable.ic_groups_filled,
             )
         }
@@ -100,7 +99,7 @@ fun SettingsCloudScreen(
                 enabled = state.connectedFeaturesEnabled,
                 title = CoreRes.string.cloud_sync_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_sync_text.toTextSpec(),
-                onClick = actions::toSync,
+                onClick = state.toSync,
                 leadIcon = CoreRes.drawable.ic_sync_alt,
             )
         }
@@ -110,7 +109,7 @@ fun SettingsCloudScreen(
                 enabled = state.connectedFeaturesEnabled,
                 title = CoreRes.string.cloud_shared_list_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_shared_list_text.toTextSpec(),
-                onClick = actions::toSharedList,
+                onClick = state.toSharedList,
                 leadIcon = CoreRes.drawable.ic_play_filled,
             )
         }

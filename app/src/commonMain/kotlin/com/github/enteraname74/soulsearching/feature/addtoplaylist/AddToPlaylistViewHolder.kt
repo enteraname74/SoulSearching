@@ -6,7 +6,7 @@ import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
 import com.github.enteraname74.soulsearching.domain.model.MusicPlaylist
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.musicplaylist.CommonMusicPlaylistUseCase
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,7 +20,7 @@ class AddToPlaylistViewHolder(
     private val commonMusicUseCase: CommonMusicUseCase,
     private val loadingManager: LoadingManager,
     private val params: AddToPlaylistDestination,
-) : SoulViewModelHolderV2<AddToPlaylistNavScope, AddToPlaylistState>() {
+) : SoulViewModelHolder<AddToPlaylistNavScope, AddToPlaylistState>() {
     private val search: MutableStateFlow<String> = MutableStateFlow("")
     private val musicsFlow = search.flatMapLatest { search ->
         // For smooth UI

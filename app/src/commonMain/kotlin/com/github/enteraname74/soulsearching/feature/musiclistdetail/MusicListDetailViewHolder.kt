@@ -29,7 +29,6 @@ import com.github.enteraname74.soulsearching.domain.model.CollectionElementPrevi
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
 import com.github.enteraname74.soulsearching.domain.model.player.PlayedListToContinue
-import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
 import com.github.enteraname74.soulsearching.domain.usecase.album.CommonAlbumUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
@@ -53,7 +52,7 @@ import com.github.enteraname74.soulsearching.feature.search.musics.SearchMusicsD
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import com.github.enteraname74.soulsearching.theme.ColorThemeManager
 import com.github.enteraname74.soulsearching.theme.PlaylistDetailCover
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -85,7 +84,7 @@ class MusicListDetailViewHolder(
     private val incrementPlaylistNbPlayedUseCase: IncrementPlaylistNbPlayedUseCase,
     private val incrementArtistNbPlayedUseCase: IncrementArtistNbPlayedUseCase,
     private val incrementCollectionNbPlayedUseCase: IncrementCollectionNbPlayedUseCase,
-) : SoulViewModelHolderV2<MusicListDetailNavScope, MusicListDetailState>() {
+) : SoulViewModelHolder<MusicListDetailNavScope, MusicListDetailState>() {
     val multiSelectionState: StateFlow<MultiSelectionState> = multiSelectionManager.state
         .stateIn(
             scope = viewModelScope,

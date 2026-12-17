@@ -7,7 +7,7 @@ import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
 import com.github.enteraname74.soulsearching.coreui.textfield.SoulTextFieldHolderImpl
 import com.github.enteraname74.soulsearching.domain.usecase.cloud.CommonCloudPreferencesUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.user.LogoutFromCloudUseCase
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
@@ -20,7 +20,7 @@ class SettingsCloudSettingsViewHolder(
     private val logoutFromCloudUseCase: LogoutFromCloudUseCase,
     private val loadingManager: LoadingManager,
 ) :
-    SoulViewModelHolderV2<
+    SoulViewModelHolder<
         SettingsCloudSettingsNavScope,
         SettingsCloudSettingsState>() {
 
