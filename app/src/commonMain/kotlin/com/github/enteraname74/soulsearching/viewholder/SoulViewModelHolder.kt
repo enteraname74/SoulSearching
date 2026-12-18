@@ -17,7 +17,7 @@ abstract class SoulViewModelHolder<Navigation, State> : ViewModel() {
     private val _state: MutableStateFlow<State> by lazy {
         MutableStateFlow(getInitialState())
     }
-    private val state: StateFlow<State> = _state.asStateFlow()
+    private val state: StateFlow<State> by lazy { _state.asStateFlow() }
     protected val currentState: State
         get() = _state.value
 
