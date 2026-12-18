@@ -98,11 +98,7 @@ class PlaylistBottomSheetViewModel(
             playlist.musics.any { it.scope == Scope.User }
         }
         val hasMusics: Boolean = playlists.any { it.musics.isNotEmpty() }
-        val showDelete: Boolean = if (playlists.size == 1) {
-            !playlists.first().playlist.isFavorite
-        } else {
-            true
-        }
+        val showDelete: Boolean = playlists.size != 1 || !playlists.first().playlist.isFavorite
 
         if (isQuickAccessShown) {
             val isInQuickAccess: Boolean = if (playlists.size == 1) {
