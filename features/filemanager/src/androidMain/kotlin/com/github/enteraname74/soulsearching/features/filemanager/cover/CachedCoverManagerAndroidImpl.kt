@@ -2,11 +2,9 @@ package com.github.enteraname74.soulsearching.features.filemanager.cover
 
 import android.media.MediaMetadataRetriever
 import androidx.compose.ui.graphics.ImageBitmap
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.decodeToImageBitmap
 
 class CachedCoverManagerAndroidImpl : CachedCoverManager() {
-    @OptIn(ExperimentalResourceApi::class)
     override suspend fun fetchCoverOfMusicFile(musicPath: String): ImageBitmap? =
         try {
             val mediaMetadataRetriever = MediaMetadataRetriever()

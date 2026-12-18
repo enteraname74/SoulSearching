@@ -1,6 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.presentation.composable
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,7 +36,6 @@ import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackM
 import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AllMusicsComposable(
     musicState: AllMusicsState,

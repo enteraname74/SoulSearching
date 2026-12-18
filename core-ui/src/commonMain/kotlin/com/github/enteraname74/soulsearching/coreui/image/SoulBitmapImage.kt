@@ -16,11 +16,9 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.app_icon
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.image
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun SoulBitmapImage(
     bitmap: ImageBitmap?,

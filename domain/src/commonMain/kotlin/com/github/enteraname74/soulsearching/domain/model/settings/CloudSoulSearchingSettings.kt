@@ -3,7 +3,6 @@ package com.github.enteraname74.soulsearching.domain.model.settings
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -24,7 +23,6 @@ data class CloudSoulSearchingSettings(
     @Serializable
     data class SortSetup<T : SortType>(val type: T, val direction: SortDirection)
 
-    @OptIn(ExperimentalSerializationApi::class)
     @Serializable
     data class PlayerSettings(
         val isPlayerSwipeEnabled: Boolean,

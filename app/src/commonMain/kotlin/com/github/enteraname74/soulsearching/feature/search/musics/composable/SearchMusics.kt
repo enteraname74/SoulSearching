@@ -1,6 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.search.musics.composable
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -23,7 +22,6 @@ import com.github.enteraname74.soulsearching.feature.search.composable.SearchTyp
 import com.github.enteraname74.soulsearching.feature.search.musics.SearchMusicsState
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SearchMusics(
     lazyListState: LazyListState,

@@ -1,4 +1,4 @@
-@file:OptIn(kotlin.js.ExperimentalWasmJsInterop::class)
+@file:OptIn(ExperimentalWasmJsInterop::class)
 
 package com.github.enteraname74.soulsearching.features.playback.notification
 
@@ -14,18 +14,12 @@ import kotlinx.browser.document
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
+import org.khronos.webgl.Uint8ClampedArray
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import org.khronos.webgl.Uint8ClampedArray
 import org.w3c.dom.CanvasRenderingContext2D
 import org.w3c.dom.HTMLCanvasElement
-import kotlin.js.JsAny
-import kotlin.js.JsName
-import kotlin.js.js
-import kotlin.js.unsafeCast
-import kotlin.uuid.ExperimentalUuidApi
 
-@OptIn(ExperimentalUuidApi::class)
 class SoulSearchingWebNotification(
     private val cloudPreferencesRepository: CloudPreferencesRepository,
     workDispatcher: WorkDispatcher,
