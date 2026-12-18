@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
+import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.media3.common.C
@@ -202,7 +202,7 @@ class MediaSessionManager(
         mediaSession?.let(::updateAvailableCommands)
 
         val player = soulSearchingPlayer.player
-        Handler(player.applicationLooper).post {
+        runOnSessionThread {
             player.stop()
             player.clearMediaItems()
         }
@@ -318,17 +318,30 @@ class MediaSessionManager(
         val playerCommands = buildPlayerCommands()
         val mediaButtonPreferences = buildMediaButtonPreferences()
 
-        session.setMediaButtonPreferences(mediaButtonPreferences)
-        session.connectedControllers.forEach { controller ->
-            session.setAvailableCommands(
-                controller,
-                sessionCommands,
-                playerCommands,
-            )
-            session.setMediaButtonPreferences(
-                controller,
-                mediaButtonPreferences,
-            )
+        // MediaSession methods must run on the session's application thread (the player's looper).
+        // Callers such as PlaybackManager.stopPlayback run on a background dispatcher.
+        runOnSessionThread {
+            session.setMediaButtonPreferences(mediaButtonPreferences)
+            session.connectedControllers.forEach { controller ->
+                session.setAvailableCommands(
+                    controller,
+                    sessionCommands,
+                    playerCommands,
+                )
+                session.setMediaButtonPreferences(
+                    controller,
+                    mediaButtonPreferences,
+                )
+            }
+        }
+    }
+
+    private fun runOnSessionThread(block: () -> Unit) {
+        val handler = soulSearchingPlayer.playerDispatcher.handler
+        if (Looper.myLooper() == handler.looper) {
+            block()
+        } else {
+            handler.post(block)
         }
     }
 
