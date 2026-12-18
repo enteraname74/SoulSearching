@@ -12,16 +12,26 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.album_cover
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_cloud_alert
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_cloud_done
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_cloud_download
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.music_added_date
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.music_information
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.music_local_only
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.music_path
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.music_remote_only
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.music_synced_on_cloud
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
 import com.github.enteraname74.soulsearching.coreui.screen.SoulLoadingScreen
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
+import com.github.enteraname74.soulsearching.domain.model.Music
+import com.github.enteraname74.soulsearching.domain.utils.DateUiUtils
 import com.github.enteraname74.soulsearching.feature.editableelement.WriteFilesCheck
 import com.github.enteraname74.soulsearching.feature.editableelement.composable.EditableElementAddArtist
 import com.github.enteraname74.soulsearching.feature.editableelement.composable.EditableElementView
@@ -29,9 +39,6 @@ import com.github.enteraname74.soulsearching.feature.editableelement.modifymusic
 import com.github.enteraname74.soulsearching.feature.editableelement.modifymusic.domain.state.ModifyMusicFormState
 import com.github.enteraname74.soulsearching.feature.editableelement.modifymusic.domain.state.ModifyMusicNavigationState
 import com.github.enteraname74.soulsearching.feature.editableelement.modifymusic.domain.state.ModifyMusicState
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 
 @Composable
 fun ModifyMusicRoute(
@@ -163,6 +170,14 @@ private fun ModifyMusicScreenView(
                                     music = state.initialMusic
                                 )
                             }
+
+                            SoulText(
+                                text = CoreRes.string.music_added_date.toTextSpec(
+                                    DateUiUtils.formatToReadableDate(state.initialMusic.addedDate.toEpochMilliseconds())
+                                ),
+                                style = UiConstants.Typography.bodyVerySmall,
+                                color = SoulSearchingColorTheme.colorScheme.textSecondary,
+                            )
                         }
                     }
                 )

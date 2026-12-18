@@ -33,8 +33,10 @@ class SettingsCloudSyncViewHolder(
                     copy(
                         lastSync = preferences.lastSyncMillis?.let { DateUiUtils.formatToReadableDateTime(it).toTextSpec() }
                             ?: CoreRes.string.cloud_settings_no_sync.toTextSpec(),
-                        lastStatisticsSync = preferences.lastStatisticsSyncMillis?.let { DateUiUtils.formatToReadableDateTime(it).toTextSpec() }
-                            ?: CoreRes.string.cloud_settings_no_sync.toTextSpec(),
+                        lastStatisticsSync = preferences.lastStatisticsSyncMillis?.let {
+                            DateUiUtils.formatToReadableDateTime(it)
+                                .toTextSpec()
+                        } ?: CoreRes.string.cloud_settings_no_sync.toTextSpec(),
                         lastSettingsSync = preferences.lastSettingsSyncMillis?.let { DateUiUtils.formatToReadableDateTime(it).toTextSpec() }
                             ?: CoreRes.string.cloud_settings_no_sync.toTextSpec(),
                     )
