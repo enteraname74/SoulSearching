@@ -80,7 +80,7 @@ private fun UserActionScreen(
         Column {
             SoulAdaptiveTopBar(
                 title = CoreRes.string.multiple_artists_title.toTextSpec(),
-                rightAction = SoulTopBarAction.navigation(
+                rightAction = SoulTopBarAction.validate(
                     onClick = state.onSaveSelection,
                 ),
                 leftAction = state.navigateBack?.let {

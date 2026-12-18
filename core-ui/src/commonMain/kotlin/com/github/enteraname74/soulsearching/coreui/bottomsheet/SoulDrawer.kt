@@ -117,7 +117,7 @@ private fun Drawer(
     Box(
         modifier = Modifier
             .fillMaxHeight()
-            .fillMaxWidth(.4f)
+            .fillMaxWidth(.35f)
             .background(color = containerColor),
     ) {
         content()
