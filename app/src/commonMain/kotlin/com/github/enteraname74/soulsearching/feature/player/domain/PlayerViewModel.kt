@@ -83,7 +83,6 @@ class PlayerViewModel(
             initialValue = 0,
         )
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     val lyricsState: StateFlow<LyricsFetchState> = lyricsRepository.observeLyrics(
         songProgressionFlow = currentSongProgressionState,
     ).stateIn(

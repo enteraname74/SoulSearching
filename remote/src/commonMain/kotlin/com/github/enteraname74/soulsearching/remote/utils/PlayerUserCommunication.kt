@@ -4,6 +4,7 @@ import com.github.enteraname74.soulsearching.domain.AppVersion
 import com.github.enteraname74.soulsearching.domain.repository.SharedPlayedListListener
 import com.github.enteraname74.soulsearching.domain.util.LocaleUtils
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
+import com.github.enteraname74.soulsearching.domain.util.safeBlock
 import com.github.enteraname74.soulsearching.remote.di.APP_VERSION_HEADER
 import com.github.enteraname74.soulsearching.repository.datasource.CloudPreferencesDataSource
 import io.ktor.client.*
@@ -37,7 +38,7 @@ class PlayerUserCommunication(
         unregister()
         listener = newListener
         webSocketJob = workScope.launch {
-            runCatching {
+            safeBlock {
                 client.webSocket(
                     request = {
                         header(HttpHeaders.AcceptLanguage, LocaleUtils.currentLanguage())

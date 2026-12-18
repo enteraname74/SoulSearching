@@ -8,7 +8,7 @@ import com.github.enteraname74.soulsearching.coreui.dialog.SoulAlertDialog
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
@@ -20,7 +20,7 @@ class SettingsCloudUserDataViewHolder(
     private val loadingManager: LoadingManager,
     private val feedbackPopUpManager: FeedbackPopUpManager,
     private val userRepository: UserRepository,
-) : SoulViewModelHolderV2<SettingsCloudUserDataNavScope, SettingsCloudUserDataState>() {
+) : SoulViewModelHolder<SettingsCloudUserDataNavScope, SettingsCloudUserDataState>() {
     override fun getInitialState(): SettingsCloudUserDataState =
         SettingsCloudUserDataState(
             userStorage = null,

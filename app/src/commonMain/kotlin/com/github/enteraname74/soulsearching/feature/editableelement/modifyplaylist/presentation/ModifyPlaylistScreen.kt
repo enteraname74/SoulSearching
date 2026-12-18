@@ -1,19 +1,31 @@
 package com.github.enteraname74.soulsearching.feature.editableelement.modifyplaylist.presentation
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlist_cover
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlist_creation_date
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlist_information
 import com.github.enteraname74.soulsearching.coreui.screen.SoulLoadingScreen
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
+import com.github.enteraname74.soulsearching.domain.utils.DateUiUtils
 import com.github.enteraname74.soulsearching.feature.editableelement.composable.EditableElementView
 import com.github.enteraname74.soulsearching.feature.editableelement.domain.CoverEditMode
 import com.github.enteraname74.soulsearching.feature.editableelement.modifyplaylist.domain.ModifyPlaylistViewModel
 import com.github.enteraname74.soulsearching.feature.editableelement.modifyplaylist.domain.state.ModifyPlaylistFormState
 import com.github.enteraname74.soulsearching.feature.editableelement.modifyplaylist.domain.state.ModifyPlaylistNavigationState
 import com.github.enteraname74.soulsearching.feature.editableelement.modifyplaylist.domain.state.ModifyPlaylistState
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 @Composable
 fun ModifyPlaylistRoute(
@@ -65,6 +77,27 @@ private fun ModifyPlaylistScreenView(
                 },
                 textFields = formState.textFields,
                 onSwitchModeType = onSwitchModeType,
+                extraFormTopContent = {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(
+                                bottom = UiConstants.Spacing.medium,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(UiConstants.Spacing.small)
+                    ) {
+                        SoulText(
+                            text = CoreRes.string.playlist_creation_date.toTextSpec(
+                                DateUiUtils.formatToReadableDate(
+                                    state.initialPlaylist.playlist.addedDate
+                                        .toEpochMilliseconds()
+                                )
+                            ),
+                            style = UiConstants.Typography.bodyVerySmall,
+                            color = SoulSearchingColorTheme.colorScheme.textSecondary,
+                        )
+                    }
+                }
             )
         }
 

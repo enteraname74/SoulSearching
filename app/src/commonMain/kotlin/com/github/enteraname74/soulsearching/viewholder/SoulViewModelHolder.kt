@@ -9,19 +9,15 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
-@Deprecated("Use SoulViewModelHolderV2")
-abstract class SoulViewModelHolder<Actions, Navigation, State>(
-    initialState: State,
-) : ViewModel() {
-    private val _state = MutableStateFlow(initialState)
-    private val state: StateFlow<State> = _state.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.Eagerly,
-        initialValue = initialState,
-    )
+abstract class SoulViewModelHolder<Navigation, State> : ViewModel() {
+    private val _state: MutableStateFlow<State> by lazy {
+        MutableStateFlow(getInitialState())
+    }
+    private val state: StateFlow<State> by lazy { _state.asStateFlow() }
     protected val currentState: State
         get() = _state.value
 
@@ -33,11 +29,10 @@ abstract class SoulViewModelHolder<Actions, Navigation, State>(
         initialValue = null,
     )
 
-    protected abstract val actions: Actions
+    protected abstract fun getInitialState(): State
 
     @Composable
     protected abstract fun Content(
-        actions: Actions,
         state: State,
     )
 
@@ -67,6 +62,6 @@ abstract class SoulViewModelHolder<Actions, Navigation, State>(
             }
         }
 
-        Content(actions, uiState)
+        Content(uiState)
     }
 }

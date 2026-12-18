@@ -31,6 +31,7 @@ import com.github.enteraname74.soulsearching.domain.usecase.player.RemoveMusicsF
 import com.github.enteraname74.soulsearching.domain.usecase.player.SyncPlayedListInformationUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.player.SyncPlayedListMusicsUseCase
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
+import com.github.enteraname74.soulsearching.domain.util.safeBlock
 import com.github.enteraname74.soulsearching.features.playback.environment.SoulSearchingPlaybackEnvironment
 import com.github.enteraname74.soulsearching.features.playback.model.UpdateData
 import com.github.enteraname74.soulsearching.features.playback.notification.SoulSearchingNotification
@@ -67,11 +68,9 @@ import kotlin.math.min
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 // TODO SHARED PLAYED LIST: How to properly indicate the current music progression if we are a guest?
-@OptIn(ExperimentalUuidApi::class)
 class PlaybackManager(
     private val playerRepository: PlayerRepository,
     private val settingsRepository: SettingsRepository,
@@ -123,7 +122,6 @@ class PlaybackManager(
             } ?: flowOf(false)
         }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     val currentSong: StateFlow<Music?> =
         playerRepository.getCurrentMusic().map {
             it?.music
@@ -447,7 +445,7 @@ class PlaybackManager(
                             .mapNotNull { it?.music?.remoteId }
                             .distinctUntilChanged()
                             .collectLatest { currentMusicRemoteId ->
-                                runCatching {
+                                safeBlock {
                                     playerRepository.updateCurrentRemoteMusic(currentMusicRemoteId)
                                 }
                             }
@@ -579,6 +577,9 @@ class PlaybackManager(
 
     fun getCachedPlaylist(playlistId: String): Flow<PlayedListToContinue?> =
         playerRepository.getCachedPlayedList(playlistId)
+
+    fun getCachedMainPlayedList(): Flow<PlayedListToContinue?> =
+        playerRepository.getCachedMainPlayedList()
 
     suspend fun continuePlayedList(playedListId: Uuid): SoulResult<Unit> = SoulResult.runCatching {
         playerRepository.continuePlayedList(playedListId)

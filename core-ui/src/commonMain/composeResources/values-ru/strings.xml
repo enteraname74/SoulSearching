@@ -430,6 +430,9 @@
     <string name="music_already_in_playlist">Уже добавлено</string>
     <string name="element_already_in_collection">Уже добавлено</string>
     <string name="see_more">Показать ещё</string>
+    <string name="playlist_creation_date">Создано %1$s</string>
+    <string name="collection_creation_date">Создано %1$s</string>
+    <string name="music_added_date">Добавлено %1$s</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">

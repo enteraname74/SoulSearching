@@ -3,10 +3,10 @@ package com.github.enteraname74.localdb.dao
 import androidx.room3.Dao
 import androidx.room3.Query
 import androidx.room3.Upsert
+import com.github.enteraname74.localdb.model.player.RoomPlayerPlayedList
 import com.github.enteraname74.soulsearching.domain.model.player.PlayedListScope
 import com.github.enteraname74.soulsearching.domain.model.player.PlayedListState
 import com.github.enteraname74.soulsearching.domain.model.player.PlayerMode
-import com.github.enteraname74.localdb.model.player.RoomPlayerPlayedList
 import kotlinx.coroutines.flow.Flow
 import kotlin.uuid.Uuid
 
@@ -31,6 +31,16 @@ interface PlayerPlayedListDao {
         """
     )
     fun getCachedPlayedList(playlistId: String): Flow<RoomPlayerPlayedList?>
+
+    @Query(
+        """
+            SELECT * FROM RoomPlayerPlayedList 
+            WHERE state = 'Cached' 
+            AND isMainPlaylist = 1 
+            LIMIT 1
+        """
+    )
+    fun getCachedMainPlayedList(): Flow<RoomPlayerPlayedList?>
 
     @Query("SELECT * FROM RoomPlayerPlayedList")
     suspend fun getAll(): List<RoomPlayerPlayedList>
@@ -104,7 +114,7 @@ interface PlayerPlayedListDao {
             WHERE id = :playedListId
         """
     )
-    suspend fun setStateOfId(
+    suspend fun setStateOfList(
         state: PlayedListState,
         playedListId: Uuid,
     )
@@ -126,10 +136,10 @@ interface PlayerPlayedListDao {
     @Query(
         """
             DELETE FROM RoomPlayerPlayedList 
-            WHERE playlistId IS NULL
+            WHERE playlistId IS NULL AND isMainPlaylist = 0
         """
     )
-    suspend fun deleteMainAndSearch()
+    suspend fun deleteSearchAndSharedPlayedList()
 
     @Query(
         """
@@ -137,5 +147,13 @@ interface PlayerPlayedListDao {
             WHERE playlistId = :playlistId
         """
     )
-    suspend fun deletePlaylist(playlistId: String)
+    suspend fun deleteByPlaylistId(playlistId: String)
+
+    @Query(
+        """
+            DELETE FROM RoomPlayerPlayedList 
+            WHERE isMainPlaylist = 1
+        """
+    )
+    suspend fun deleteMainPlayedList()
 }

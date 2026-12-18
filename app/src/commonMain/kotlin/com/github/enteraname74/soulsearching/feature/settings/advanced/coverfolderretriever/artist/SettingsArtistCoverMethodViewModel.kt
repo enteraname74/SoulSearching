@@ -18,7 +18,7 @@ class SettingsArtistCoverMethodViewModel(
     settingsRepository: SettingsRepository,
     private val artistCoverFolderRetrieverViewModelDelegate: ArtistCoverFolderRetrieverViewModelDelegate,
     workDispatcher: WorkDispatcher,
-): ViewModel(), CoverFolderRetrieverActions by artistCoverFolderRetrieverViewModelDelegate {
+) : ViewModel(), CoverFolderRetrieverActions by artistCoverFolderRetrieverViewModelDelegate {
     @OptIn(ExperimentalCoroutinesApi::class)
     val state: StateFlow<CoverFolderRetrieverState> = settingsRepository.observeSettings().mapLatest { settings ->
         val coverFolderRetriever = settings.cover.artistCoverFolderRetriever

@@ -8,7 +8,7 @@ description = "Music manager elements of the application"
 kotlin {
     android.namespace = "com.github.enteraname74.soulsearching.features.musicmanager"
     sourceSets {
-        desktopMain.dependencies {
+        jvmMain.dependencies {
             implementation(libs.coroutines.core.swing)
         }
         commonMain.dependencies {

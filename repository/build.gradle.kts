@@ -8,10 +8,8 @@ description = "Repository layer of the app"
 kotlin {
     android.namespace = "com.github.enteraname74.soulsearching.repository"
     sourceSets {
-        val jvmMain by getting {
-            dependencies {
-                implementation(libs.jaudiotagger)
-            }
+        getByName("jvmCommonMain").dependencies {
+            implementation(libs.jaudiotagger)
         }
         commonMain {
             dependencies {

@@ -430,6 +430,9 @@
     <string name="music_already_in_playlist">Già aggiunto</string>
     <string name="element_already_in_collection">Già aggiunto</string>
     <string name="see_more">Mostra altro</string>
+    <string name="playlist_creation_date">Creata il %1$s</string>
+    <string name="collection_creation_date">Creata il %1$s</string>
+    <string name="music_added_date">Aggiunto il %1$s</string>
 
     <!-- Keyboard shortcuts commands -->
     <string-array name="shortcut_toggle_play_pause_commands">

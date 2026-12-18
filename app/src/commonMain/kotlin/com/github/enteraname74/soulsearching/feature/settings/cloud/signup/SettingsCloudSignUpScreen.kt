@@ -26,7 +26,6 @@ import com.github.enteraname74.soulsearching.coreui.utils.PlayerMinimisedHeight
 
 @Composable
 fun SettingsCloudSignUpScreen(
-    actions: SettingsCloudSignUpActions,
     state: SettingsCloudSignUpState,
 ) {
     SoulScreen {
@@ -37,7 +36,7 @@ fun SettingsCloudSignUpScreen(
             SoulAdaptiveTopBar(
                 title = CoreRes.string.cloud_sign_up.toTextSpec(),
                 leftAction = SoulTopBarAction.navigation(
-                    onClick = actions::navigateBack,
+                    onClick = state.navigateBack,
                 ),
             )
             Column(
@@ -86,7 +85,7 @@ fun SettingsCloudSignUpScreen(
                     enabled = state.isValid(),
                     onClick = {
                         focusManager.clearFocus()
-                        actions.signUp()
+                        state.signUp()
                     },
                 )
             }

@@ -2,7 +2,6 @@ package com.github.enteraname74.soulsearching.features.playback
 
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import androidx.annotation.OptIn
 import androidx.media3.common.C
@@ -16,6 +15,13 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionError
 import androidx.media3.session.SessionResult
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.albums
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.artists
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collections
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.folders
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.musics
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlists
 import com.github.enteraname74.soulsearching.domain.model.AlbumPreview
 import com.github.enteraname74.soulsearching.domain.model.ArtistPreview
 import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
@@ -28,7 +34,6 @@ import com.github.enteraname74.soulsearching.domain.usecase.collection.CommonCol
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
-import com.github.enteraname74.soulsearching.features.filemanager.cover.CoverFileManager
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import com.github.enteraname74.soulsearching.features.playback.mediasession.AndroidAutoMediaIds
 import com.github.enteraname74.soulsearching.features.playback.mediasession.AndroidAutoMediaIdsUtils
@@ -47,22 +52,15 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
 import java.io.File
 import java.lang.ref.WeakReference
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.musics
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.albums
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.artists
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlists
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.folders
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collections
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
-import kotlinx.coroutines.runBlocking
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.getString
 
 @OptIn(UnstableApi::class)
 class PlayerLibraryService : MediaLibraryService(), KoinComponent {
@@ -75,7 +73,6 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
     private val playbackManager: PlaybackManager = get()
     private val workDispatcher: WorkDispatcher by inject()
     private val mediaMetadataUtils: MediaMetadataUtils by inject()
-    private val coverFileManager: CoverFileManager by inject()
 
     private val allSongsItem: MediaItem by lazy {
         AndroidAutoMediaIds.AllSongs.browsableItem(
@@ -377,12 +374,7 @@ class PlayerLibraryService : MediaLibraryService(), KoinComponent {
     }
 
     private fun removeForegroundNotification() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            stopForeground(STOP_FOREGROUND_REMOVE)
-        } else {
-            @Suppress("DEPRECATION")
-            stopForeground(true)
-        }
+        stopForeground(STOP_FOREGROUND_REMOVE)
     }
 
     private fun createNotificationProvider(): DefaultMediaNotificationProvider =

@@ -55,7 +55,6 @@ class ModifyPlaylistViewModel(
     private val _bottomSheetState: MutableStateFlow<SoulBottomSheet?> = MutableStateFlow(null)
     val bottomSheetState: StateFlow<SoulBottomSheet?> = _bottomSheetState.asStateFlow()
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val initialPlaylist: Flow<PlaylistWithMusics?> = commonPlaylistUseCase
         .getWithMusics(playlistId = playlistId)
 

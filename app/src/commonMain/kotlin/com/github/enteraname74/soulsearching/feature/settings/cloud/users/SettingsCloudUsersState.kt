@@ -6,6 +6,7 @@ import kotlin.uuid.Uuid
 data class SettingsCloudUsersState(
     val users: List<UiSimpleUser>,
     val dialog: SoulDialog?,
+    val navigateBack: () -> Unit,
 )
 
 data class UiSimpleUser(

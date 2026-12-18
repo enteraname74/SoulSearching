@@ -8,12 +8,17 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -28,8 +33,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_visibility
@@ -41,11 +44,9 @@ import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SoulTextField(
-    value: String,
-    onValueChange: (String) -> Unit,
+    state: TextFieldState,
     error: SoulTextSpec?,
     isInError: Boolean,
     isReadOnly: Boolean,
@@ -58,12 +59,15 @@ fun SoulTextField(
         keyboardType = KeyboardType.Text,
         imeAction = ImeAction.Done,
     ),
-    keyboardActions: KeyboardActions = KeyboardActions(
-        onDone = { focusManager.clearFocus() }
-    ),
+    /**
+     * Called when the Done action of the keyboard is pressed.
+     * Other actions (like Next) keep their default behavior.
+     */
+    onKeyboardAction: KeyboardActionHandler = KeyboardActionHandler { focusManager.clearFocus() },
     isPassword: Boolean = false,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
+    inputTransformation: InputTransformation? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
@@ -91,11 +95,75 @@ fun SoulTextField(
         trailingIcon
     }
 
-    val visualTransformation = if (!isPassword || isPasswordShown) {
-        VisualTransformation.None
-    } else {
-        PasswordVisualTransformation()
+    val materialColors = TextFieldDefaults.colors(
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent,
+        errorContainerColor = Color.Transparent,
+        disabledContainerColor = Color.Transparent,
+        focusedIndicatorColor = Color.Transparent,
+        disabledIndicatorColor = Color.Transparent,
+        unfocusedIndicatorColor = Color.Transparent,
+        errorIndicatorColor = Color.Transparent,
+        focusedTextColor = colors.contentColor,
+        unfocusedTextColor = colors.contentColor,
+        selectionColors = textSelectionColors,
+    )
+
+    val decorator = TextFieldDecorator { innerTextField ->
+        TextFieldDefaults.decorator(
+            state = state,
+            isError = isInError,
+            enabled = !isReadOnly,
+            lineLimits = TextFieldLineLimits.SingleLine,
+            outputTransformation = null,
+            interactionSource = interactionSource,
+            contentPadding = PaddingValues(
+                vertical = UiConstants.Spacing.mediumPlus,
+                horizontal = UiConstants.Spacing.mediumPlus,
+            ),
+            trailingIcon = finalTrailingIcon,
+            leadingIcon = leadingIcon,
+            colors = materialColors,
+        ).Decoration {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(UiConstants.Spacing.small)
+            ) {
+                labelName?.let {
+                    SoulText(
+                        text = it,
+                        color = colors.labelColor,
+                        style = UiConstants.Typography.bodyVerySmall,
+                    )
+                }
+                innerTextField()
+                AnimatedVisibility(
+                    enter = slideInVertically(),
+                    exit = slideOutVertically(),
+                    visible = isInError,
+                ) {
+                    SoulText(
+                        text = error ?: "".toTextSpec(),
+                        color = colors.labelColor,
+                        style = UiConstants.Typography.bodyVerySmall,
+                    )
+                }
+            }
+        }
     }
+
+    val imeAction = keyboardOptions.imeAction
+    val keyboardActionHandler = KeyboardActionHandler { performDefaultAction ->
+        if (imeAction == ImeAction.Done || imeAction == ImeAction.Default) {
+            onKeyboardAction.onKeyboardAction(performDefaultAction)
+        } else {
+            // e.g. ImeAction.Next moves the focus to the next field.
+            performDefaultAction()
+        }
+    }
+
+    val textFieldModifier = modifier.blockGlobalKeyboardShortcutsWhileFocused()
+    val textStyle = UiConstants.Typography.bodyLarge.copy(color = colors.contentColor)
+    val cursorBrush = SolidColor(colors.contentColor)
 
     CompositionLocalProvider(
         LocalTextSelectionColors provides textSelectionColors
@@ -105,85 +173,40 @@ fun SoulTextField(
             style = style,
             isFocused = isFocused,
         ) {
-            BasicTextField(
-                modifier = modifier
-                    .blockGlobalKeyboardShortcutsWhileFocused(),
-                readOnly = isReadOnly,
-                enabled = !isReadOnly,
-                value = value,
-                onValueChange = onValueChange,
-                interactionSource = interactionSource,
-                maxLines = 1,
-                singleLine = true,
-                keyboardOptions = keyboardOptions.copy(
-                    keyboardType = if (isPassword) {
-                        KeyboardType.Password
+            if (isPassword) {
+                BasicSecureTextField(
+                    state = state,
+                    modifier = textFieldModifier,
+                    enabled = !isReadOnly,
+                    textStyle = textStyle,
+                    keyboardOptions = keyboardOptions.copy(keyboardType = KeyboardType.Password),
+                    inputTransformation = inputTransformation,
+                    onKeyboardAction = keyboardActionHandler,
+                    interactionSource = interactionSource,
+                    cursorBrush = cursorBrush,
+                    decorator = decorator,
+                    textObfuscationMode = if (isPasswordShown) {
+                        TextObfuscationMode.Visible
                     } else {
-                        keyboardOptions.keyboardType
-                    }
-                ),
-                textStyle = UiConstants.Typography.bodyLarge.copy(color = colors.contentColor),
-                visualTransformation = visualTransformation,
-                keyboardActions = keyboardActions,
-                cursorBrush = SolidColor(colors.contentColor),
-                decorationBox = { innerTextField ->
-                    TextFieldDefaults.DecorationBox(
-                        isError = isInError,
-                        enabled = !isReadOnly,
-                        value = value,
-                        singleLine = true,
-                        interactionSource = interactionSource,
-                        visualTransformation = visualTransformation,
-                        contentPadding = PaddingValues(
-                            vertical = UiConstants.Spacing.mediumPlus,
-                            horizontal = UiConstants.Spacing.mediumPlus,
-                        ),
-                        trailingIcon = finalTrailingIcon,
-                        leadingIcon = leadingIcon,
-                        innerTextField = {
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(UiConstants.Spacing.small)
-                            ) {
-                                labelName?.let {
-                                    SoulText(
-                                        text = it,
-                                        color = colors.labelColor,
-                                        style = UiConstants.Typography.bodyVerySmall,
-                                    )
-                                }
-                                innerTextField()
-                                AnimatedVisibility(
-                                    enter = slideInVertically(),
-                                    exit = slideOutVertically(),
-                                    visible = isInError,
-                                ) {
-                                    SoulText(
-                                        text = error ?: "".toTextSpec(),
-                                        color = colors.labelColor,
-                                        style = UiConstants.Typography.bodyVerySmall,
-                                    )
-                                }
-                            }
-                        },
-                        colors = TextFieldDefaults.colors(
-                            focusedContainerColor = Color.Transparent,
-                            unfocusedContainerColor = Color.Transparent,
-                            errorContainerColor = Color.Transparent,
-                            disabledContainerColor = Color.Transparent,
-                            focusedIndicatorColor = Color.Transparent,
-                            disabledIndicatorColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent,
-                            errorIndicatorColor = Color.Transparent,
-                            focusedTextColor = colors.contentColor,
-                            unfocusedTextColor = colors.contentColor,
-                            selectionColors = TextSelectionColors(
-                                handleColor = colors.selectionContentColor,
-                                backgroundColor = colors.selectionContainerColor,
-                            ),
-                        )
-                    )
-                },
-            )
+                        TextObfuscationMode.Hidden
+                    },
+                )
+            } else {
+                BasicTextField(
+                    state = state,
+                    modifier = textFieldModifier,
+                    enabled = !isReadOnly,
+                    readOnly = isReadOnly,
+                    textStyle = textStyle,
+                    keyboardOptions = keyboardOptions,
+                    inputTransformation = inputTransformation,
+                    onKeyboardAction = keyboardActionHandler,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    interactionSource = interactionSource,
+                    cursorBrush = cursorBrush,
+                    decorator = decorator,
+                )
+            }
         }
     }
 }
@@ -247,19 +270,17 @@ class SoulTextFieldHolderImpl(
         modifier: Modifier,
         focusManager: FocusManager
     ) {
+        ObserveUserChanges()
         SoulTextField(
             modifier = this.modifier.then(modifier),
-            value = value,
-            onValueChange = ::onValueChanged,
+            state = textFieldState,
             labelName = label,
             focusManager = focusManager,
             keyboardOptions = keyboardOptions,
-            keyboardActions = KeyboardActions(
-                onDone = {
-                    focusManager.clearFocus()
-                    onDone?.invoke()
-                }
-            ),
+            onKeyboardAction = {
+                focusManager.clearFocus()
+                onDone?.invoke()
+            },
             style = style,
             colors = colors,
             error = error,

@@ -3,15 +3,15 @@ package com.github.enteraname74.soulsearching.coreui.slider
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
@@ -20,7 +20,6 @@ import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import kotlin.math.max
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SoulSlider(
     maxValue: Float,
@@ -40,27 +39,42 @@ fun SoulSlider(
 ) {
     val fixedMin = max(0f, minValue)
     val fixedMax = max(maxValue, 0f)
+    val coercedValue = value.coerceIn(fixedMin, fixedMax)
 
     val interactionSource = remember { MutableInteractionSource() }
 
-    var overridePosition: Float? by rememberSaveable {
-        mutableStateOf(null)
+    // Recreated when the range or steps change (e.g. a new song with another duration).
+    val sliderState = remember(steps, fixedMin, fixedMax) {
+        SliderState(
+            value = coercedValue,
+            steps = steps,
+            trackRange = fixedMin..fixedMax,
+        )
+    }
+
+    // True while the user drags or taps the slider: external updates must not move the thumb.
+    var isUserChanging by remember { mutableStateOf(false) }
+
+    // Only follow the external value when it changes. Releasing the thumb must not move it back
+    // to the previous value while the new one is not received yet.
+    LaunchedEffect(sliderState, coercedValue) {
+        if (!isUserChanging) sliderState.value = coercedValue
     }
 
     Slider(
+        state = sliderState,
         modifier = modifier,
-        value = overridePosition ?: value.coerceIn(fixedMin, fixedMax),
         onValueChange = { tmpPosition ->
-            overridePosition = tmpPosition
+            isUserChanging = true
+            sliderState.value = tmpPosition
             onThumbDragged(tmpPosition)
         },
         onValueChangeFinished = {
-            overridePosition?.let { onValueChanged(it) }
-            overridePosition = null
+            if (isUserChanging) onValueChanged(sliderState.value)
+            isUserChanging = false
             onThumbDragged(null)
         },
         colors = sliderColors,
-        valueRange = fixedMin..fixedMax,
         interactionSource = interactionSource,
         thumb = {
             SliderDefaults.Thumb(
@@ -76,10 +90,9 @@ fun SoulSlider(
                 colors = sliderColors
             )
         },
-        steps = steps,
-        track = {
+        track = { state ->
             SliderDefaults.Track(
-                sliderState = it,
+                sliderState = state,
                 trackInsideCornerSize = 0.dp,
                 drawStopIndicator = null,
                 thumbTrackGapSize = 0.dp,

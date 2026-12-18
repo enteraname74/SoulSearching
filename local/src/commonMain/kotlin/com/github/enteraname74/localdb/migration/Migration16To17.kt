@@ -8,15 +8,12 @@ import androidx.sqlite.async.prepare
 import androidx.sqlite.async.step
 import com.github.enteraname74.soulsearching.features.filemanager.cover.CoverFileManager
 import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 internal class Migration16To17(
     private val coverFileManager: CoverFileManager
 ) : Migration(16, 17) {
 
-    @OptIn(ExperimentalUuidApi::class, ExperimentalEncodingApi::class)
     private suspend fun imageCoverMigration(connection: SQLiteConnection) {
         val cursor = connection.prepare("SELECT coverId, cover FROM RoomImageCover")
 

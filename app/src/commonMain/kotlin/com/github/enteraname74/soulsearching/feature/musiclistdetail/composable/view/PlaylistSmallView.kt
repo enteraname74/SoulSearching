@@ -1,6 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.view
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -55,7 +54,6 @@ import kotlin.math.max
 import kotlin.time.Duration
 import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PlaylistSmallView(
     data: MusicListDetailState.Data,

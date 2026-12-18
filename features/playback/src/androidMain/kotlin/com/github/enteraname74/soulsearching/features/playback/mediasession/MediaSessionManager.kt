@@ -58,7 +58,7 @@ class MediaSessionManager(
 ) : KoinComponent {
     private val playbackManager: PlaybackManager by inject()
 
-    private var mediaSession: MediaSession? = null
+    private var mediaSession: MediaLibrarySession? = null
     private var currentPlayedListScope: PlayedListScope? = null
     private var isFavoriteActionAvailable: Boolean = false
     private var isCurrentMusicInFavorite: Boolean = false
@@ -96,65 +96,32 @@ class MediaSessionManager(
         )
     }
 
-    fun updateMediaSession(
-        updateData: UpdateData,
-    ): MediaSession {
-        currentPlayedListScope = updateData.playedListScope
-        isFavoriteActionAvailable = updateData.music.scope != Scope.SharedPlayedList
-        isCurrentMusicInFavorite = updateData.isInFavorite
-
-        val session = mediaSession ?: init().also {
-            mediaSession = it
-        }
-
-        updateMetadata(updateData)
-        updateAvailableCommands(session)
-        return session
-    }
-
+    /**
+     * Store the current playback state and push it to the session if it exists.
+     * The state is kept even without a session, so that the session created later by
+     * [getOrCreateMediaLibrarySession] starts with the right commands and buttons.
+     *
+     * @return true if an existing session was updated.
+     */
     fun updateExistingMediaSession(
         updateData: UpdateData,
     ): Boolean {
-        val session = mediaSession ?: return false
-
         currentPlayedListScope = updateData.playedListScope
         isFavoriteActionAvailable = updateData.music.scope != Scope.SharedPlayedList
         isCurrentMusicInFavorite = updateData.isInFavorite
+
+        val session = mediaSession ?: return false
 
         updateMetadata(updateData)
         updateAvailableCommands(session)
         return true
     }
 
-    private fun init(): MediaSession =
-        MediaSession.Builder(context, sessionPlayer)
-            .setSessionActivity(activityPendingIntent)
-            .setCallback(
-                object : MediaSession.Callback {
-                    override fun onConnect(
-                        session: MediaSession,
-                        controller: MediaSession.ControllerInfo,
-                    ): MediaSession.ConnectionResult =
-                        this@MediaSessionManager.onConnect(session)
-
-                    override fun onCustomCommand(
-                        session: MediaSession,
-                        controller: MediaSession.ControllerInfo,
-                        customCommand: SessionCommand,
-                        args: Bundle,
-                    ): ListenableFuture<SessionResult> =
-                        this@MediaSessionManager.onCustomCommand(customCommand)
-                }
-            )
-            .setMediaButtonPreferences(buildMediaButtonPreferences())
-            .build()
-
     fun getOrCreateMediaLibrarySession(
         callback: MediaLibrarySession.Callback,
     ): MediaLibrarySession {
-        (mediaSession as? MediaLibrarySession)?.let { return it }
+        mediaSession?.let { return it }
 
-        mediaSession?.release()
         return MediaLibrarySession.Builder(context, sessionPlayer, callback)
             .setSessionActivity(activityPendingIntent)
             .setMediaButtonPreferences(buildMediaButtonPreferences())

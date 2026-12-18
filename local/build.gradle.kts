@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     id("soulsearching.kmp.base")
     alias(libs.plugins.androidx.room)
@@ -12,23 +10,18 @@ kotlin {
     js {
         useEsModules()
     }
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         useEsModules()
     }
 
     sourceSets {
-        val jvmMain by getting {
-            dependencies {
-                implementation(libs.androidx.sqlite.bundled)
-            }
+        getByName("jvmCommonMain").dependencies {
+            implementation(libs.androidx.sqlite.bundled)
         }
-        val webMain by getting {
-            dependencies {
-                implementation(libs.androidx.sqlite.web)
-                implementation(project(":serialization"))
-                implementation(npm("sql-js-worker", layout.projectDirectory.dir("worker").asFile))
-            }
+        webMain.dependencies {
+            implementation(libs.androidx.sqlite.web)
+            implementation(project(":serialization"))
+            npm("sql-js-worker", layout.projectDirectory.dir("worker").asFile)
         }
         wasmJsMain.dependencies {
             implementation(libs.kotlinx.browser)
@@ -64,7 +57,7 @@ room3 {
 
 dependencies {
     add("kspAndroid", libs.androidx.room.compiler)
-    add("kspDesktop", libs.androidx.room.compiler)
+    add("kspJvm", libs.androidx.room.compiler)
     add("kspJs", libs.androidx.room.compiler)
     add("kspWasmJs", libs.androidx.room.compiler)
 }
