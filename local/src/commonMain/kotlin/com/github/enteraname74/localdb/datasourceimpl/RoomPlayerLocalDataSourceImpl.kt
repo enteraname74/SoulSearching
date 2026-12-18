@@ -5,6 +5,16 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
 import androidx.room3.useWriterConnection
+import com.github.enteraname74.localdb.AppDatabase
+import com.github.enteraname74.localdb.model.player.RoomCompletePlayerMusic
+import com.github.enteraname74.localdb.model.player.RoomPlayerMusic
+import com.github.enteraname74.localdb.model.player.RoomPlayerMusicProgress
+import com.github.enteraname74.localdb.model.player.toRoomPlayerMusic
+import com.github.enteraname74.localdb.model.player.toRoomPlayerMusicUser
+import com.github.enteraname74.localdb.model.player.toRoomPlayerPlayedList
+import com.github.enteraname74.localdb.model.player.toRoomSharedPlayedListPreview
+import com.github.enteraname74.localdb.model.player.toRoomSharedPlayedListUser
+import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.player.FullPlayerMusicUser
 import com.github.enteraname74.soulsearching.domain.model.player.PlayedListScope
@@ -16,16 +26,6 @@ import com.github.enteraname74.soulsearching.domain.model.player.PlayerMusicUser
 import com.github.enteraname74.soulsearching.domain.model.player.PlayerPlayedList
 import com.github.enteraname74.soulsearching.domain.model.player.SharedPlayedListPreview
 import com.github.enteraname74.soulsearching.domain.model.player.SharedPlayedListUser
-import com.github.enteraname74.localdb.AppDatabase
-import com.github.enteraname74.localdb.model.player.RoomCompletePlayerMusic
-import com.github.enteraname74.localdb.model.player.RoomPlayerMusic
-import com.github.enteraname74.localdb.model.player.RoomPlayerMusicProgress
-import com.github.enteraname74.localdb.model.player.toRoomPlayerMusic
-import com.github.enteraname74.localdb.model.player.toRoomPlayerMusicUser
-import com.github.enteraname74.localdb.model.player.toRoomPlayerPlayedList
-import com.github.enteraname74.localdb.model.player.toRoomSharedPlayedListPreview
-import com.github.enteraname74.localdb.model.player.toRoomSharedPlayedListUser
-import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.repository.datasource.player.PlayerLocalDataSource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -222,22 +222,34 @@ internal class RoomPlayerLocalDataSourceImpl(
             it?.toPlayerPlayedList()
         }
 
+    private fun getPlayedListToContinue(listId: Uuid): Flow<PlayedListToContinue?> =
+        playerMusicDao.getCurrentOfPlayedList(listId).map { music ->
+            if (music != null) {
+                PlayedListToContinue(
+                    playedListId = listId,
+                    currentMusic = PlayedListToContinue.CurrentMusic(
+                        name = music.completeMusic.music.name,
+                        artists = music.completeMusic.toMusic().artistsNames,
+                    )
+                )
+            } else {
+                null
+            }
+        }
+
     override fun getCachedPlayedList(playlistId: String): Flow<PlayedListToContinue?> =
         listDao.getCachedPlayedList(playlistId).flatMapLatest { list ->
             if (list != null) {
-                playerMusicDao.getCurrentOfPlayedList(list.id).map { music ->
-                    if (music != null) {
-                        PlayedListToContinue(
-                            playedListId = list.id,
-                            currentMusic = PlayedListToContinue.CurrentMusic(
-                                name = music.completeMusic.music.name,
-                                artists = music.completeMusic.toMusic().artistsNames,
-                            )
-                        )
-                    } else {
-                        null
-                    }
-                }
+                getPlayedListToContinue(listId = list.id)
+            } else {
+                flowOf(null)
+            }
+        }.distinctUntilChanged()
+
+    override fun getCachedMainPlayedList(): Flow<PlayedListToContinue?> =
+        listDao.getCachedMainPlayedList().flatMapLatest { list ->
+            if (list != null) {
+                getPlayedListToContinue(listId = list.id)
             } else {
                 flowOf(null)
             }
@@ -261,12 +273,16 @@ internal class RoomPlayerLocalDataSourceImpl(
         playerMusics: List<PlayerMusic>,
     ) {
         appDatabase.useWriterConnection {
-            // We delete the same played list if any
+            // We delete the same played list if any (check by id)
             playedList.playlistId?.let {
-                listDao.deletePlaylist(playlistId = it)
+                listDao.deleteByPlaylistId(playlistId = it)
             }
-            // We will also delete the main list and/or search lists
-            listDao.deleteMainAndSearch()
+            // We delete the same played list if any (is main played list)
+            if (playedList.isMainPlaylist) {
+                listDao.deleteMainPlayedList()
+            }
+            // We will also delete the search lists if any
+            listDao.deleteSearchAndSharedPlayedList()
 
             // Hide all played list
             listDao.cacheAll()
@@ -333,9 +349,9 @@ internal class RoomPlayerLocalDataSourceImpl(
 
     override suspend fun continuePlayedList(playedListId: Uuid) {
         appDatabase.useWriterConnection {
-            listDao.deleteMainAndSearch()
+            listDao.deleteSearchAndSharedPlayedList()
             listDao.cacheAll()
-            listDao.setStateOfId(
+            listDao.setStateOfList(
                 state = PlayedListState.Playing,
                 playedListId = playedListId,
             )

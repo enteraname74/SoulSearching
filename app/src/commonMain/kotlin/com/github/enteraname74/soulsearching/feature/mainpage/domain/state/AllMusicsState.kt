@@ -1,6 +1,7 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.domain.state
 
 import androidx.paging.PagingData
+import com.github.enteraname74.soulsearching.domain.model.CachedPlayedListUiSpec
 import com.github.enteraname74.soulsearching.domain.model.MonthMusicsPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.flowOf
 data class AllMusicsState(
     val musics: Flow<PagingData<Music>> = flowOf(),
     var monthMusicPreviews: List<MonthMusicsPreview> = listOf(),
+    val cachedPlayedListUiSpec: CachedPlayedListUiSpec? = null,
     val sortUiSpec: SortUiSpec<SortType.Music> = SortUiSpec(
         options = SortType.Music.ALL,
         setSortType = { },

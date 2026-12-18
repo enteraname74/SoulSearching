@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -39,7 +38,6 @@ import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerV
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun MainPageRoute(
     mainPageViewModel: MainPageViewModel = koinViewModel(),
@@ -80,7 +78,6 @@ fun MainPageRoute(
     }
 }
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 @Suppress("Deprecation")
 fun MainPageScreenView(

@@ -1,7 +1,6 @@
 package com.github.enteraname74.soulsearching.feature.musiclistdetail
 
 //noinspection UsingMaterialAndMaterial3Libraries
-import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -29,7 +28,6 @@ import com.github.enteraname74.soulsearching.theme.PlaylistDetailCover
 import com.github.enteraname74.soulsearching.theme.orDefault
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterialApi::class)
 @Suppress("Deprecation")
 @Composable
 fun MusicListDetailDataScreen(

@@ -20,7 +20,6 @@ class TabManager(
     private var _currentPage: MutableStateFlow<ElementEnum?> = MutableStateFlow(null)
     val currentPage: Flow<ElementEnum?> = _currentPage
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     val tabs: Flow<List<ElementEnum>> = viewSettingsManager.visibleElements.map {
         it.toElementEnums()
     }

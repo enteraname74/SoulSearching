@@ -119,6 +119,9 @@ object UiConstants {
         val bodyLarge: TextStyle = TextStyle(
             fontSize = 17.sp,
         )
+        val bodyMedium: TextStyle = TextStyle(
+            fontSize = 16.sp,
+        )
         val body: TextStyle = TextStyle(
             fontSize = 15.sp,
         )

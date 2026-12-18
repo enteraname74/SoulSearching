@@ -13,6 +13,7 @@ import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopU
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 import com.github.enteraname74.soulsearching.domain.model.AlbumPreview
 import com.github.enteraname74.soulsearching.domain.model.ArtistPreview
+import com.github.enteraname74.soulsearching.domain.model.CachedPlayedListUiSpec
 import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
@@ -22,6 +23,7 @@ import com.github.enteraname74.soulsearching.domain.model.QuickAccessible
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.model.SoulPlatform
 import com.github.enteraname74.soulsearching.domain.model.SoulResult
+import com.github.enteraname74.soulsearching.domain.model.player.PlayedListToContinue
 import com.github.enteraname74.soulsearching.domain.repository.CloudCompatibilityRepository
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
 import com.github.enteraname74.soulsearching.domain.usecase.CheckAndDeleteMusicsIfNotExistUseCase
@@ -161,27 +163,22 @@ class MainPageViewModel(
             initialValue = true,
         )
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val _musics: Flow<PagingData<Music>> = commonMusicUseCase
         .getAllPaged()
         .cachedIn(viewModelScope)
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val _artists = commonArtistUseCase
         .getAllPaged()
         .cachedIn(viewModelScope)
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val _albums = commonAlbumUseCase
         .getAllPaged()
         .cachedIn(viewModelScope)
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val _playlists = commonPlaylistUseCase
         .getAllPaged()
         .cachedIn(viewModelScope)
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val _collections = commonCollectionUseCase
         .getAllPaged()
         .cachedIn(viewModelScope)
@@ -203,7 +200,8 @@ class MainPageViewModel(
     val allMusicsState: StateFlow<AllMusicsState> = combine(
         musicSortingInformation,
         commonMusicUseCase.getAllMonthMusics(),
-    ) { sortingInformation, allMonthMusics ->
+        playbackManager.getCachedMainPlayedList().map { it?.toUiSpec() },
+    ) { sortingInformation, allMonthMusics, cachedPlayedListUiSpec ->
         AllMusicsState(
             musics = _musics,
             sortUiSpec = SortUiSpec(
@@ -216,6 +214,7 @@ class MainPageViewModel(
                 sortDirection = sortingInformation.direction
             ),
             monthMusicPreviews = allMonthMusics,
+            cachedPlayedListUiSpec = cachedPlayedListUiSpec,
         )
     }.stateIn(
         scope = viewModelScope.plus(workDispatcher.dispatcher),
@@ -617,6 +616,31 @@ class MainPageViewModel(
         _navigationState.value = state
         multiSelectionManager.clearMultiSelection()
     }
+
+    private fun continuePlayedList(playedListId: Uuid) {
+        viewModelScope.launch {
+            playbackManager.continuePlayedList(playedListId)
+            playerViewManager.animateToInitialPosition()
+        }
+    }
+
+    private fun deletePlayedList(playedListId: Uuid) {
+        viewModelScope.launch {
+            playbackManager.deletePlayedList(playedListId)
+        }
+    }
+
+    private fun PlayedListToContinue.toUiSpec(): CachedPlayedListUiSpec =
+        CachedPlayedListUiSpec(
+            playedListId = playedListId,
+            currentMusic = currentMusic,
+            onContinue = {
+                continuePlayedList(playedListId)
+            },
+            onDismiss = {
+                deletePlayedList(playedListId)
+            }
+        )
 
     fun toSettings() {
         navigateAndClearSelection(

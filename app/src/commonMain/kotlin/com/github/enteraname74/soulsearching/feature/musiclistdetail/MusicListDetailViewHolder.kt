@@ -147,7 +147,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getAlbumDuration(detailId.albumId),
             searchResult,
             settingsRepository.observeSettings().map { it.album.shouldShowTrackPositionInAlbumView },
-            playbackManager.getCachedPlaylist(detailId.albumId.toString()),
+            playbackManager.getCachedPlaylist(detailId.albumId.toString()).map { it?.toUiSpec() },
         ) { albumPreview, duration, searchMusics, showTrackPosition, cachedPlaylist ->
             when {
                 albumPreview == null -> MusicListDetailState.Error(
@@ -155,7 +155,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.album_detail_title.toTextSpec(),
                     title = albumPreview.name.toTextSpec(),
                     subTitle = albumPreview.artist.toTextSpec(),
@@ -207,7 +207,7 @@ class MusicListDetailViewHolder(
             commonArtistUseCase.getArtistPreview(artistId = detailId.artistId),
             commonMusicUseCase.getArtistDuration(detailId.artistId),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.artistId.toString()),
+            playbackManager.getCachedPlaylist(detailId.artistId.toString()).map { it?.toUiSpec() },
         ) { albums, artistPreview, duration, searchMusics, cachedPlaylist ->
             when {
                 artistPreview == null -> MusicListDetailState.Error(
@@ -215,7 +215,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.artist_detail_title.toTextSpec(),
                     title = artistPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(artistPreview.totalMusics),
@@ -264,7 +264,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getPlaylistDuration(detailId.playlistId),
             commonPlaylistUseCase.getPlaylistPreview(detailId.playlistId),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.playlistId.toString()),
+            playbackManager.getCachedPlaylist(detailId.playlistId.toString()).map { it?.toUiSpec() },
         ) { duration, playlistPreview, searchMusics, cachedPlaylist ->
             when {
                 playlistPreview == null -> MusicListDetailState.Error(
@@ -272,7 +272,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.playlist_detail_title.toTextSpec(),
                     title = playlistPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(playlistPreview.totalMusics),
@@ -313,7 +313,7 @@ class MusicListDetailViewHolder(
             commonCollectionUseCase.getCollectionPreview(detailId.collectionId),
             commonCollectionUseCase.getElements(detailId.collectionId),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.collectionId.toString()),
+            playbackManager.getCachedPlaylist(detailId.collectionId.toString()).map { it?.toUiSpec() },
         ) { duration, collectionPreview, elements, searchMusics, cachedPlaylist ->
             when {
                 collectionPreview == null -> MusicListDetailState.Error(
@@ -321,7 +321,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.collection_detail_title.toTextSpec(),
                     title = collectionPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(collectionPreview.totalMusics),
@@ -389,7 +389,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getMonthMusicPreview(month = detailId.month),
             commonMusicUseCase.getMonthMusicsDuration(detailId.month),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.month),
+            playbackManager.getCachedPlaylist(detailId.month).map { it?.toUiSpec() },
         ) { monthMusicPreview, duration, searchMusics, cachedPlaylist ->
             when {
                 monthMusicPreview == null -> MusicListDetailState.Error(
@@ -397,7 +397,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.month_detail_title.toTextSpec(),
                     title = monthMusicPreview.month.toTextSpec(),
                     subTitle = SoulTexts.musics(monthMusicPreview.totalMusics),
@@ -429,7 +429,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getMusicFolderPreview(folder = detailId.folder),
             commonMusicUseCase.getFolderMusicsDuration(detailId.folder),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.folder),
+            playbackManager.getCachedPlaylist(detailId.folder).map { it?.toUiSpec() },
         ) { musicFolderPreview, duration, searchMusics, cachedPlaylist ->
             when {
                 musicFolderPreview == null -> MusicListDetailState.Error(
@@ -437,7 +437,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.folder_detail_title.toTextSpec(),
                     title = musicFolderPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(musicFolderPreview.totalMusics),

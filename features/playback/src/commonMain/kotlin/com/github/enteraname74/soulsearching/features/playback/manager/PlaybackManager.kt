@@ -123,7 +123,6 @@ class PlaybackManager(
             } ?: flowOf(false)
         }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     val currentSong: StateFlow<Music?> =
         playerRepository.getCurrentMusic().map {
             it?.music
@@ -579,6 +578,9 @@ class PlaybackManager(
 
     fun getCachedPlaylist(playlistId: String): Flow<PlayedListToContinue?> =
         playerRepository.getCachedPlayedList(playlistId)
+
+    fun getCachedMainPlayedList(): Flow<PlayedListToContinue?> =
+        playerRepository.getCachedMainPlayedList()
 
     suspend fun continuePlayedList(playedListId: Uuid): SoulResult<Unit> = SoulResult.runCatching {
         playerRepository.continuePlayedList(playedListId)
