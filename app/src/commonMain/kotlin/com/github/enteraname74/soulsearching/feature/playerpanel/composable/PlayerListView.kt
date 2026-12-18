@@ -106,14 +106,9 @@ fun PlayerListView(
         playerListState.firstVisibleItemIndex
     }
 
-    var currentSavedSongIndex: Int? by rememberSaveable {
-        mutableStateOf(null)
-    }
-
     /*
     Checks if we can scroll to the next song in the list when it changes.
     The conditions are:
-    - current visually focused song is the previously played song
     - current played song is the song just after the current visually focused song
      */
     LaunchedEffect(currentMusicIndex) {
@@ -135,7 +130,12 @@ fun PlayerListView(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(UiConstants.Spacing.small),
+                .padding(
+                    top = UiConstants.Spacing.small,
+                    start = UiConstants.Spacing.medium,
+                    end = UiConstants.Spacing.small,
+                    bottom = UiConstants.Spacing.small,
+                ),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(UiConstants.Spacing.small),
         ) {
@@ -218,14 +218,12 @@ fun PlayerListView(
 
                 ReorderableItem(
                     state = reorderableLazyListState,
-                    key = elt.musicId
+                    key = elt.musicId,
                 ) { isDragging ->
                     val elevation by animateDpAsState(if (isDragging) 4.dp else 0.dp)
 
                     Surface(shadowElevation = elevation) {
                         Swipeable(
-                            modifier = Modifier
-                                .animateItem(),
                             contentColor = contentColor,
                             containerColor = containerColor,
                             onSwiped = onSwiped?.let { { it(elt) } },
