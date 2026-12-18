@@ -31,6 +31,7 @@ import com.github.enteraname74.soulsearching.domain.usecase.player.RemoveMusicsF
 import com.github.enteraname74.soulsearching.domain.usecase.player.SyncPlayedListInformationUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.player.SyncPlayedListMusicsUseCase
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
+import com.github.enteraname74.soulsearching.domain.util.safeBlock
 import com.github.enteraname74.soulsearching.features.playback.environment.SoulSearchingPlaybackEnvironment
 import com.github.enteraname74.soulsearching.features.playback.model.UpdateData
 import com.github.enteraname74.soulsearching.features.playback.notification.SoulSearchingNotification
@@ -444,7 +445,7 @@ class PlaybackManager(
                             .mapNotNull { it?.music?.remoteId }
                             .distinctUntilChanged()
                             .collectLatest { currentMusicRemoteId ->
-                                runCatching {
+                                safeBlock {
                                     playerRepository.updateCurrentRemoteMusic(currentMusicRemoteId)
                                 }
                             }

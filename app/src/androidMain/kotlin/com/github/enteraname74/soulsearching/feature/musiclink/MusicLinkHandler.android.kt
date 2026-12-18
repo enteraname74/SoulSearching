@@ -14,6 +14,7 @@ import com.github.enteraname74.soulsearching.domain.usecase.folder.CommonFolderU
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
 import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
+import com.github.enteraname74.soulsearching.domain.util.safeBlock
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
 import com.github.enteraname74.soulsearching.features.musicmanager.ext.toMusic
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
@@ -28,7 +29,7 @@ actual class MusicLinkHandler(
     private val playerViewManager: PlayerViewManager,
 ) {
     actual suspend fun handleLink(link: String) {
-        runCatching {
+        safeBlock {
             loadingManager.withLoading {
                 val builtMusic: Music = getCursor(link.toUri())?.use { cursor ->
                     if (cursor.moveToFirst()) {

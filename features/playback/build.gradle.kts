@@ -9,7 +9,7 @@ kotlin {
     android.namespace = "com.github.enteraname74.soulsearching.features.playback"
     android.androidResources.enable = true
     sourceSets {
-        desktopMain.dependencies {
+        jvmMain.dependencies {
             implementation(libs.dbus)
             implementation(libs.dbus.transport.native.unixsocket)
             implementation(libs.coroutines.core.swing)

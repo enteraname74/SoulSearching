@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import io.github.jwharm.flatpakgradlegenerator.FlatpakGradleGeneratorTask
 
 plugins {
@@ -13,42 +12,44 @@ kotlin {
     android {
         compileSdk {
             version = release(37) {
-                minorApiLevel = 0
+                minorApiLevel = 2
             }
         }
         minSdk = 26
         compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
     }
 
-    jvm("desktop")
+    jvm()
     js {
         browser()
     }
-    @OptIn(ExperimentalWasmDsl::class)
+
     wasmJs {
         browser()
     }
 
     sourceSets {
-        val commonMain by getting
-        val androidMain by getting
-        val desktopMain by getting
-        val jsMain by getting
-        val wasmJsMain by getting
+        val commonMain = getByName("commonMain")
+        val androidMain = getByName("androidMain")
+        val jvmMain = getByName("jvmMain")
+        val jsMain = getByName("jsMain")
+        val wasmJsMain = getByName("wasmJsMain")
 
-        val nonAndroidMain by creating {
+        // Code shared by Android and desktop (JVM APIs), not by web.
+        val jvmCommonMain = create("jvmCommonMain") {
             dependsOn(commonMain)
         }
-        val jvmMain by creating {
+        // Code shared by desktop and web.
+        val nonAndroidMain = create("nonAndroidMain") {
             dependsOn(commonMain)
         }
-        val webMain by creating {
+        val webMain = create("webMain") {
             dependsOn(nonAndroidMain)
         }
 
-        androidMain.dependsOn(jvmMain)
-        desktopMain.dependsOn(jvmMain)
-        desktopMain.dependsOn(nonAndroidMain)
+        androidMain.dependsOn(jvmCommonMain)
+        jvmMain.dependsOn(jvmCommonMain)
+        jvmMain.dependsOn(nonAndroidMain)
         jsMain.dependsOn(webMain)
         wasmJsMain.dependsOn(webMain)
     }
@@ -62,7 +63,7 @@ kotlin {
     }
 }
 
-val flatpakOnlyArch = providers.gradleProperty("flatpakOnlyArch").orElse("host")
+val flatpakOnlyArch: Provider<String> = providers.gradleProperty("flatpakOnlyArch").orElse("host")
 
 tasks.named<FlatpakGradleGeneratorTask>("flatpakGradleGenerator") {
     outputFile.set(
@@ -74,9 +75,9 @@ tasks.named<FlatpakGradleGeneratorTask>("flatpakGradleGenerator") {
     onlyArches.set(flatpakOnlyArch)
     includeConfigurations.set(
         setOf(
-            "desktopCompileClasspath",
-            "desktopRuntimeClasspath",
-            "kspDesktop",
+            "jvmCompileClasspath",
+            "jvmRuntimeClasspath",
+            "kspJvm",
         )
     )
 

@@ -2,8 +2,9 @@ package com.github.enteraname74.soulsearching.coreui.textfield
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -23,18 +24,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SoulDropdownTextField(
     values: List<String>,
-    value: String,
-    onValueChange: (String) -> Unit,
+    state: TextFieldState,
     labelName: SoulTextSpec?,
     error: SoulTextSpec?,
     isReadOnly: Boolean,
     isInError: Boolean,
     modifier: Modifier = Modifier,
-    colors : SoulTextFieldColors = SoulTextFieldDefaults.secondaryColors(),
+    colors: SoulTextFieldColors = SoulTextFieldDefaults.secondaryColors(),
     style: SoulTextFieldStyle,
     keyboardOptions: KeyboardOptions = KeyboardOptions(
         keyboardType = KeyboardType.Text,
@@ -66,11 +65,11 @@ fun SoulDropdownTextField(
             onExpandedChange = { isExpanded = it }
         ) {
             SoulTextField(
-                value = value,
-                onValueChange = {
-                    isDropdownExpanded = it != value
+                state = state,
+                // Only called for changes made by the user, not programmatic ones.
+                inputTransformation = {
+                    isDropdownExpanded = true
                     focusRequester.requestFocus()
-                    onValueChange(it)
                 },
                 labelName = labelName,
                 isInError = isInError,
@@ -84,12 +83,10 @@ fun SoulDropdownTextField(
                     )
                     .focusRequester(focusRequester),
                 style = style,
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        focusManager.clearFocus()
-                        isExpanded = false
-                    }
-                ),
+                onKeyboardAction = {
+                    focusManager.clearFocus()
+                    isExpanded = false
+                },
                 keyboardOptions = keyboardOptions,
                 leadingIcon = leadingIconSpec?.let {
                     {
@@ -114,7 +111,7 @@ fun SoulDropdownTextField(
                 values.forEach { value ->
                     DropdownMenuItem(
                         text = { SoulText(text = value.toTextSpec()) },
-                        onClick = { onValueChange(value) },
+                        onClick = { state.setTextAndPlaceCursorAtEnd(value) },
                         colors = MenuDefaults.itemColors(
                             textColor = colors.contentColor,
                         )
@@ -143,7 +140,7 @@ class SoulDropdownTextFieldHolderImpl(
         imeAction = ImeAction.Done,
     ),
     onChange: (String) -> Unit = {},
-): SoulTextFieldHolder(
+) : SoulTextFieldHolder(
     initialValue = initialValue,
     isValid = isValid,
     id = id,
@@ -170,10 +167,10 @@ class SoulDropdownTextFieldHolderImpl(
         modifier: Modifier,
         focusManager: FocusManager,
     ) {
+        ObserveUserChanges()
         SoulDropdownTextField(
             modifier = this.modifier.then(modifier),
-            value = value,
-            onValueChange = ::onValueChanged,
+            state = textFieldState,
             labelName = label,
             focusManager = focusManager,
             values = values,

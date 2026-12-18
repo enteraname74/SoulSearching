@@ -21,8 +21,9 @@ import com.github.enteraname74.soulsearching.domain.model.player.SharedPlayedLis
 import com.github.enteraname74.soulsearching.domain.model.player.SharedPlayerMusic
 import com.github.enteraname74.soulsearching.domain.model.player.toPreview
 import com.github.enteraname74.soulsearching.domain.repository.PlayerRepository
-import com.github.enteraname74.soulsearching.domain.repository.SharedPlayedListListener
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
+import com.github.enteraname74.soulsearching.domain.repository.SharedPlayedListListener
+import com.github.enteraname74.soulsearching.domain.util.safeBlock
 import com.github.enteraname74.soulsearching.repository.datasource.DeviceLocalDataSource
 import com.github.enteraname74.soulsearching.repository.datasource.music.MusicLocalDataSource
 import com.github.enteraname74.soulsearching.repository.datasource.player.PlayerLocalDataSource
@@ -32,9 +33,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.uuid.Uuid
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration
+import kotlin.uuid.Uuid
 
 /**
  * Repository of a PlayerMusic.
@@ -378,7 +379,7 @@ class PlayerRepositoryImpl(
             val playedList = playerLocalDataSource.getCurrentPlayedList().firstOrNull() ?: return@withContext
 
             if (playedList.scope == PlayedListScope.SharedHost) {
-                runCatching {
+                safeBlock {
                     val updatedList = playerRemoteDataSource.updateState(
                         deviceId = deviceLocalDataSource.getDeviceId(),
                         listId = playedList.id,
@@ -523,7 +524,7 @@ class PlayerRepositoryImpl(
     }
 
     override suspend fun syncSharedPlayedList() {
-        runCatching {
+        safeBlock {
             withContext(workScope) {
                 val playedList = playerLocalDataSource.getCurrentPlayedList().firstOrNull() ?: return@withContext
                 val userId = userLocalDataSource.observeUser().firstOrNull()?.id ?: return@withContext
