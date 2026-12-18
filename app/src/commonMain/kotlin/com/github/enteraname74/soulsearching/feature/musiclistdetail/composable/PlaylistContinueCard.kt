@@ -39,8 +39,10 @@ fun PlaylistContinueCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = UiConstants.Spacing.large,
-                    vertical = UiConstants.Spacing.medium,
+                    top = UiConstants.Spacing.small,
+                    start = UiConstants.Spacing.large,
+                    end = UiConstants.Spacing.large,
+                    bottom = UiConstants.Spacing.medium,
                 ),
             verticalArrangement = Arrangement.spacedBy(UiConstants.Spacing.mediumPlus),
         ) {
@@ -69,8 +71,10 @@ private fun TopInformation(
                 .weight(1f),
             text = CoreRes.string.continue_played_list_title.toTextSpec(),
             color = SoulSearchingColorTheme.colorScheme.text,
-            style = UiConstants.Typography.bodyTitle,
-            maxLines = 2,
+            style = UiConstants.Typography.bodyLarge.copy(
+                fontWeight = FontWeight.Bold,
+            ),
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         SoulIconButton(
@@ -102,7 +106,7 @@ private fun CurrentMusicInfo(
             SoulText(
                 text = currentMusic.name.toTextSpec(),
                 color = SoulSearchingColorTheme.colorScheme.text,
-                style = UiConstants.Typography.bodyLarge.copy(
+                style = UiConstants.Typography.bodyMedium.copy(
                     fontWeight = FontWeight.Bold,
                 ),
                 maxLines = 1,

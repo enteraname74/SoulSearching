@@ -5,11 +5,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.github.enteraname74.soulsearching.composables.MusicItemComposable
 import com.github.enteraname74.soulsearching.composables.navigation.NavigationPanelUiUtils
@@ -24,6 +26,7 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shuffle_button
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.coreui.utils.isLargeWindow
 import com.github.enteraname74.soulsearching.di.injectElement
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.ViewSettingsManager
@@ -97,7 +100,28 @@ fun AllMusicsComposable(
                 key = ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_KEY,
                 contentType = ALL_MUSICS_CONTINUE_PLAYED_LIST_CARD_CONTENT_TYPE,
             ) {
+                val sizeModifier = if (isLargeWindow()) {
+                    Modifier.width(500.dp)
+                } else {
+                    Modifier
+                }
+
                 PlaylistContinueCard(
+                    modifier = sizeModifier
+                        .padding(
+                            if (NavigationPanelUiUtils.canShowPanel()) {
+                                PaddingValues(
+                                    horizontal = UiConstants.Spacing.huge,
+                                    vertical = UiConstants.Spacing.medium,
+                                )
+                            } else {
+                                PaddingValues(
+                                    start = UiConstants.Spacing.medium,
+                                    end = UiConstants.Spacing.medium,
+                                    bottom = UiConstants.Spacing.medium,
+                                )
+                            },
+                        ),
                     spec = it,
                 )
             }
