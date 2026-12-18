@@ -10,6 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingSettings
@@ -25,52 +27,56 @@ actual fun WriteFilesCheck(
     content: @Composable (onSave: () -> Unit) -> Unit,
 ) {
     val context = LocalContext.current
-    val settings by settingsRepository.observeSettings().collectAsState(
-        initial = SoulSearchingSettings(),
-    )
-    val isMusicFileModificationOn = settings.isMusicFileModificationOn
+    val settingsFlow = remember(settingsRepository) { settingsRepository.observeSettings() }
+    val settings by settingsFlow.collectAsState(initial = SoulSearchingSettings())
+
+    /*
+    The save callback is handed to child composables that may keep an older instance of it,
+    so it must read the latest values when invoked instead of capturing them at composition.
+     */
+    val currentSettings by rememberUpdatedState(settings)
+    val currentOnSave by rememberUpdatedState(onSave)
+    val currentMusicsToSave by rememberUpdatedState(musicsToSave)
+    val currentConditionToAskWriteFiles by rememberUpdatedState(conditionToAskWriteFiles)
+
     val resultWriteFileLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { _ ->
             /*
             We accept the finish action even if the user doesn't want to write the file modification on the device (it will
             just not do it then)
             */
-            onSave()
+            currentOnSave()
         }
 
-    fun acceptWriteFile() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && isMusicFileModificationOn && conditionToAskWriteFiles()) {
+    val acceptWriteFile: () -> Unit = remember(context, resultWriteFileLauncher) {
+        acceptWriteFile@{
+            if (
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                currentSettings.isMusicFileModificationOn &&
+                currentConditionToAskWriteFiles()
+            ) {
+                val uris: List<Uri> = currentMusicsToSave.mapNotNull { music ->
+                    music.localPath?.let { path ->
+                        ContentUris.withAppendedId(
+                            MediaStore.Audio.Media.getContentUri("external"),
+                            AndroidUtils.musicPathToMediaId(context = context, musicPath = path),
+                        )
+                    }
+                }
 
-            val uris = mutableListOf<Uri>()
+                if (uris.isEmpty()) {
+                    currentOnSave()
+                    return@acceptWriteFile
+                }
 
-            musicsToSave.filter { it.localPath != null }.forEach { music ->
-                val mediaId = AndroidUtils.musicPathToMediaId(
-                    context = context,
-                    musicPath = music.localPath!!
-                )
-                uris.add(
-                    ContentUris.withAppendedId(
-                        MediaStore.Audio.Media.getContentUri("external"),
-                        mediaId
-                    )
-                )
+                val intent = MediaStore.createWriteRequest(context.contentResolver, uris)
+                val intentSenderRequest = IntentSenderRequest.Builder(intent.intentSender).build()
+                resultWriteFileLauncher.launch(intentSenderRequest)
+            } else {
+                currentOnSave()
             }
-
-            if (uris.isEmpty()) {
-                onSave()
-                return
-            }
-
-            val intent = MediaStore.createWriteRequest(
-                context.contentResolver,
-                uris
-            )
-            val intentSenderRequest = IntentSenderRequest.Builder(intent.intentSender).build()
-            resultWriteFileLauncher.launch(intentSenderRequest)
-        } else {
-            onSave()
         }
     }
 
-    content(::acceptWriteFile)
+    content(acceptWriteFile)
 }

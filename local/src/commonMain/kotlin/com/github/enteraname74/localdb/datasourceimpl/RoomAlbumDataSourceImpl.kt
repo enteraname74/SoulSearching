@@ -4,8 +4,10 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
-import androidx.room3.withReadTransaction
 import androidx.room3.withWriteTransaction
+import com.github.enteraname74.localdb.AppDatabase
+import com.github.enteraname74.localdb.model.toRoomAlbum
+import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.domain.model.Album
 import com.github.enteraname74.soulsearching.domain.model.AlbumPreview
 import com.github.enteraname74.soulsearching.domain.model.AlbumWithMusics
@@ -13,9 +15,6 @@ import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
 import com.github.enteraname74.soulsearching.domain.util.DateUtils
-import com.github.enteraname74.localdb.AppDatabase
-import com.github.enteraname74.localdb.model.toRoomAlbum
-import com.github.enteraname74.localdb.utils.PagingUtils
 import com.github.enteraname74.soulsearching.repository.datasource.AlbumDataSource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -129,35 +128,39 @@ internal class RoomAlbumDataSourceImpl(
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun getAllPaged(): Flow<PagingData<AlbumPreview>> =
         settingsRepository.observeSettings().flatMapLatest { settings ->
-                val sortDirection = settings.albumSortSetup.direction
-                val sortType = settings.albumSortSetup.type
+            val sortDirection = settings.albumSortSetup.direction
+            val sortType = settings.albumSortSetup.type
 
-                Pager(
-                    config = PagingConfig(
-                        pageSize = PagingUtils.PAGE_SIZE,
-                        enablePlaceholders = false,
-                    ),
-                    pagingSourceFactory = {
-                        when (sortDirection) {
-                            SortDirection.ASC -> {
-                                when (sortType) {
-                                    SortType.NAME -> appDatabase.albumDao.getAllPagedByNameAsc()
-                                    SortType.ADDED_DATE -> appDatabase.albumDao.getAllPagedByDateAsc()
-                                    SortType.NB_PLAYED -> appDatabase.albumDao.getAllPagedByNbPlayedAsc()
-                                }
+            Pager(
+                config = PagingConfig(
+                    pageSize = PagingUtils.PAGE_SIZE,
+                    enablePlaceholders = false,
+                ),
+                pagingSourceFactory = {
+                    when (sortDirection) {
+                        SortDirection.ASC -> {
+                            when (sortType) {
+                                SortType.Generic.AddedDate -> appDatabase.albumDao.getAllPagedByDateAsc()
+                                SortType.Generic.Name -> appDatabase.albumDao.getAllPagedByNameAsc()
+                                SortType.Generic.NbPlayed -> appDatabase.albumDao.getAllPagedByNbPlayedAsc()
+                                SortType.Generic.ModifiedDate -> appDatabase.albumDao.getAllPagedByUserUpdatedAtAsc()
+                                SortType.ArtistName -> appDatabase.albumDao.getAllPagedByArtistNameAsc()
                             }
-                            SortDirection.DESC -> {
-                                when (sortType) {
-                                    SortType.NAME -> appDatabase.albumDao.getAllPagedByNameDesc()
-                                    SortType.ADDED_DATE -> appDatabase.albumDao.getAllPagedByDateDesc()
-                                    SortType.NB_PLAYED -> appDatabase.albumDao.getAllPagedByNbPlayedDesc()
-                                }
+                        }
+                        SortDirection.DESC -> {
+                            when (sortType) {
+                                SortType.Generic.AddedDate -> appDatabase.albumDao.getAllPagedByDateDesc()
+                                SortType.Generic.Name -> appDatabase.albumDao.getAllPagedByNameDesc()
+                                SortType.Generic.NbPlayed -> appDatabase.albumDao.getAllPagedByNbPlayedDesc()
+                                SortType.Generic.ModifiedDate -> appDatabase.albumDao.getAllPagedByUserUpdatedAtDesc()
+                                SortType.ArtistName -> appDatabase.albumDao.getAllPagedByArtistNameDesc()
                             }
                         }
                     }
-                ).flow.map { pagingData ->
-                    pagingData.map { it.toAlbumPreview() }
                 }
+            ).flow.map { pagingData ->
+                pagingData.map { it.toAlbumPreview() }
+            }
         }
 
     override suspend fun getAll(page: Int, pageSize: Int): List<AlbumPreview> {
@@ -172,17 +175,21 @@ internal class RoomAlbumDataSourceImpl(
             when (direction) {
                 SortDirection.ASC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameAsc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateAsc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateAsc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameAsc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedAsc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtAsc(limit = limit, offset = offset)
+                        SortType.ArtistName -> getAllByArtistNameAsc(limit = limit, offset = offset)
                     }
                 }
 
                 SortDirection.DESC -> {
                     when (type) {
-                        SortType.NAME -> getAllByNameDesc(limit = limit, offset = offset)
-                        SortType.ADDED_DATE -> getAllByDateDesc(limit = limit, offset = offset)
-                        SortType.NB_PLAYED -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Generic.AddedDate -> getAllByDateDesc(limit = limit, offset = offset)
+                        SortType.Generic.Name -> getAllByNameDesc(limit = limit, offset = offset)
+                        SortType.Generic.NbPlayed -> getAllByNbPlayedDesc(limit = limit, offset = offset)
+                        SortType.Generic.ModifiedDate -> getAllByUserUpdatedAtDesc(limit = limit, offset = offset)
+                        SortType.ArtistName -> getAllByArtistNameDesc(limit = limit, offset = offset)
                     }
                 }
             }
@@ -240,6 +247,16 @@ internal class RoomAlbumDataSourceImpl(
 
     override suspend fun getAllRemoteToLocalIds(): Map<Uuid, Uuid> =
         appDatabase.albumDao.getAllRemoteToLocalIds().associate { Pair(it.remoteId, it.localId) }
+
+    override fun getTotal(): Flow<Int> =
+        appDatabase.albumDao.getTotal()
+
+    override suspend fun incrementNbPlayed(albumId: Uuid) {
+        appDatabase.albumDao.incrementNbPlayed(
+            albumId = albumId,
+            lastUpdatedMillis = DateUtils.now(),
+        )
+    }
 }
 
 private const val DEFAULT_ANDROID_AUTO_PAGE_SIZE: Int = 50

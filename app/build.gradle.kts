@@ -1,8 +1,4 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.gradle.api.tasks.Exec
-import org.gradle.api.tasks.bundling.Compression
-import org.gradle.api.tasks.bundling.Tar
 
 plugins {
     id("soulsearching.kmp.compose")
@@ -20,20 +16,12 @@ kotlin {
         binaries.executable()
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         binaries.executable()
     }
 
     sourceSets {
-        val jvmMain by getting {
-            dependencies {
-                implementation(libs.jaudiotagger)
-            }
-        }
-
-        desktopMain.dependencies {
-            implementation(compose.desktop.currentOs)
+        jvmMain.dependencies {
             implementation(libs.coroutines.core.swing)
             implementation(libs.vlcj)
         }

@@ -15,6 +15,7 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.domain.ext.gridCoverWithEmpty
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.PlaylistWithMusics
@@ -97,11 +98,7 @@ class PlaylistBottomSheetViewModel(
             playlist.musics.any { it.scope == Scope.User }
         }
         val hasMusics: Boolean = playlists.any { it.musics.isNotEmpty() }
-        val showDelete: Boolean = if (playlists.size == 1) {
-            !playlists.first().playlist.isFavorite
-        } else {
-            true
-        }
+        val showDelete: Boolean = playlists.size != 1 || !playlists.first().playlist.isFavorite
 
         if (isQuickAccessShown) {
             val isInQuickAccess: Boolean = if (playlists.size == 1) {
@@ -160,6 +157,7 @@ class PlaylistBottomSheetViewModel(
                         CoreRes.string.delete_selected_playlists.toTextSpec()
                     },
                     onClick = ::showDeleteDialog,
+                    color = { SoulSearchingColorTheme.colorScheme.danger },
                 )
             )
         }

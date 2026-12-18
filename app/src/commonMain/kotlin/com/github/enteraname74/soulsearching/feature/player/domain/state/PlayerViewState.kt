@@ -25,6 +25,7 @@ sealed interface PlayerViewState {
         val playedListScope: PlayedListScope,
         val sharedListState: SharedListState?,
         val dialog: SoulDialog?,
+        val greyOutPastSongs: Boolean,
     ) : PlayerViewState {
 
         fun getUserTag(
@@ -45,8 +46,8 @@ sealed interface PlayerViewState {
 
             return UserTag(
                 username = correspondingUser.username,
-                contentColor = theme.onSecondary,
-                containerColor = theme.secondary.blend(Color.Black, 0.2f)
+                contentColor = theme.text,
+                containerColor = theme.surface.blend(Color.Black, 0.2f)
             )
         }
     }

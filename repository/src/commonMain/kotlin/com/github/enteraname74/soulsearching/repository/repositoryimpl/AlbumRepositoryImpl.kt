@@ -114,4 +114,11 @@ class AlbumRepositoryImpl(
 
     override suspend fun getAlbumsOfArtistName(artistName: String): List<AlbumWithMusics> =
         albumDataSource.getAlbumsOfArtistName(artistName)
+
+    override fun getTotal(): Flow<Int> =
+        albumDataSource.getTotal()
+
+    override suspend fun incrementNbPlayed(albumId: Uuid) {
+        albumDataSource.incrementNbPlayed(albumId)
+    }
 }

@@ -7,5 +7,10 @@ import kotlin.uuid.Uuid
 data class AddToPlaylistBottomSheetState(
     val dialogState: SoulDialog? = null,
     val selectedPlaylistIds: Set<Uuid> = emptySet(),
-    val playlistsWithMusics: List<PlaylistWithMusics> = emptyList(),
-)
+    val playlistsHolder: List<PlaylistHolder> = emptyList(),
+) {
+    data class PlaylistHolder(
+        val playlistWithMusics: PlaylistWithMusics,
+        val musicAlreadyAdded: Boolean,
+    )
+}

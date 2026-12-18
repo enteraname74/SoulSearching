@@ -71,7 +71,7 @@ interface MusicDao {
     fun getFromIds(ids: List<Uuid>): Flow<List<RoomCompleteMusic>>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     fun getAll(): Flow<List<RoomCompleteMusic>>
 
     @Transaction
@@ -79,7 +79,7 @@ interface MusicDao {
     suspend fun getAllLocalMusic(): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND isInQuickAccess = 1 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND isInQuickAccess = 1 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     fun getAllFromQuickAccess(): Flow<List<RoomCompleteMusic>>
 
     @Query(
@@ -91,27 +91,27 @@ interface MusicDao {
     suspend fun getAllIdsFromUnselectedFolders(): List<Uuid>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     fun getAllPagedByNameAsc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC")
     suspend fun getAllByNameAsc(): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name ASC LIMIT :limit OFFSET :offset")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE ASC LIMIT :limit OFFSET :offset")
     suspend fun getAllByNameAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name DESC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE DESC")
     fun getAllPagedByNameDesc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name DESC")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE DESC")
     suspend fun getAllByNameDesc(): List<RoomCompleteMusic>
 
     @Transaction
-    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name DESC LIMIT :limit OFFSET :offset")
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY name COLLATE NOCASE DESC LIMIT :limit OFFSET :offset")
     suspend fun getAllByNameDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
@@ -119,24 +119,48 @@ interface MusicDao {
     fun getAllPagedByDateAsc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt ASC")
+    fun getAllPagedByUserUpdatedAtAsc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate ASC")
     suspend fun getAllByDateAsc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt ASC")
+    suspend fun getAllByUserUpdatedAtAsc(): List<RoomCompleteMusic>
 
     @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate ASC LIMIT :limit OFFSET :offset")
     suspend fun getAllByDateAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt ASC LIMIT :limit OFFSET :offset")
+    suspend fun getAllByUserUpdatedAtAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate DESC")
     fun getAllPagedByDateDesc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt DESC")
+    fun getAllPagedByUserUpdatedAtDesc(): PagingSource<Int, RoomCompleteMusic>
 
     @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate DESC")
     suspend fun getAllByDateDesc(): List<RoomCompleteMusic>
 
     @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt DESC")
+    suspend fun getAllByUserUpdatedAtDesc(): List<RoomCompleteMusic>
+
+    @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY addedDate DESC LIMIT :limit OFFSET :offset")
     suspend fun getAllByDateDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY userUpdatedAt DESC LIMIT :limit OFFSET :offset")
+    suspend fun getAllByUserUpdatedAtDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
 
     @Transaction
     @Query("SELECT * FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList' ORDER BY nbPlayed ASC")
@@ -165,6 +189,148 @@ interface MusicDao {
     @Transaction
     @Query(
         """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE ASC, RoomAlbum.albumId ASC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByAlbumNameAsc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE ASC, RoomAlbum.albumId ASC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    suspend fun getAllByAlbumNameAsc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE ASC, RoomAlbum.albumId ASC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByAlbumNameAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByArtistNameAsc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    suspend fun getAllByArtistNameAsc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE ASC, RoomMusic.name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameAsc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE DESC, RoomAlbum.albumId DESC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    fun getAllPagedByAlbumNameDesc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE DESC, RoomAlbum.albumId DESC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+        """
+    )
+    suspend fun getAllByAlbumNameDesc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomAlbum.albumName COLLATE NOCASE DESC, RoomAlbum.albumId DESC, RoomMusic.albumPosition ASC, RoomMusic.name COLLATE NOCASE ASC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByAlbumNameDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE DESC, RoomMusic.name COLLATE NOCASE DESC
+        """
+    )
+    fun getAllPagedByArtistNameDesc(): PagingSource<Int, RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE DESC, RoomMusic.name COLLATE NOCASE DESC
+        """
+    )
+    suspend fun getAllByArtistNameDesc(): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+            SELECT RoomMusic.* FROM RoomMusic
+            INNER JOIN RoomAlbum ON RoomAlbum.albumId = RoomMusic.albumId
+            INNER JOIN RoomArtist ON RoomArtist.artistId = RoomAlbum.artistId
+            WHERE RoomMusic.isHidden = 0 AND RoomMusic.scope != 'SharedPlayedList'
+            ORDER BY RoomArtist.artistName COLLATE NOCASE DESC, RoomMusic.name COLLATE NOCASE DESC
+            LIMIT :limit OFFSET :offset
+        """
+    )
+    suspend fun getAllByArtistNameDesc(limit: Int, offset: Int): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
             SELECT * FROM RoomMusic 
             WHERE isHidden = 0 
             AND albumId = :albumId
@@ -172,7 +338,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
         """
     )
     fun getAllPagedOfAlbum(albumId: Uuid): PagingSource<Int, RoomCompleteMusic>
@@ -184,7 +350,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND folder = :folder
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfFolder(folder: String): PagingSource<Int, RoomCompleteMusic>
@@ -196,7 +362,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList'
             AND strftime('%m/%Y', addedDate / 1000, 'unixepoch') = :month
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfMonth(month: String): PagingSource<Int, RoomCompleteMusic>
@@ -210,7 +376,7 @@ interface MusicDao {
             AND musicPlaylist.playlistId = :playlistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfPlaylist(playlistId: Uuid): PagingSource<Int, RoomCompleteMusic>
@@ -224,7 +390,7 @@ interface MusicDao {
             AND musicArtist.artistId = :artistId
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun getAllPagedByNameAscOfArtist(artistId: Uuid): PagingSource<Int, RoomCompleteMusic>
@@ -252,7 +418,7 @@ interface MusicDao {
                     AND musicArtist.musicId = music.musicId
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     fun getAllPagedOfCollection(
@@ -282,7 +448,7 @@ interface MusicDao {
                     AND musicArtist.musicId = music.musicId
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     suspend fun getAllFromCollection(
@@ -312,7 +478,40 @@ interface MusicDao {
                     AND musicArtist.musicId = music.musicId
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
+        LIMIT :limit OFFSET :offset
+    """
+    )
+    suspend fun getAllFromCollection(
+        collectionId: Uuid,
+        limit: Int,
+        offset: Int,
+    ): List<RoomCompleteMusic>
+
+    @Transaction
+    @Query(
+        """
+        SELECT music.*
+        FROM RoomMusic AS music
+        WHERE music.isHidden = 0
+          AND music.scope != 'SharedPlayedList'
+          AND (
+              EXISTS (
+                  SELECT 1
+                  FROM RoomCollectionAlbum AS collectionAlbum
+                  WHERE collectionAlbum.collectionId = :collectionId
+                    AND collectionAlbum.albumId = music.albumId
+              )
+              OR EXISTS (
+                  SELECT 1
+                  FROM RoomCollectionArtist AS collectionArtist
+                  INNER JOIN RoomMusicArtist AS musicArtist
+                      ON musicArtist.artistId = collectionArtist.artistId
+                  WHERE collectionArtist.collectionId = :collectionId
+                    AND musicArtist.musicId = music.musicId
+              )
+          )
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     fun observeAllFromCollection(
@@ -333,7 +532,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
         """
     )
     suspend fun getAllMusicFromAlbum(albumId: Uuid): List<RoomCompleteMusic>
@@ -348,7 +547,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
             LIMIT :limit OFFSET :offset
         """
     )
@@ -387,7 +586,7 @@ interface MusicDao {
             ORDER BY 
             CASE WHEN albumPosition IS NULL THEN 1 ELSE 0 END, 
             albumPosition,
-            name
+            name COLLATE NOCASE
         """
     )
     fun searchFromAlbum(
@@ -414,7 +613,7 @@ interface MusicDao {
             AND musicArtist.artistId = :artistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList' 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromArtist(artistId: Uuid): List<RoomCompleteMusic>
@@ -428,7 +627,7 @@ interface MusicDao {
             AND musicArtist.artistId = :artistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList' 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -466,7 +665,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             )
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun searchFromArtist(
@@ -495,7 +694,7 @@ interface MusicDao {
             AND musicPlaylist.playlistId = :playlistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromPlaylist(playlistId: Uuid): List<RoomCompleteMusic>
@@ -509,7 +708,7 @@ interface MusicDao {
             AND musicPlaylist.playlistId = :playlistId 
             AND music.isHidden = 0 
             AND scope != 'SharedPlayedList'
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -547,7 +746,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     fun searchFromPlaylist(
@@ -642,7 +841,7 @@ interface MusicDao {
                     AND artist.artistName LIKE '%' || :search || '%' COLLATE NOCASE
               )
           )
-        ORDER BY music.name ASC
+        ORDER BY music.name COLLATE NOCASE ASC
     """
     )
     fun availableSongsForPlaylist(
@@ -695,7 +894,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList' 
             AND strftime('%m/%Y', addedDate / 1000, 'unixepoch') = :month
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromMonth(month: String): List<RoomCompleteMusic>
@@ -726,7 +925,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY music.name ASC
+            ORDER BY music.name COLLATE NOCASE ASC
         """
     )
     fun searchFromMonth(
@@ -751,7 +950,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList' 
             AND folder = :folder
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
         """
     )
     suspend fun getAllMusicFromFolder(folder: String): List<RoomCompleteMusic>
@@ -763,7 +962,7 @@ interface MusicDao {
             WHERE isHidden = 0 
             AND scope != 'SharedPlayedList' 
             AND folder = :folder
-            ORDER BY name ASC
+            ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit OFFSET :offset
         """
     )
@@ -799,7 +998,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY music.name ASC
+            ORDER BY music.name COLLATE NOCASE ASC
         """
     )
     fun searchFromFolder(
@@ -832,7 +1031,7 @@ interface MusicDao {
                     COLLATE NOCASE
                 )
             ) 
-            ORDER BY music.name ASC
+            ORDER BY music.name COLLATE NOCASE ASC
         """
     )
     fun searchAll(
@@ -867,7 +1066,7 @@ interface MusicDao {
             SELECT * FROM RoomMusic 
             WHERE nbPlayed >= 1 AND isHidden = 0 
             AND scope != 'SharedPlayedList' 
-            ORDER BY nbPlayed DESC 
+            ORDER BY nbPlayed DESC, musicId 
         """
     )
     fun getMostPlayed(): PagingSource<Int, RoomCompleteMusic>
@@ -1012,4 +1211,20 @@ interface MusicDao {
 
     @Query("SELECT musicId, remoteId FROM RoomMusic WHERE remoteId IS NOT NULL")
     suspend fun getAllRemoteToLocalIds(): List<MusicIdToRemoteId>
+
+    @Query("SELECT COUNT(*) FROM RoomMusic WHERE isHidden = 0 AND scope != 'SharedPlayedList'")
+    fun getTotal(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM RoomMusicFolderPreview")
+    fun getTotalMusicFolders(): Flow<Int>
+
+    @Query(
+        """
+        UPDATE RoomMusic
+        SET nbPlayed = nbPlayed + 1,
+            lastUpdateMillis = :lastUpdatedMillis
+        WHERE musicId = :musicId
+        """
+    )
+    suspend fun incrementNbPlayed(musicId: Uuid, lastUpdatedMillis: Long)
 }

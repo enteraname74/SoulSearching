@@ -19,6 +19,8 @@ interface PlayerRepository {
     fun getCurrentMode(): Flow<PlayerMode?>
     fun getCurrentPlayedList(): Flow<PlayerPlayedList?>
     fun getCachedPlayedList(playlistId: String): Flow<PlayedListToContinue?>
+
+    fun getCachedMainPlayedList(): Flow<PlayedListToContinue?>
     fun getCurrentPosition(): Flow<Int?>
     fun getCurrentProgress(): Flow<Int>
     fun getCurrentScope(): Flow<PlayedListScope?>

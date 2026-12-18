@@ -9,10 +9,8 @@ description = "Remote data access"
 kotlin {
     android.namespace = "com.github.enteraname74.soulsearching.remote"
     sourceSets {
-        val jvmMain by getting {
-            dependencies {
-                implementation(libs.ktor.client.cio)
-            }
+        getByName("jvmCommonMain").dependencies {
+            implementation(libs.ktor.client.cio)
         }
 
         commonMain.dependencies {

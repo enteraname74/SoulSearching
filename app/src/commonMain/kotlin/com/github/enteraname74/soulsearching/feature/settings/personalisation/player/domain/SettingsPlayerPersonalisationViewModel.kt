@@ -17,6 +17,7 @@ import kotlin.math.max
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.domain.model.settings.PlayerViewLaunchInitialPosition
 
 class SettingsPlayerPersonalisationViewModel(
     private val settingsRepository: SettingsRepository,
@@ -27,6 +28,8 @@ class SettingsPlayerPersonalisationViewModel(
             isRewindEnabled = settings.isRewindEnabled,
             isMinimisedSongProgressionShown = settings.isMinimisedSongProgressionShown,
             playerVolume = settings.playerVolume,
+            launchInitialPosition = settings.launchInitialPosition,
+            greyOutPastSongs = settings.greyOutPastSongs,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -36,6 +39,8 @@ class SettingsPlayerPersonalisationViewModel(
             isRewindEnabled = true,
             isMinimisedSongProgressionShown = true,
             playerVolume = 1f,
+            launchInitialPosition = PlayerViewLaunchInitialPosition.Expanded,
+            greyOutPastSongs = false,
         )
     )
 
@@ -77,6 +82,18 @@ class SettingsPlayerPersonalisationViewModel(
 
     fun setVolumePlayer(newVolume: Float) {
         viewModelScope.launch { settingsRepository.setPlayerVolume(newVolume) }
+    }
+
+    fun toggleGreyOutPastSongs() {
+        viewModelScope.launch {
+            settingsRepository.setGreyOutPastSongs(!state.value.greyOutPastSongs)
+        }
+    }
+
+    fun setLaunchInitialPosition(playerViewLaunchInitialPosition: PlayerViewLaunchInitialPosition) {
+        viewModelScope.launch {
+            settingsRepository.setLaunchInitialPosition(playerViewLaunchInitialPosition)
+        }
     }
 
     companion object {

@@ -1,7 +1,6 @@
 package com.github.enteraname74.soulsearching.domain.usecase.musicplaylist
 
 import com.github.enteraname74.soulsearching.domain.model.MusicPlaylist
-import com.github.enteraname74.soulsearching.domain.model.SoulResult
 import com.github.enteraname74.soulsearching.domain.repository.MusicPlaylistRepository
 import kotlin.uuid.Uuid
 
@@ -16,6 +15,10 @@ class CommonMusicPlaylistUseCase(
 
     suspend fun upsertAll(musicPlaylists: List<MusicPlaylist>, keepUpdatedAt: Boolean = false) {
         musicPlaylistRepository.upsertAll(musicPlaylists, keepUpdatedAt)
+    }
+
+    suspend fun setAll(musicId: Uuid, musicPlaylists: List<MusicPlaylist>) {
+        musicPlaylistRepository.setAll(musicId, musicPlaylists)
     }
 
     suspend fun delete(

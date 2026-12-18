@@ -1,7 +1,7 @@
 package com.github.enteraname74.soulsearching.domain.model
 
 import kotlinx.serialization.Serializable
-import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
 @Serializable
@@ -11,7 +11,9 @@ data class CloudArtist(
     val coverPath: String?,
     val nbPlayed: Int = 0,
     val isInQuickAccess: Boolean,
+    val addedDateMillis: Long,
     val lastUpdateAtMillis: Long,
+    val userUpdatedAtMillis: Long,
 ) {
     fun toNewArtist(
         scope: Scope,
@@ -21,10 +23,11 @@ data class CloudArtist(
             artistName = name,
             remoteId = id,
             cover = coverPath?.let { Cover.Url(it, null) },
-            addedDate = Clock.System.now(),
+            addedDate = Instant.fromEpochMilliseconds(addedDateMillis),
             nbPlayed = nbPlayed,
             isInQuickAccess = isInQuickAccess,
             lastUpdatedMillis = lastUpdateAtMillis,
             scope = scope,
+            userUpdatedAt = Instant.fromEpochMilliseconds(userUpdatedAtMillis),
         )
 }

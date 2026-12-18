@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
@@ -23,6 +24,8 @@ import com.github.enteraname74.soulsearching.feature.mainpage.presentation.MainP
 import com.github.enteraname74.soulsearching.feature.multipleartistschoice.MultipleArtistsChoiceDestination
 import com.github.enteraname74.soulsearching.feature.multipleartistschoice.MultipleArtistsChoiceNavScope
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.MusicListDetailDestination
+import com.github.enteraname74.soulsearching.feature.search.all.SearchAllDestination
+import com.github.enteraname74.soulsearching.feature.search.musics.SearchMusicsDestination
 import com.github.enteraname74.soulsearching.feature.settings.SettingsNavigationHandler
 import com.github.enteraname74.soulsearching.theme.ColorThemeManager
 
@@ -33,15 +36,22 @@ fun MainAppNavigationHandler(
     loadingManager: LoadingManager = injectElement(),
     colorThemeManager: ColorThemeManager = injectElement(),
 ) {
-    val entryProvider = buildEntryProvider(navigator = navigator)
+    val entryProvider = buildEntryProvider(
+        navigator = navigator,
+    )
     val isLoading: Boolean by loadingManager.state.collectAsStateWithLifecycle()
     val bottomSheetStrategy = remember { BottomSheetSceneStrategy<NavKey>() }
+    val hostLifecycleOwner = LocalLifecycleOwner.current
+    val overlaySceneStrategy = remember(hostLifecycleOwner) { OverlaySceneStrategy<NavKey>(hostLifecycleOwner) }
 
     NavDisplay(
         modifier = Modifier
             .fillMaxSize(),
         backStack = backStack,
-        sceneStrategies = listOf(bottomSheetStrategy),
+        sceneStrategies = listOf(
+            bottomSheetStrategy,
+            overlaySceneStrategy,
+        ),
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
@@ -107,6 +117,16 @@ private fun buildEntryProvider(
     )
 
     AddToPlaylistDestination.register(
+        entryProviderScope = this,
+        navigator = navigator,
+    )
+
+    SearchAllDestination.register(
+        entryProviderScope = this,
+        navigator = navigator,
+    )
+
+    SearchMusicsDestination.register(
         entryProviderScope = this,
         navigator = navigator,
     )

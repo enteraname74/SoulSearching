@@ -16,10 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.annotation.ExperimentalCoilApi
+import com.github.enteraname74.soulsearching.domain.usecase.CheckAndDeleteMusicsIfNotExistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.cloud.CloudBackgroundSyncJob
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
-import com.github.enteraname74.soulsearching.feature.mainpage.domain.viewmodel.MainPageViewModel
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -28,17 +27,15 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : AppCompatActivity() {
-    // Main page view models
-    private val mainPageViewModel: MainPageViewModel by viewModel()
     private val applicationViewModel: ApplicationViewModel by viewModel()
     private val playbackManager: PlaybackManager by inject()
     private val workDispatcher: WorkDispatcher by inject()
+    private val checkAndDeleteMusicsIfNotExistUseCase: CheckAndDeleteMusicsIfNotExistUseCase by inject()
 
     private val workScope = CoroutineScope(workDispatcher.dispatcher)
 
     private val cloudBackgroundSyncJob: CloudBackgroundSyncJob by inject()
 
-    @OptIn(ExperimentalCoilApi::class)
     @SuppressLint("CoroutineCreationDuringComposition", "UnspecifiedRegisterReceiverFlag")
     override
     fun onCreate(savedInstanceState: Bundle?) {
@@ -118,7 +115,10 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         try {
-            mainPageViewModel.checkAndDeleteMusicIfNotExist()
+            val checkAndDeleteMusics = checkAndDeleteMusicsIfNotExistUseCase
+            workScope.launch {
+                checkAndDeleteMusics()
+            }
         } catch (_: RuntimeException) {
 
         }

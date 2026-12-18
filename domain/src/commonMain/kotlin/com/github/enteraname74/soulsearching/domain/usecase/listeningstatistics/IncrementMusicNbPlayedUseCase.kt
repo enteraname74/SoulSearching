@@ -13,9 +13,7 @@ class IncrementMusicNbPlayedUseCase(
 ) {
     suspend operator fun invoke(musicId: Uuid) {
         val music = musicRepository.getFromId(musicId).firstOrNull() ?: return
-        musicRepository.upsert(
-            music.copy(nbPlayed = music.nbPlayed + 1),
-        )
+        musicRepository.incrementNbPlayed(musicId)
 
         val existingStatistics = listeningStatisticsRepository.getMusicStatistics(
             musicId = musicId,

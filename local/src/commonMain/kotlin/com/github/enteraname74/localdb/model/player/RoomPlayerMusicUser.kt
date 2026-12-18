@@ -2,6 +2,7 @@ package com.github.enteraname74.localdb.model.player
 
 import androidx.room3.Entity
 import androidx.room3.ForeignKey
+import androidx.room3.Index
 import com.github.enteraname74.soulsearching.domain.model.player.PlayerMusicUser
 import com.github.enteraname74.localdb.model.RoomMusic
 import kotlin.uuid.Uuid
@@ -23,7 +24,8 @@ import kotlin.uuid.Uuid
             childColumns = ["musicId"],
             onDelete = ForeignKey.CASCADE,
         )
-    ]
+    ],
+    indices = [Index("musicId")],
 )
 data class RoomPlayerMusicUser(
     val playedListId: Uuid,

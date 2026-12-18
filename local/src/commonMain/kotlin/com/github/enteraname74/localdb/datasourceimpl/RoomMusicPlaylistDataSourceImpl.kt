@@ -1,11 +1,11 @@
 package com.github.enteraname74.localdb.datasourceimpl
 
 import androidx.room3.withWriteTransaction
-import com.github.enteraname74.soulsearching.domain.model.MusicPlaylist
-import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.localdb.AppDatabase
 import com.github.enteraname74.localdb.model.toMusicPlaylist
 import com.github.enteraname74.localdb.model.toRoomMusicPlaylist
+import com.github.enteraname74.soulsearching.domain.model.MusicPlaylist
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.repository.datasource.MusicPlaylistDataSource
 import kotlin.uuid.Uuid
 
@@ -38,6 +38,19 @@ internal class RoomMusicPlaylistDataSourceImpl(
                     updatedAt = DateUtils.now(),
                 )
             }
+        }
+    }
+
+    override suspend fun setAll(musicId: Uuid, musicPlaylists: List<MusicPlaylist>) {
+        appDatabase.withWriteTransaction {
+            appDatabase.musicPlaylistDao.deleteMusicFromAllPlaylists(musicId)
+            appDatabase.musicPlaylistDao.upsertAll(
+                musicPlaylists = musicPlaylists.map { it.toRoomMusicPlaylist() }
+            )
+            appDatabase.playlistDao.updateLastUpdatedAtField(
+                playlistIds = musicPlaylists.map { it.playlistId },
+                updatedAt = DateUtils.now(),
+            )
         }
     }
 

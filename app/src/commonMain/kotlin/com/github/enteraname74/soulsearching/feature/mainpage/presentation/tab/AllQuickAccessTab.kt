@@ -1,15 +1,17 @@
 package com.github.enteraname74.soulsearching.feature.mainpage.presentation.tab
 
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import com.github.enteraname74.soulsearching.composables.BigPreviewComposable
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_quick_access
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.empty_quick_access_explanations
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.quick_access
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.di.injectElement
 import com.github.enteraname74.soulsearching.domain.model.AlbumPreview
 import com.github.enteraname74.soulsearching.domain.model.ArtistPreview
@@ -17,7 +19,7 @@ import com.github.enteraname74.soulsearching.domain.model.CollectionPreview
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.PlaylistPreview
 import com.github.enteraname74.soulsearching.domain.model.QuickAccessible
-import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
+import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.ElementEnum
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.model.PagerScreen
 import com.github.enteraname74.soulsearching.feature.mainpage.domain.state.AllQuickAccessState
@@ -27,7 +29,6 @@ import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerV
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalFoundationApi::class)
 fun allQuickAccessTab(
     mainPageViewModel: MainPageViewModel,
     onClick: (quickAccessible: QuickAccessible) -> Unit,
@@ -37,10 +38,10 @@ fun allQuickAccessTab(
     screen = {
         val quickAccessState: AllQuickAccessState by mainPageViewModel.allQuickAccessState.collectAsState()
 
-        MainPageList(
+        MainPageList<QuickAccessible, SortType>(
             list = quickAccessState.allQuickAccess,
             title = CoreRes.string.quick_access.toTextSpec(),
-            isUsingSort = false,
+            sortUiSpec = null,
             key = null,
             contentType = { ALL_QUICK_ACCESS_CONTENT_TYPE },
             emptyTitle = CoreRes.string.empty_quick_access.toTextSpec(),
@@ -121,7 +122,7 @@ private fun QuickAccessible.ToPreview(
                             playlistId = null,
                             isForcingNewPlaylist = true
                         )
-                        playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                        playerViewManager.animateToInitialPosition()
                     }
                 },
                 onLongClick = { onLongClick(this) }

@@ -6,6 +6,8 @@ data class SettingsCloudSignUpState(
     val nameField: SoulTextFieldHolder,
     val passwordField: SoulTextFieldHolder,
     val codeField: SoulTextFieldHolder,
+    val signUp: () -> Unit,
+    val navigateBack: () -> Unit,
 ) {
     fun isValid(): Boolean =
         nameField.isValid() && passwordField.isValid() && codeField.isValid()

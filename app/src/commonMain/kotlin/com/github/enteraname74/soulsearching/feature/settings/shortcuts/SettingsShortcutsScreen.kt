@@ -1,6 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.settings.shortcuts
 
-import org.jetbrains.compose.resources.stringArrayResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,31 +12,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import com.github.enteraname74.soulsearching.coreui.UiConstants
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shortcut_player_category
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shortcuts_title
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import org.jetbrains.compose.resources.stringArrayResource
 
 @Composable
 fun SettingsShortcutsScreen(
     state: SettingsShortcutsState,
-    actions: SettingsShortcutsActions,
 ) {
     SettingPage(
         title = CoreRes.string.shortcuts_title.toTextSpec(),
-        navigateBack = actions::navigateBack,
+        navigateBack = state.navigateBack,
     ) {
         stickyHeader {
             SoulText(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(SoulSearchingColorTheme.colorScheme.primary)
+                    .background(SoulSearchingColorTheme.colorScheme.background)
                     .padding(all = UiConstants.Spacing.large),
                 text = CoreRes.string.shortcut_player_category.toTextSpec(),
                 style = UiConstants.Typography.bodyTitle,
-                color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                color = SoulSearchingColorTheme.colorScheme.text,
             )
         }
         items(
@@ -59,8 +59,8 @@ private fun ShortcutView(shortcut: SettingsShortcutsState.Shortcut) {
         commands.forEachIndexed { index, command ->
             Card(
                 colors = CardDefaults.cardColors(
-                    containerColor = SoulSearchingColorTheme.colorScheme.secondary,
-                    contentColor = SoulSearchingColorTheme.colorScheme.onSecondary,
+                    containerColor = SoulSearchingColorTheme.colorScheme.surface,
+                    contentColor = SoulSearchingColorTheme.colorScheme.text,
                 )
             ) {
                 SoulText(
@@ -68,7 +68,7 @@ private fun ShortcutView(shortcut: SettingsShortcutsState.Shortcut) {
                         .padding(UiConstants.Spacing.large),
                     text = command.toTextSpec(),
                     style = UiConstants.Typography.body,
-                    color = SoulSearchingColorTheme.colorScheme.onSecondary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                 )
             }
 
@@ -78,7 +78,7 @@ private fun ShortcutView(shortcut: SettingsShortcutsState.Shortcut) {
                         .padding(UiConstants.Spacing.large),
                     text = "+".toTextSpec(),
                     style = UiConstants.Typography.body,
-                    color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                 )
             }
         }
@@ -89,7 +89,7 @@ private fun ShortcutView(shortcut: SettingsShortcutsState.Shortcut) {
             style = UiConstants.Typography.body.copy(
                 fontWeight = FontWeight.Bold,
             ),
-            color = SoulSearchingColorTheme.colorScheme.onPrimary,
+            color = SoulSearchingColorTheme.colorScheme.text,
         )
     }
 }

@@ -1,6 +1,12 @@
 package com.github.enteraname74.soulsearching.coreui.textfield
 
-import androidx.compose.runtime.*
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
@@ -14,8 +20,22 @@ abstract class SoulTextFieldHolder(
     private val onChange: (newValue: String) -> Unit,
     private val isValid: (value: String) -> Boolean = { true },
 ) {
-    var value: String by mutableStateOf(initialValue)
-        protected set
+    /**
+     * Holds the text (and selection) of the field.
+     */
+    val textFieldState: TextFieldState = TextFieldState(initialText = initialValue)
+
+    /**
+     * Current text of the field. Backed by [textFieldState], so reading it is observable.
+     */
+    val value: String
+        get() = textFieldState.text.toString()
+
+    /**
+     * Last value that was either notified through [onValueChanged] or set with [updateValue].
+     * Used to only notify user changes.
+     */
+    private var lastKnownValue: String = initialValue
 
     val label: SoulTextSpec?
         @Composable
@@ -33,13 +53,36 @@ abstract class SoulTextFieldHolder(
 
     fun isValid(): Boolean = isValid(value)
 
+    /**
+     * Set the value programmatically. Does not trigger [onValueChanged].
+     */
     fun updateValue(newValue: String) {
-        value = newValue
+        lastKnownValue = newValue
+        textFieldState.setTextAndPlaceCursorAtEnd(newValue)
     }
 
+    /**
+     * Called when the user changes the value of the field.
+     */
     open fun onValueChanged(newValue: String) {
-        value = newValue
         onChange(newValue)
+    }
+
+    /**
+     * Calls [onValueChanged] when the text of [textFieldState] is changed by the user.
+     * Must be called by the [TextField] implementations.
+     */
+    @Composable
+    protected fun ObserveUserChanges() {
+        LaunchedEffect(textFieldState) {
+            snapshotFlow { textFieldState.text.toString() }
+                .collect { newValue ->
+                    if (newValue != lastKnownValue) {
+                        lastKnownValue = newValue
+                        onValueChanged(newValue)
+                    }
+                }
+        }
     }
 
     @Composable

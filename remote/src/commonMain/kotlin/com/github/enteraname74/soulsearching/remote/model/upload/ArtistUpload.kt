@@ -8,6 +8,8 @@ data class ArtistUpload(
     val name: String,
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
 )
 
 fun Artist.toArtistUpload(): ArtistUpload =
@@ -15,4 +17,6 @@ fun Artist.toArtistUpload(): ArtistUpload =
         name = artistName,
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
+        addedDateMillis = addedDate.toEpochMilliseconds(),
+        userUpdatedAtMillis = userUpdatedAt.toEpochMilliseconds(),
     )

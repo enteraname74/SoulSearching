@@ -12,12 +12,9 @@ class IncrementArtistNbPlayedUseCase(
     private val listeningStatisticsRepository: ListeningStatisticsRepository,
 ) {
     suspend operator fun invoke(artistId: Uuid) {
-        val artist = artistRepository.getFromId(artistId).firstOrNull() ?: return
         val artistPreview = artistRepository.getArtistPreview(artistId).firstOrNull() ?: return
 
-        artistRepository.upsert(
-            artist.copy(nbPlayed = artist.nbPlayed + 1),
-        )
+        artistRepository.incrementNbPlayed(artistId)
 
         val existingStatistics = listeningStatisticsRepository.getArtistStatistics(
             artistId = artistId,

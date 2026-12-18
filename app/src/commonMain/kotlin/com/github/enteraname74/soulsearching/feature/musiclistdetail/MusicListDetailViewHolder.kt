@@ -5,8 +5,28 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.github.enteraname74.soulsearching.domain.model.Music
+import com.github.enteraname74.soulsearching.composables.MusicItemLeadingSpec
+import com.github.enteraname74.soulsearching.composables.bottomsheets.album.AlbumBottomSheetDestination
+import com.github.enteraname74.soulsearching.composables.bottomsheets.artist.ArtistBottomSheetDestination
+import com.github.enteraname74.soulsearching.composables.bottomsheets.music.main.MusicBottomSheetDestination
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.album_detail_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.album_does_not_exists
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.artist_detail_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.artist_does_not_exists
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collection_detail_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collection_does_not_exists
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.folder_detail_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.folder_does_not_exists
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.month_detail_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.month_playlist_does_not_exists
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlist_detail_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlist_does_not_exists
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.domain.model.CachedPlayedListUiSpec
 import com.github.enteraname74.soulsearching.domain.model.CollectionElementPreview
+import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
 import com.github.enteraname74.soulsearching.domain.model.player.PlayedListToContinue
 import com.github.enteraname74.soulsearching.domain.repository.SettingsRepository
@@ -19,12 +39,6 @@ import com.github.enteraname74.soulsearching.domain.usecase.listeningstatistics.
 import com.github.enteraname74.soulsearching.domain.usecase.listeningstatistics.IncrementPlaylistNbPlayedUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.playlist.CommonPlaylistUseCase
-import com.github.enteraname74.soulsearching.composables.MusicItemLeadingSpec
-import com.github.enteraname74.soulsearching.composables.bottomsheets.music.main.MusicBottomSheetDestination
-import com.github.enteraname74.soulsearching.composables.bottomsheets.album.AlbumBottomSheetDestination
-import com.github.enteraname74.soulsearching.composables.bottomsheets.artist.ArtistBottomSheetDestination
-import com.github.enteraname74.soulsearching.domain.model.CachedPlayedListUiSpec
-import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.feature.addtoplaylist.AddToPlaylistDestination
 import com.github.enteraname74.soulsearching.feature.editableelement.modifyalbum.presentation.ModifyAlbumDestination
 import com.github.enteraname74.soulsearching.feature.editableelement.modifyartist.presentation.ModifyArtistDestination
@@ -34,11 +48,11 @@ import com.github.enteraname74.soulsearching.feature.multiselection.MultiSelecti
 import com.github.enteraname74.soulsearching.feature.multiselection.SelectionMode
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
-import com.github.enteraname74.soulsearching.feature.search.PlaylistSearchViewManager
+import com.github.enteraname74.soulsearching.feature.search.musics.SearchMusicsDestination
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import com.github.enteraname74.soulsearching.theme.ColorThemeManager
 import com.github.enteraname74.soulsearching.theme.PlaylistDetailCover
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -53,21 +67,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.album_detail_title
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.album_does_not_exists
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.artist_detail_title
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.artist_does_not_exists
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collection_detail_title
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.collection_does_not_exists
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.folder_detail_title
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.folder_does_not_exists
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.month_detail_title
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.month_playlist_does_not_exists
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlist_detail_title
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.playlist_does_not_exists
 
 class MusicListDetailViewHolder(
     private val commonAlbumUseCase: CommonAlbumUseCase,
@@ -78,7 +77,6 @@ class MusicListDetailViewHolder(
     private val playbackManager: PlaybackManager,
     private val playerViewManager: PlayerViewManager,
     private val multiSelectionManager: MultiSelectionManager,
-    val playlistSearchViewManager: PlaylistSearchViewManager,
     private val settingsRepository: SettingsRepository,
     private val detailId: MusicListDetailId,
     private val colorThemeManager: ColorThemeManager,
@@ -86,7 +84,7 @@ class MusicListDetailViewHolder(
     private val incrementPlaylistNbPlayedUseCase: IncrementPlaylistNbPlayedUseCase,
     private val incrementArtistNbPlayedUseCase: IncrementArtistNbPlayedUseCase,
     private val incrementCollectionNbPlayedUseCase: IncrementCollectionNbPlayedUseCase,
-) : SoulViewModelHolderV2<MusicListDetailNavScope, MusicListDetailState>() {
+) : SoulViewModelHolder<MusicListDetailNavScope, MusicListDetailState>() {
     val multiSelectionState: StateFlow<MultiSelectionState> = multiSelectionManager.state
         .stateIn(
             scope = viewModelScope,
@@ -138,7 +136,6 @@ class MusicListDetailViewHolder(
         MusicListDetailScreen(
             state = state,
             multiSelectionStateFlow = multiSelectionState,
-            playlistSearchViewManager = playlistSearchViewManager,
         )
     }
 
@@ -150,7 +147,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getAlbumDuration(detailId.albumId),
             searchResult,
             settingsRepository.observeSettings().map { it.album.shouldShowTrackPositionInAlbumView },
-            playbackManager.getCachedPlaylist(detailId.albumId.toString()),
+            playbackManager.getCachedPlaylist(detailId.albumId.toString()).map { it?.toUiSpec() },
         ) { albumPreview, duration, searchMusics, showTrackPosition, cachedPlaylist ->
             when {
                 albumPreview == null -> MusicListDetailState.Error(
@@ -158,7 +155,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.album_detail_title.toTextSpec(),
                     title = albumPreview.name.toTextSpec(),
                     subTitle = albumPreview.artist.toTextSpec(),
@@ -187,7 +184,7 @@ class MusicListDetailViewHolder(
                     },
                     onCloseSelection = ::onCloseSelection,
                     onLongClickOnMusic = ::onLongClickOnMusic,
-                    onSearch = ::onSearch,
+                    openSearch = ::openSearch,
                     showMusicBottomSheet = ::showMusicBottomSheet,
                     onPlay = ::onPlay,
                     onShuffle = ::onShuffle,
@@ -210,7 +207,7 @@ class MusicListDetailViewHolder(
             commonArtistUseCase.getArtistPreview(artistId = detailId.artistId),
             commonMusicUseCase.getArtistDuration(detailId.artistId),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.artistId.toString()),
+            playbackManager.getCachedPlaylist(detailId.artistId.toString()).map { it?.toUiSpec() },
         ) { albums, artistPreview, duration, searchMusics, cachedPlaylist ->
             when {
                 artistPreview == null -> MusicListDetailState.Error(
@@ -218,7 +215,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.artist_detail_title.toTextSpec(),
                     title = artistPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(artistPreview.totalMusics),
@@ -245,7 +242,7 @@ class MusicListDetailViewHolder(
                     onSubtitleClicked = null,
                     onCloseSelection = ::onCloseSelection,
                     onLongClickOnMusic = ::onLongClickOnMusic,
-                    onSearch = ::onSearch,
+                    openSearch = ::openSearch,
                     showMusicBottomSheet = ::showMusicBottomSheet,
                     onPlay = ::onPlay,
                     onShuffle = ::onShuffle,
@@ -267,7 +264,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getPlaylistDuration(detailId.playlistId),
             commonPlaylistUseCase.getPlaylistPreview(detailId.playlistId),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.playlistId.toString()),
+            playbackManager.getCachedPlaylist(detailId.playlistId.toString()).map { it?.toUiSpec() },
         ) { duration, playlistPreview, searchMusics, cachedPlaylist ->
             when {
                 playlistPreview == null -> MusicListDetailState.Error(
@@ -275,7 +272,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.playlist_detail_title.toTextSpec(),
                     title = playlistPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(playlistPreview.totalMusics),
@@ -289,7 +286,7 @@ class MusicListDetailViewHolder(
                     onSubtitleClicked = null,
                     onCloseSelection = ::onCloseSelection,
                     onLongClickOnMusic = ::onLongClickOnMusic,
-                    onSearch = ::onSearch,
+                    openSearch = ::openSearch,
                     showMusicBottomSheet = ::showMusicBottomSheet,
                     onPlay = ::onPlay,
                     onShuffle = ::onShuffle,
@@ -316,7 +313,7 @@ class MusicListDetailViewHolder(
             commonCollectionUseCase.getCollectionPreview(detailId.collectionId),
             commonCollectionUseCase.getElements(detailId.collectionId),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.collectionId.toString()),
+            playbackManager.getCachedPlaylist(detailId.collectionId.toString()).map { it?.toUiSpec() },
         ) { duration, collectionPreview, elements, searchMusics, cachedPlaylist ->
             when {
                 collectionPreview == null -> MusicListDetailState.Error(
@@ -324,7 +321,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.collection_detail_title.toTextSpec(),
                     title = collectionPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(collectionPreview.totalMusics),
@@ -370,7 +367,7 @@ class MusicListDetailViewHolder(
                     onSubtitleClicked = null,
                     onCloseSelection = ::onCloseSelection,
                     onLongClickOnMusic = ::onLongClickOnMusic,
-                    onSearch = ::onSearch,
+                    openSearch = ::openSearch,
                     showMusicBottomSheet = ::showMusicBottomSheet,
                     onPlay = ::onPlay,
                     onShuffle = ::onShuffle,
@@ -392,7 +389,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getMonthMusicPreview(month = detailId.month),
             commonMusicUseCase.getMonthMusicsDuration(detailId.month),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.month),
+            playbackManager.getCachedPlaylist(detailId.month).map { it?.toUiSpec() },
         ) { monthMusicPreview, duration, searchMusics, cachedPlaylist ->
             when {
                 monthMusicPreview == null -> MusicListDetailState.Error(
@@ -400,7 +397,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.month_detail_title.toTextSpec(),
                     title = monthMusicPreview.month.toTextSpec(),
                     subTitle = SoulTexts.musics(monthMusicPreview.totalMusics),
@@ -414,7 +411,7 @@ class MusicListDetailViewHolder(
                     onSubtitleClicked = null,
                     onCloseSelection = ::onCloseSelection,
                     onLongClickOnMusic = ::onLongClickOnMusic,
-                    onSearch = ::onSearch,
+                    openSearch = ::openSearch,
                     showMusicBottomSheet = ::showMusicBottomSheet,
                     onPlay = ::onPlay,
                     onShuffle = ::onShuffle,
@@ -432,7 +429,7 @@ class MusicListDetailViewHolder(
             commonMusicUseCase.getMusicFolderPreview(folder = detailId.folder),
             commonMusicUseCase.getFolderMusicsDuration(detailId.folder),
             searchResult,
-            playbackManager.getCachedPlaylist(detailId.folder),
+            playbackManager.getCachedPlaylist(detailId.folder).map { it?.toUiSpec() },
         ) { musicFolderPreview, duration, searchMusics, cachedPlaylist ->
             when {
                 musicFolderPreview == null -> MusicListDetailState.Error(
@@ -440,7 +437,7 @@ class MusicListDetailViewHolder(
                     navigateBack = { navigate { navigateBack() } },
                 )
                 else -> MusicListDetailState.Data(
-                    cachedPlayedListUiSpec = cachedPlaylist?.toUiSpec(),
+                    cachedPlayedListUiSpec = cachedPlaylist,
                     type = CoreRes.string.folder_detail_title.toTextSpec(),
                     title = musicFolderPreview.name.toTextSpec(),
                     subTitle = SoulTexts.musics(musicFolderPreview.totalMusics),
@@ -454,7 +451,7 @@ class MusicListDetailViewHolder(
                     onSubtitleClicked = null,
                     onCloseSelection = ::onCloseSelection,
                     onLongClickOnMusic = ::onLongClickOnMusic,
-                    onSearch = ::onSearch,
+                    openSearch = ::openSearch,
                     showMusicBottomSheet = ::showMusicBottomSheet,
                     onPlay = ::onPlay,
                     onShuffle = ::onShuffle,
@@ -480,8 +477,14 @@ class MusicListDetailViewHolder(
         }
     }
 
-    private fun onSearch(search: String) {
-        _searchQuery.value = search
+    private fun openSearch() {
+        navigate {
+            toDestination(
+                SearchMusicsDestination(
+                    musicListDetailId = detailId,
+                )
+            )
+        }
     }
 
     private fun onLongClickOnMusic(musicId: Uuid) {
@@ -494,7 +497,7 @@ class MusicListDetailViewHolder(
     private fun continuePlayedList(playedListId: Uuid) {
         viewModelScope.launch {
             playbackManager.continuePlayedList(playedListId)
-            playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+            playerViewManager.animateToInitialPosition()
         }
     }
 
@@ -515,7 +518,7 @@ class MusicListDetailViewHolder(
                     playlistId = detailId.id,
                     isMain = false,
                 )
-                playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                playerViewManager.animateToInitialPosition()
             }
         }
     }
@@ -532,7 +535,7 @@ class MusicListDetailViewHolder(
                     playlistId = detailId.id,
                     isMainPlaylist = false
                 )
-                playerViewManager.animateTo(BottomSheetStates.EXPANDED)
+                playerViewManager.animateToInitialPosition()
             }
         }
     }

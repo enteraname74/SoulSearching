@@ -8,7 +8,6 @@ import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -52,27 +51,27 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.github.enteraname74.soulsearching.domain.model.lyrics.MusicLyrics
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulButtonColors
 import com.github.enteraname74.soulsearching.coreui.button.SoulIconButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.activate_remote_lyrics_fetch_title
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_lyrics_filled
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_sync_alt
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.no_lyrics_found
 import com.github.enteraname74.soulsearching.coreui.ext.toDp
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
 import com.github.enteraname74.soulsearching.coreui.screen.SoulTemplateComposable
 import com.github.enteraname74.soulsearching.coreui.screen.TemplateScreenButtonSpec
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.utils.getNavigationBarPadding
 import com.github.enteraname74.soulsearching.domain.model.lyrics.LyricsFetchState
+import com.github.enteraname74.soulsearching.domain.model.lyrics.MusicLyrics
 import com.github.enteraname74.soulsearching.feature.playerpanel.ext.description
 import kotlinx.coroutines.launch
 import kotlin.math.max
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.activate_remote_lyrics_fetch_title
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.no_lyrics_found
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 
 @Composable
 fun MusicLyricsView(
@@ -285,7 +284,6 @@ private suspend fun LazyListState.animateToHighlightedLine(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SyncedLyricsView(
     contentColor: Color,
@@ -492,7 +490,6 @@ private fun SyncedLyricsView(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PlainLyricsView(
     contentColor: Color,

@@ -9,7 +9,7 @@ WORKDIR /project
 COPY . .
 
 RUN chmod +x gradlew
-RUN ./gradlew :app:wasmJsBrowserDistribution --no-daemon
+RUN ulimit -s unlimited && ./gradlew :app:wasmJsBrowserDistribution --no-daemon
 
 
 FROM nginx:1.29-alpine

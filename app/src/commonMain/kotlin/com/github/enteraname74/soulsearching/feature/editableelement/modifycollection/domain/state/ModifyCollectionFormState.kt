@@ -22,7 +22,7 @@ sealed interface ModifyCollectionFormState {
             )
         )
 
-        fun getCollectionName(): String = textFields.first().value
+        fun getCollectionName(): String = textFields.first().value.trim()
 
         fun isFormValid(): Boolean = textFields.all { it.isValid() }
 

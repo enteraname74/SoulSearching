@@ -7,6 +7,9 @@ enum class SortDirection(val value: Int) {
     ASC(0),
     DESC(1);
 
+    fun toggle(): SortDirection =
+        if (this == ASC) DESC else ASC
+
     companion object {
         val DEFAULT = ASC
 

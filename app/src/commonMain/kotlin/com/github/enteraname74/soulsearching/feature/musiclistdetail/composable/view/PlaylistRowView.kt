@@ -20,14 +20,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.zIndex
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.github.enteraname74.soulsearching.domain.model.Cover
-import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.composables.MusicItemComposable
 import com.github.enteraname74.soulsearching.composables.image.SoulImage
 import com.github.enteraname74.soulsearching.coreui.UiConstants
@@ -40,10 +39,11 @@ import com.github.enteraname74.soulsearching.coreui.ext.toPx
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBar
+import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarAction
 import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarDefaults
-import com.github.enteraname74.soulsearching.coreui.topbar.TopBarActionSpec
-import com.github.enteraname74.soulsearching.coreui.topbar.TopBarNavigationAction
 import com.github.enteraname74.soulsearching.di.injectElement
+import com.github.enteraname74.soulsearching.domain.model.Cover
+import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.MusicListDetailState
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.DurationIndication
@@ -52,7 +52,6 @@ import com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.composable.PlaylistPanel
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.ext.Content
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
-import org.jetbrains.compose.resources.DrawableResource
 import kotlin.time.Duration
 import kotlin.uuid.Uuid
 
@@ -76,11 +75,11 @@ fun PlaylistRowView(
                 .onGloballyPositioned { layoutCoordinates ->
                     topBarHeight = layoutCoordinates.size.height
                 },
-            leftAction = TopBarNavigationAction(onClick = data.navigateBack),
-            rightAction = object : TopBarActionSpec {
-                override val icon: DrawableResource = CoreRes.drawable.ic_search
-                override val onClick: () -> Unit = openSearchView
-            },
+            leftAction = SoulTopBarAction.navigation(onClick = data.navigateBack),
+            rightAction = SoulTopBarAction.icon(
+                icon = CoreRes.drawable.ic_search,
+                onClick = openSearchView,
+            ),
             colors = SoulTopBarDefaults.primary(
                 containerColor = Color.Transparent,
             )
@@ -207,7 +206,7 @@ private fun BlurredBackground(
         val height: Dp = this.maxHeight
 
         SoulImage(
-            roundedPercent = 0,
+            shape = RectangleShape,
             cover = cover,
             size = max(width, height),
             modifier = Modifier
@@ -220,8 +219,8 @@ private fun BlurredBackground(
                 .background(
                     brush = Brush.horizontalGradient(
                         colors = listOf(
-                            SoulSearchingColorTheme.colorScheme.primary.copy(0.2f),
-                            SoulSearchingColorTheme.colorScheme.primary,
+                            SoulSearchingColorTheme.colorScheme.background.copy(0.2f),
+                            SoulSearchingColorTheme.colorScheme.background,
                         ),
                         startX = 0f,
                         endX = width.toPx(),

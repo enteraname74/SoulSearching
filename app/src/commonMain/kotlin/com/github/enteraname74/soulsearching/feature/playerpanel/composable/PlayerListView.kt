@@ -6,10 +6,12 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FixedThreshold
@@ -28,6 +29,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,22 +45,27 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.github.enteraname74.soulsearching.domain.model.Music
-import com.github.enteraname74.soulsearching.domain.model.Scope
-import com.github.enteraname74.soulsearching.domain.model.player.PlayedListScope
-import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.composables.MusicItemComposable
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulButton
 import com.github.enteraname74.soulsearching.coreui.button.SoulButtonColors
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.current_song
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_delete_filled
 import com.github.enteraname74.soulsearching.coreui.ext.blend
 import com.github.enteraname74.soulsearching.coreui.ext.toDp
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
 import com.github.enteraname74.soulsearching.coreui.list.LazyColumnCompat
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTextSpec
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.utils.getNavigationBarPadding
 import com.github.enteraname74.soulsearching.di.injectElement
+import com.github.enteraname74.soulsearching.domain.model.Music
+import com.github.enteraname74.soulsearching.domain.model.Scope
+import com.github.enteraname74.soulsearching.domain.model.player.PlayedListScope
+import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.feature.multiselection.composable.SoulSelectedIconColors
 import com.github.enteraname74.soulsearching.feature.multiselection.state.MultiSelectionState
 import com.github.enteraname74.soulsearching.feature.player.domain.state.UserTag
@@ -71,9 +78,6 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.current_song
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 
 @Composable
 fun PlayerListView(
@@ -89,6 +93,7 @@ fun PlayerListView(
     buttonColors: SoulButtonColors,
     multiSelectionState: MultiSelectionState,
     selectedIconColors: SoulSelectedIconColors,
+    greyOutPastSongs: Boolean,
     playedListScope: PlayedListScope,
     getUserTag: (musicId: Uuid) -> UserTag?,
     workDispatcher: WorkDispatcher = injectElement(),
@@ -97,36 +102,73 @@ fun PlayerListView(
     val coroutineScope = rememberCoroutineScope()
     val playerListState = rememberLazyListState()
 
+    val currentFocusedMusicIndex by derivedStateOf {
+        playerListState.firstVisibleItemIndex
+    }
+
+    /*
+    Checks if we can scroll to the next song in the list when it changes.
+    The conditions are:
+    - current played song is the song just after the current visually focused song
+     */
+    LaunchedEffect(currentMusicIndex) {
+        if (isNextInQueue(
+                currentIndex = currentMusicIndex,
+                previousIndex = currentFocusedMusicIndex,
+                queueSize = playedList.size,
+            )
+        ) {
+            playerListState.animateScrollToItem(currentMusicIndex)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .navigationBarsPadding()
     ) {
-        Box(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(UiConstants.Spacing.small),
-            contentAlignment = Alignment.CenterEnd,
+                .padding(
+                    top = UiConstants.Spacing.small,
+                    start = UiConstants.Spacing.medium,
+                    end = UiConstants.Spacing.small,
+                    bottom = UiConstants.Spacing.small,
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(UiConstants.Spacing.small),
         ) {
-            SoulButton(
-                colors = buttonColors,
-                onClick = {
-                    coroutineScope.launch {
-                        if (currentMusicIndex != -1) {
-                            playerListState.animateScrollToItem(
-                                currentMusicIndex
-                            )
+            SoulText(
+                text = SoulTextSpec.Raw("${currentMusicIndex + 1}/${playedList.size}"),
+                color = contentColor,
+                style = UiConstants.Typography.body,
+            )
+            Box(
+                modifier = Modifier
+                    .weight(1f),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                SoulButton(
+                    colors = buttonColors,
+                    onClick = {
+                        coroutineScope.launch {
+                            if (currentMusicIndex != -1) {
+                                playerListState.animateScrollToItem(
+                                    currentMusicIndex
+                                )
+                            }
                         }
                     }
+                ) {
+                    SoulText(
+                        text = CoreRes.string.current_song.toTextSpec(),
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1,
+                        color = buttonColors.contentColor,
+                        fontSize = 12.sp
+                    )
                 }
-            ) {
-                SoulText(
-                    text = CoreRes.string.current_song.toTextSpec(),
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1,
-                    color = buttonColors.contentColor,
-                    fontSize = 12.sp
-                )
             }
         }
 
@@ -167,20 +209,21 @@ fun PlayerListView(
             )
         ) {
             items(
-                items = uiList,
-                key = { it.musicId },
+                count = uiList.size,
+                key = { uiList[it].musicId },
                 contentType = { PLAYER_LIST_CONTENT_TYPE }
-            ) { elt ->
+            ) { index ->
+                val elt = uiList[index]
+                val isBelowPlayedSong = index < currentMusicIndex
+
                 ReorderableItem(
                     state = reorderableLazyListState,
-                    key = elt.musicId
+                    key = elt.musicId,
                 ) { isDragging ->
                     val elevation by animateDpAsState(if (isDragging) 4.dp else 0.dp)
 
                     Surface(shadowElevation = elevation) {
                         Swipeable(
-                            modifier = Modifier
-                                .animateItem(),
                             contentColor = contentColor,
                             containerColor = containerColor,
                             onSwiped = onSwiped?.let { { it(elt) } },
@@ -215,7 +258,8 @@ fun PlayerListView(
                                 isSelected = multiSelectionState.selectedIds.contains(elt.musicId.toString()),
                                 isSelectionModeOn = multiSelectionState.totalSelected > 0,
                                 selectedIconColors = selectedIconColors,
-                                userTag = getUserTag(elt.musicId)
+                                userTag = getUserTag(elt.musicId),
+                                disabledLook = isBelowPlayedSong && greyOutPastSongs,
                             )
                         }
                     }
@@ -311,7 +355,7 @@ private fun DeletionIndicator(
     val actualContainerColor: Color by animateColorAsState(
         targetValue = if (isInDeletionZone) {
             containerColor.blend(
-                other = Color.Red,
+                other = SoulSearchingColorTheme.colorScheme.danger,
                 ratio = DELETION_ZONE_CONTENT_COLOR_RATIO,
             )
         } else {
@@ -332,6 +376,17 @@ private fun DeletionIndicator(
         )
     }
 }
+
+/**
+ * Checks if the current song is right a previous index in the queue.
+ * We also check for loop in the queue.
+ */
+private fun isNextInQueue(currentIndex: Int, previousIndex: Int, queueSize: Int): Boolean =
+    if (currentIndex == 0) {
+        queueSize - 1 == previousIndex
+    } else {
+        currentIndex - 1 == previousIndex
+    }
 
 private enum class MusicItemSwipeableState {
     NORMAL,

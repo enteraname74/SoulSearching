@@ -9,13 +9,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import org.w3c.dom.HTMLAudioElement
-import kotlin.js.asJsException
-import kotlin.js.unsafeCast
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.DurationUnit
 
-@OptIn(kotlin.js.ExperimentalWasmJsInterop::class)
+@OptIn(ExperimentalWasmJsInterop::class)
 class SoulSearchingWebPlayerImpl(
     workDispatcher: WorkDispatcher,
     private val signedPlaybackUrlProvider: SignedPlaybackUrlProvider,

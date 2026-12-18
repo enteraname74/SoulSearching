@@ -79,4 +79,14 @@ interface PlaylistRepository {
     suspend fun deleteAllEmptyExceptFavorite()
 
     suspend fun getLatestUpdatedAt(): Long?
+
+    /**
+     * Retrieves a flow of the total of playlists shown in the library.
+     */
+    fun getTotal(): Flow<Int>
+
+    /**
+     * Increments the all time play counter in a single query, without saving the whole element.
+     */
+    suspend fun incrementNbPlayed(playlistId: Uuid)
 }

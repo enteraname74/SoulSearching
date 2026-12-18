@@ -4,7 +4,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -54,7 +55,10 @@ private fun BottomSheet(
     onRemoveRequest: (suspend () -> Unit) -> Unit = {},
     content: @Composable (closeWithAnim: (callback: () -> Unit) -> Unit) -> Unit,
 ) {
-    val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val bottomSheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
     val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(bottomSheetState) {
@@ -89,8 +93,8 @@ private fun BottomSheet(
 object SoulBottomSheetDefaults {
     @Composable
     fun colors(): SoulBottomSheetColors = SoulBottomSheetColors(
-        containerColor = SoulSearchingColorTheme.colorScheme.secondary,
-        contentColor = SoulSearchingColorTheme.colorScheme.onSecondary,
+        containerColor = SoulSearchingColorTheme.colorScheme.surface,
+        contentColor = SoulSearchingColorTheme.colorScheme.text,
     )
 }
 

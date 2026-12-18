@@ -9,6 +9,7 @@ import com.github.enteraname74.soulsearching.domain.usecase.album.GetCorrespondi
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.CommonMusicUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.musicartist.CommonMusicArtistUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import kotlinx.coroutines.flow.firstOrNull
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -39,8 +40,11 @@ class RepositoryMultipleArtistManagerImpl : MultipleArtistManager(), KoinCompone
     }
 
     override fun createNewArtist(artistName: String): Artist {
+        val addedDate = DateUtils.nowInstant()
         val newArtist = Artist(
             artistName = artistName,
+            addedDate = addedDate,
+            userUpdatedAt = addedDate,
         )
         cachedArtists.add(newArtist)
         return newArtist
@@ -85,6 +89,7 @@ class RepositoryMultipleArtistManagerImpl : MultipleArtistManager(), KoinCompone
         cachedAlbums.add(
             album.copy(
                 artist = artist,
+                userUpdatedAt = DateUtils.nowInstant(),
             )
         )
     }

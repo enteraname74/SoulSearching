@@ -193,6 +193,13 @@ class MusicRepositoryImpl(
     override suspend fun getAllMusicsFromCollection(collectionId: Uuid): List<Music> =
         musicLocalDataSource.getAllMusicsFromCollection(collectionId)
 
+    override suspend fun getAllMusicsFromCollection(collectionId: Uuid, page: Int, pageSize: Int): List<Music> =
+        musicLocalDataSource.getAllMusicsFromCollection(
+            collectionId = collectionId,
+            page = page,
+            pageSize = pageSize,
+        )
+
     override suspend fun getAllMusicFromPlaylist(playlistId: Uuid, page: Int, pageSize: Int): List<Music> =
         musicLocalDataSource.getAllMusicFromPlaylist(
             playlistId = playlistId,
@@ -328,4 +335,14 @@ class MusicRepositoryImpl(
 
     override fun observeDataChanged(): Flow<Unit> =
         musicLocalDataSource.observeDataChanged()
+
+    override fun getTotal(): Flow<Int> =
+        musicLocalDataSource.getTotal()
+
+    override fun getTotalMusicFolders(): Flow<Int> =
+        musicLocalDataSource.getTotalMusicFolders()
+
+    override suspend fun incrementNbPlayed(musicId: Uuid) {
+        musicLocalDataSource.incrementNbPlayed(musicId)
+    }
 }

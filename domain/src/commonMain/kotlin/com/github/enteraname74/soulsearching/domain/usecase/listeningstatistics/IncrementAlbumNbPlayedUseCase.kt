@@ -13,9 +13,8 @@ class IncrementAlbumNbPlayedUseCase(
 ) {
     suspend operator fun invoke(albumId: Uuid) {
         val albumPreview = albumRepository.getAlbumPreview(albumId).firstOrNull() ?: return
-        val album = albumRepository.getFromId(albumId).firstOrNull() ?: return
 
-        albumRepository.upsert(album.copy(nbPlayed = album.nbPlayed + 1))
+        albumRepository.incrementNbPlayed(albumId)
 
         val existingStatistics = listeningStatisticsRepository.getAlbumStatistics(
             albumId = albumId,

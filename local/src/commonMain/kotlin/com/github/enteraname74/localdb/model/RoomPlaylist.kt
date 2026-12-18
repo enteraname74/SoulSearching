@@ -6,7 +6,6 @@ import androidx.room3.PrimaryKey
 import com.github.enteraname74.localdb.model.cover.RoomCover
 import com.github.enteraname74.localdb.model.cover.toRoomCover
 import com.github.enteraname74.soulsearching.domain.model.Playlist
-import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -21,7 +20,8 @@ data class RoomPlaylist(
     var name: String = "",
     @Embedded("cover_") val cover: RoomCover?,
     val isFavorite: Boolean = false,
-    var addedDate: Instant = Clock.System.now(),
+    var addedDate: Instant,
+    var userUpdatedAt: Instant,
     var nbPlayed: Int = 0,
     var isInQuickAccess: Boolean = false,
     val lastUpdatedMillis: Long?,
@@ -41,6 +41,7 @@ internal fun RoomPlaylist.toPlaylist(): Playlist =
         addedDate = addedDate,
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
+        userUpdatedAt = userUpdatedAt,
     )
 
 /**
@@ -56,4 +57,5 @@ internal fun Playlist.toRoomPlaylist(): RoomPlaylist = RoomPlaylist(
     remoteId = remoteId,
     lastUpdatedMillis = lastUpdatedMillis,
     cover = cover?.toRoomCover(),
+    userUpdatedAt = userUpdatedAt,
 )

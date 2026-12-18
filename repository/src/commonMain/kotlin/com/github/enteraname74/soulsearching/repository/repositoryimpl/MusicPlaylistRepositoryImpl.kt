@@ -21,6 +21,10 @@ class MusicPlaylistRepositoryImpl(
         musicPlaylistDataSource.upsertAll(musicPlaylists, keepUpdatedAt)
     }
 
+    override suspend fun setAll(musicId: Uuid, musicPlaylists: List<MusicPlaylist>) {
+        musicPlaylistDataSource.setAll(musicId, musicPlaylists)
+    }
+
     override suspend fun deleteFromPlaylist(musicIds: List<Uuid>, playlistId: Uuid) {
         musicPlaylistDataSource.deleteFromPlaylist(
             musicIds = musicIds,

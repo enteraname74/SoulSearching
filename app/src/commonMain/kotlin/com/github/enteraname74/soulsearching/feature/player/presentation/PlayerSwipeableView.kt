@@ -3,7 +3,6 @@ package com.github.enteraname74.soulsearching.feature.player.presentation
 //noinspection UsingMaterialAndMaterial3Libraries
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
-import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -15,7 +14,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.IntOffset
-import com.github.enteraname74.soulsearching.domain.model.Scope
 import com.github.enteraname74.soulsearching.coreui.SoulSearchingContext
 import com.github.enteraname74.soulsearching.coreui.ext.isDark
 import com.github.enteraname74.soulsearching.coreui.navigation.SoulBackHandler
@@ -24,6 +22,7 @@ import com.github.enteraname74.soulsearching.coreui.theme.color.LocalColors
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.utils.PlayerMinimisedHeight
 import com.github.enteraname74.soulsearching.di.injectElement
+import com.github.enteraname74.soulsearching.domain.model.Scope
 import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
 import com.github.enteraname74.soulsearching.ext.swipeableView
 import com.github.enteraname74.soulsearching.feature.multiselection.SelectionMode
@@ -42,7 +41,6 @@ import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
 
 @Suppress("Deprecation")
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun PlayerDraggableView(
     maxHeight: Float,
@@ -140,7 +138,7 @@ fun PlayerDraggableView(
         SoulSearchingContext.setSystemBarsColor(
             statusBarColor = Color.Transparent,
             navigationBarColor = Color.Transparent,
-            isUsingDarkIcons = !SoulSearchingColorTheme.colorScheme.primary.isDark()
+            isUsingDarkIcons = !SoulSearchingColorTheme.colorScheme.background.isDark()
         )
 
         var enableSwipe by rememberSaveable {

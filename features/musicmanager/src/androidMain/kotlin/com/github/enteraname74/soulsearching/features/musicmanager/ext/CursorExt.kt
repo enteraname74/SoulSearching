@@ -6,6 +6,7 @@ import com.github.enteraname74.soulsearching.domain.model.Artist
 import com.github.enteraname74.soulsearching.domain.model.Cover
 import com.github.enteraname74.soulsearching.domain.model.Music
 import com.github.enteraname74.soulsearching.domain.model.Scope
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import java.io.File
 
 private fun Cursor.getFilteredSafeString(index: Int): String =
@@ -16,11 +17,25 @@ fun Cursor.toMusic(): Music? =
         val albumArtist = this.getFilteredSafeString(6).takeIf { it.isNotBlank() }
         val artist = this.getFilteredSafeString(1)
 
+        val addedDate = DateUtils.nowInstant()
+
         val artists: List<Artist> = buildList {
             if (albumArtist != null && albumArtist != artist) {
-                add(Artist(artistName = albumArtist))
+                add(
+                    Artist(
+                        artistName = albumArtist,
+                        addedDate = addedDate,
+                        userUpdatedAt = addedDate,
+                    )
+                )
             }
-            add(Artist(artistName = artist))
+            add(
+                Artist(
+                    artistName = artist,
+                    addedDate = addedDate,
+                    userUpdatedAt = addedDate,
+                )
+            )
         }
 
         Music(
@@ -28,6 +43,8 @@ fun Cursor.toMusic(): Music? =
             album = Album(
                 albumName = this.getFilteredSafeString(2),
                 artist = artists.first(),
+                addedDate = addedDate,
+                userUpdatedAt = addedDate,
             ),
             artists = artists,
             duration = this.getLong(3),
@@ -39,6 +56,9 @@ fun Cursor.toMusic(): Music? =
             remotePath = null,
             lastUpdatedMillis = null,
             scope = Scope.User,
+            addedDate = addedDate,
+            // A new music shares value for addedDate and userUpdatedAt fields.
+            userUpdatedAt = addedDate,
         )
     } catch (e: Exception) {
         println("MusicFetcher -- Exception while fetching song on the device: $e")

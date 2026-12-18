@@ -3,7 +3,10 @@ package com.github.enteraname74.soulsearching.feature.editableelement.modifyalbu
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.covers_of_the_album
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.domain.model.AlbumWithMusics
 import com.github.enteraname74.soulsearching.domain.usecase.album.CommonAlbumUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
@@ -32,8 +35,6 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 class ModifyAlbumViewModel(
     private val commonAlbumUseCase: CommonAlbumUseCase,
@@ -55,7 +56,6 @@ class ModifyAlbumViewModel(
     private val _bottomSheetState: MutableStateFlow<SoulBottomSheet?> = MutableStateFlow(null)
     val bottomSheetState: StateFlow<SoulBottomSheet?> = _bottomSheetState.asStateFlow()
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val initialAlbum: Flow<AlbumWithMusics?> = commonAlbumUseCase.getAlbumWithMusics(albumId = albumId)
 
     val state: StateFlow<ModifyAlbumState> = combine(
@@ -155,13 +155,26 @@ class ModifyAlbumViewModel(
             val form = (formState.value as? ModifyAlbumFormState.Data)?.takeIf { it.isFormValid() } ?: return@launch
 
             loadingManager.withLoading {
+                val initialAlbum = state.initialAlbum.album
+                val newName = form.getAlbumName()
+                val newArtistName = form.getArtistName()
+                val newCover = coverEditManager.getSimpleCover(state.coverEditMode.simple)
+
+                // The edit state starts from the displayed cover (AlbumWithMusics.cover), which can be
+                // derived from the songs, so the comparison must be made against it, not the stored one.
+                val isCoverUnchanged = newCover == state.initialAlbum.cover
+                val isAlbumUnchanged = isCoverUnchanged &&
+                    newName == initialAlbum.albumName &&
+                    newArtistName == initialAlbum.artist.artistName
+                if (isAlbumUnchanged) return@withLoading
+
                 // We update the information of the album.
                 updateAlbumUseCase(
                     updateInformation = UpdateAlbumUseCase.UpdateInformation(
-                        legacyAlbum = state.initialAlbum.album,
-                        newName = form.getAlbumName().trim(),
-                        newArtistName = form.getArtistName().trim(),
-                        newCover = coverEditManager.getSimpleCover(state.coverEditMode.simple),
+                        legacyAlbum = initialAlbum,
+                        newName = newName,
+                        newArtistName = newArtistName,
+                        newCover = if (isCoverUnchanged) initialAlbum.cover else newCover,
                     )
                 )
             }

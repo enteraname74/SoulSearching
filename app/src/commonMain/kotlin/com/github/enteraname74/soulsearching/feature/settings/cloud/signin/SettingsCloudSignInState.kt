@@ -5,6 +5,9 @@ import com.github.enteraname74.soulsearching.coreui.textfield.SoulTextFieldHolde
 data class SettingsCloudSignInState(
     val nameField: SoulTextFieldHolder,
     val passwordField: SoulTextFieldHolder,
+    val signIn: () -> Unit,
+    val navigateBack: () -> Unit,
+    val toSignUp: () -> Unit,
 ) {
     fun isValid(): Boolean =
         nameField.isValid() && passwordField.isValid()

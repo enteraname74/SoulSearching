@@ -17,6 +17,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_alpha_warning_text
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_settings_text
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_settings_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_shared_list_text
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_shared_list_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_sign_in
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_sync_text
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_sync_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_users_text
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_users_title
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_chevron_right
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_groups_filled
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_info_outlined
@@ -27,26 +38,23 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_warning_filled
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
 import com.github.enteraname74.soulsearching.coreui.menu.SoulMenuElement
-import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
-import com.github.enteraname74.soulsearching.coreui.topbar.TopBarActionSpec
-import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
-import org.jetbrains.compose.resources.DrawableResource
 import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
+import com.github.enteraname74.soulsearching.coreui.topbar.SoulTopBarAction
+import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
 
 @Composable
 fun SettingsCloudScreen(
-    actions: SettingsCloudActions,
     state: SettingsCloudState,
 ) {
     SettingPage(
-        navigateBack = actions::navigateBack,
-        rightAction = object : TopBarActionSpec {
-            override val icon: DrawableResource = CoreRes.drawable.ic_info_outlined
-            override val onClick: () -> Unit = actions::toExplanations
-        },
+        navigateBack = state.navigateBack,
+        rightAction = SoulTopBarAction.icon(
+            icon = CoreRes.drawable.ic_info_outlined,
+            onClick = state.toExplanations,
+        ),
         title = CoreRes.string.cloud_title.toTextSpec(),
     ) {
         item {
@@ -60,7 +68,7 @@ fun SettingsCloudScreen(
                     state.user.username.toTextSpec()
                 },
                 subTitle = state.user?.let { SoulTexts.userType(it.type) },
-                onClick = actions::onUserClick,
+                onClick = state.onUserClick,
                 leadIcon = CoreRes.drawable.ic_person_filled,
                 trailIcon = CoreRes.drawable.ic_chevron_right,
             )
@@ -70,7 +78,7 @@ fun SettingsCloudScreen(
             SoulMenuElement(
                 title = CoreRes.string.cloud_settings_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_settings_text.toTextSpec(),
-                onClick = actions::toSettings,
+                onClick = state.toSettings,
                 leadIcon = CoreRes.drawable.ic_settings_filled,
                 trailIcon = CoreRes.drawable.ic_warning_filled.takeIf { state.hasUrl == false },
             )
@@ -81,7 +89,7 @@ fun SettingsCloudScreen(
                 enabled = state.connectedFeaturesEnabled,
                 title = CoreRes.string.cloud_users_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_users_text.toTextSpec(),
-                onClick = actions::toUsers,
+                onClick = state.toUsers,
                 leadIcon = CoreRes.drawable.ic_groups_filled,
             )
         }
@@ -91,7 +99,7 @@ fun SettingsCloudScreen(
                 enabled = state.connectedFeaturesEnabled,
                 title = CoreRes.string.cloud_sync_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_sync_text.toTextSpec(),
-                onClick = actions::toSync,
+                onClick = state.toSync,
                 leadIcon = CoreRes.drawable.ic_sync_alt,
             )
         }
@@ -101,7 +109,7 @@ fun SettingsCloudScreen(
                 enabled = state.connectedFeaturesEnabled,
                 title = CoreRes.string.cloud_shared_list_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_shared_list_text.toTextSpec(),
-                onClick = actions::toSharedList,
+                onClick = state.toSharedList,
                 leadIcon = CoreRes.drawable.ic_play_filled,
             )
         }
@@ -123,8 +131,8 @@ private fun AlphaWarningCard() {
                     max = CardMaxWidth
                 ),
             colors = CardDefaults.cardColors(
-                contentColor = SoulSearchingColorTheme.colorScheme.onSecondary,
-                containerColor = SoulSearchingColorTheme.colorScheme.secondary
+                contentColor = SoulSearchingColorTheme.colorScheme.text,
+                containerColor = SoulSearchingColorTheme.colorScheme.surface
             )
         ) {
             Column(
@@ -137,11 +145,11 @@ private fun AlphaWarningCard() {
                 SoulIcon(
                     icon = CoreRes.drawable.ic_warning_filled,
                     size = UiConstants.ImageSize.mediumPlus,
-                    color = SoulSearchingColorTheme.colorScheme.onSecondary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                 )
                 SoulText(
                     text = CoreRes.string.cloud_alpha_warning_text.toTextSpec(),
-                    color = SoulSearchingColorTheme.colorScheme.onSecondary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                     textAlign = TextAlign.Center,
                     style = UiConstants.Typography.body,
                 )

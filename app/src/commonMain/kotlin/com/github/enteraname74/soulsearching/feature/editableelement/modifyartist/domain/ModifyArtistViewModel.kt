@@ -3,10 +3,14 @@ package com.github.enteraname74.soulsearching.feature.editableelement.modifyarti
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.covers_of_the_artist
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.domain.model.ArtistWithMusics
 import com.github.enteraname74.soulsearching.domain.usecase.artist.CommonArtistUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.cover.CommonCoverUseCase
+import com.github.enteraname74.soulsearching.domain.util.DateUtils
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.feature.editableelement.composable.EditableElementCoversBottomSheet
 import com.github.enteraname74.soulsearching.feature.editableelement.domain.CoverEditManager
@@ -32,8 +36,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlin.uuid.Uuid
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 class ModifyArtistViewModel(
     private val commonArtistUseCase: CommonArtistUseCase,
@@ -54,7 +56,6 @@ class ModifyArtistViewModel(
     private val _bottomSheetState: MutableStateFlow<SoulBottomSheet?> = MutableStateFlow(null)
     val bottomSheetState: StateFlow<SoulBottomSheet?> = _bottomSheetState.asStateFlow()
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val initialArtist: Flow<ArtistWithMusics?> = commonArtistUseCase
         .getArtistWithMusic(artistId = artistId)
 
@@ -152,10 +153,19 @@ class ModifyArtistViewModel(
             val form = (formState.value as? ModifyArtistFormState.Data)?.takeIf { it.isFormValid() } ?: return@launch
 
             loadingManager.withLoading {
+                val newCover = coverEditManager.getSimpleCover(state.coverEditMode.simple)
+
+                // The edit state starts from the displayed cover (ArtistWithMusics.cover), which can be
+                // derived from the songs, so the comparison must be made against it, not the stored one.
+                val isCoverUnchanged = newCover == state.initialArtist.cover
+                val isNameUnchanged = form.getArtistName() == state.initialArtist.artist.artistName
+                if (isCoverUnchanged && isNameUnchanged) return@withLoading
+
                 val newArtistInformation = state.initialArtist.copy(
                     artist = state.initialArtist.artist.copy(
-                        cover = coverEditManager.getSimpleCover(state.coverEditMode.simple),
+                        cover = if (isCoverUnchanged) state.initialArtist.artist.cover else newCover,
                         artistName = form.getArtistName(),
+                        userUpdatedAt = DateUtils.nowInstant(),
                     )
                 )
 

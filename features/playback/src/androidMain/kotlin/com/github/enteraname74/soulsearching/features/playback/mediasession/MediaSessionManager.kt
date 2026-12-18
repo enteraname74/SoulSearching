@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
+import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.media3.common.C
@@ -58,7 +58,7 @@ class MediaSessionManager(
 ) : KoinComponent {
     private val playbackManager: PlaybackManager by inject()
 
-    private var mediaSession: MediaSession? = null
+    private var mediaSession: MediaLibrarySession? = null
     private var currentPlayedListScope: PlayedListScope? = null
     private var isFavoriteActionAvailable: Boolean = false
     private var isCurrentMusicInFavorite: Boolean = false
@@ -96,65 +96,32 @@ class MediaSessionManager(
         )
     }
 
-    fun updateMediaSession(
-        updateData: UpdateData,
-    ): MediaSession {
-        currentPlayedListScope = updateData.playedListScope
-        isFavoriteActionAvailable = updateData.music.scope != Scope.SharedPlayedList
-        isCurrentMusicInFavorite = updateData.isInFavorite
-
-        val session = mediaSession ?: init().also {
-            mediaSession = it
-        }
-
-        updateMetadata(updateData)
-        updateAvailableCommands(session)
-        return session
-    }
-
+    /**
+     * Store the current playback state and push it to the session if it exists.
+     * The state is kept even without a session, so that the session created later by
+     * [getOrCreateMediaLibrarySession] starts with the right commands and buttons.
+     *
+     * @return true if an existing session was updated.
+     */
     fun updateExistingMediaSession(
         updateData: UpdateData,
     ): Boolean {
-        val session = mediaSession ?: return false
-
         currentPlayedListScope = updateData.playedListScope
         isFavoriteActionAvailable = updateData.music.scope != Scope.SharedPlayedList
         isCurrentMusicInFavorite = updateData.isInFavorite
+
+        val session = mediaSession ?: return false
 
         updateMetadata(updateData)
         updateAvailableCommands(session)
         return true
     }
 
-    private fun init(): MediaSession =
-        MediaSession.Builder(context, sessionPlayer)
-            .setSessionActivity(activityPendingIntent)
-            .setCallback(
-                object : MediaSession.Callback {
-                    override fun onConnect(
-                        session: MediaSession,
-                        controller: MediaSession.ControllerInfo,
-                    ): MediaSession.ConnectionResult =
-                        this@MediaSessionManager.onConnect(session)
-
-                    override fun onCustomCommand(
-                        session: MediaSession,
-                        controller: MediaSession.ControllerInfo,
-                        customCommand: SessionCommand,
-                        args: Bundle,
-                    ): ListenableFuture<SessionResult> =
-                        this@MediaSessionManager.onCustomCommand(customCommand)
-                }
-            )
-            .setMediaButtonPreferences(buildMediaButtonPreferences())
-            .build()
-
     fun getOrCreateMediaLibrarySession(
         callback: MediaLibrarySession.Callback,
     ): MediaLibrarySession {
-        (mediaSession as? MediaLibrarySession)?.let { return it }
+        mediaSession?.let { return it }
 
-        mediaSession?.release()
         return MediaLibrarySession.Builder(context, sessionPlayer, callback)
             .setSessionActivity(activityPendingIntent)
             .setMediaButtonPreferences(buildMediaButtonPreferences())
@@ -235,7 +202,7 @@ class MediaSessionManager(
         mediaSession?.let(::updateAvailableCommands)
 
         val player = soulSearchingPlayer.player
-        Handler(player.applicationLooper).post {
+        runOnSessionThread {
             player.stop()
             player.clearMediaItems()
         }
@@ -351,17 +318,30 @@ class MediaSessionManager(
         val playerCommands = buildPlayerCommands()
         val mediaButtonPreferences = buildMediaButtonPreferences()
 
-        session.setMediaButtonPreferences(mediaButtonPreferences)
-        session.connectedControllers.forEach { controller ->
-            session.setAvailableCommands(
-                controller,
-                sessionCommands,
-                playerCommands,
-            )
-            session.setMediaButtonPreferences(
-                controller,
-                mediaButtonPreferences,
-            )
+        // MediaSession methods must run on the session's application thread (the player's looper).
+        // Callers such as PlaybackManager.stopPlayback run on a background dispatcher.
+        runOnSessionThread {
+            session.setMediaButtonPreferences(mediaButtonPreferences)
+            session.connectedControllers.forEach { controller ->
+                session.setAvailableCommands(
+                    controller,
+                    sessionCommands,
+                    playerCommands,
+                )
+                session.setMediaButtonPreferences(
+                    controller,
+                    mediaButtonPreferences,
+                )
+            }
+        }
+    }
+
+    private fun runOnSessionThread(block: () -> Unit) {
+        val handler = soulSearchingPlayer.playerDispatcher.handler
+        if (Looper.myLooper() == handler.looper) {
+            block()
+        } else {
+            handler.post(block)
         }
     }
 

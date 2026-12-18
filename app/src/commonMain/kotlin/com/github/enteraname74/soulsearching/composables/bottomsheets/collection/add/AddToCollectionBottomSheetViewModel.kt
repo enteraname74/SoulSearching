@@ -1,5 +1,6 @@
 package com.github.enteraname74.soulsearching.composables.bottomsheets.collection.add
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.github.enteraname74.soulsearching.composables.dialog.CreateCollectionDialog
@@ -11,8 +12,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -24,28 +25,54 @@ class AddToCollectionBottomSheetViewModel(
     private val params: AddToCollectionBottomSheetDestination,
     private val navScope: AddToCollectionBottomSheetNavScope,
     private val multiSelectionManager: MultiSelectionManager,
+    private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
     private val dialogState = MutableStateFlow<SoulDialog?>(null)
     private val selectedCollectionIds = MutableStateFlow<Set<Uuid>>(emptySet())
 
+    /**
+     * The single artist being edited, if the bottom sheet was opened for exactly one artist.
+     */
+    private val singleArtistId: Uuid? = params.artistIds.singleOrNull()?.takeIf { params.albumIds.isEmpty() }
+
+    /**
+     * The single album being edited, if the bottom sheet was opened for exactly one album.
+     */
+    private val singleAlbumId: Uuid? = params.albumIds.singleOrNull()?.takeIf { params.artistIds.isEmpty() }
+
+    /*
+    If we have only one element, we show an indication on the collections that already have it,
+    and the user can remove it from them.
+    With multiple elements, we can only add them.
+     */
     private val alreadyContainingCollectionIds: Flow<List<Uuid>> = when {
-        params.artistIds.size == 1 && selectedElementCount == 1 ->
-            commonCollectionUseCase.getCollectionIdsContainingArtist(params.artistIds.first())
-        params.albumIds.size == 1 && selectedElementCount == 1 ->
-            commonCollectionUseCase.getCollectionIdsContainingAlbum(params.albumIds.first())
+        singleArtistId != null -> commonCollectionUseCase.getCollectionIdsContainingArtist(singleArtistId)
+        singleAlbumId != null -> commonCollectionUseCase.getCollectionIdsContainingAlbum(singleAlbumId)
         else -> flowOf(emptyList())
+    }
+
+    private val collectionsHolder: Flow<List<AddToCollectionBottomSheetState.CollectionHolder>> = combine(
+        commonCollectionUseCase.getAll(),
+        alreadyContainingCollectionIds,
+    ) { collections, containingIds ->
+        val containingIdsSet = containingIds.toSet()
+        collections.map { collection ->
+            AddToCollectionBottomSheetState.CollectionHolder(
+                collection = collection,
+                elementAlreadyAdded = collection.id in containingIdsSet,
+            )
+        }
     }
 
     val state: StateFlow<AddToCollectionBottomSheetState> = combine(
         dialogState,
         selectedCollectionIds,
-        commonCollectionUseCase.getAll(),
-        alreadyContainingCollectionIds,
-    ) { dialog, selectedIds, collections, containingIds ->
+        collectionsHolder,
+    ) { dialog, selectedIds, collectionsHolder ->
         AddToCollectionBottomSheetState(
             dialogState = dialog,
             selectedCollectionIds = selectedIds,
-            collections = collections.filterNot { it.id in containingIds },
+            collectionsHolder = collectionsHolder,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -53,8 +80,15 @@ class AddToCollectionBottomSheetViewModel(
         initialValue = AddToCollectionBottomSheetState(),
     )
 
-    private val selectedElementCount: Int
-        get() = params.artistIds.size + params.albumIds.size
+    init {
+        val hasLoadedInitialState: Boolean = savedStateHandle.get<Boolean>(InitSelectedCollectionKey) == true
+        if (!hasLoadedInitialState) {
+            viewModelScope.launch {
+                selectedCollectionIds.value = alreadyContainingCollectionIds.first().toSet()
+                savedStateHandle[InitSelectedCollectionKey] = true
+            }
+        }
+    }
 
     fun showCreateCollectionDialog() {
         dialogState.value = CreateCollectionDialog(
@@ -82,7 +116,18 @@ class AddToCollectionBottomSheetViewModel(
     fun confirm() {
         viewModelScope.launch {
             loadingManager.withLoading {
-                addToCollections(selectedCollectionIds.value.toList())
+                val collectionIds = selectedCollectionIds.value.toList()
+                when {
+                    singleArtistId != null -> commonCollectionUseCase.setArtistCollections(
+                        artistId = singleArtistId,
+                        collectionIds = collectionIds,
+                    )
+                    singleAlbumId != null -> commonCollectionUseCase.setAlbumCollections(
+                        albumId = singleAlbumId,
+                        collectionIds = collectionIds,
+                    )
+                    else -> addToCollections(collectionIds)
+                }
             }
             finish()
         }
@@ -100,4 +145,8 @@ class AddToCollectionBottomSheetViewModel(
     }
 
     fun navigateBack() = navScope.navigateBack()
+
+    private companion object {
+        const val InitSelectedCollectionKey: String = "InitSelectedCollectionKey"
+    }
 }

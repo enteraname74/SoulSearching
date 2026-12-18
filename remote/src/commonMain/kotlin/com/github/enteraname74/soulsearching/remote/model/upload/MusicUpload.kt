@@ -12,6 +12,8 @@ data class MusicUpload(
     val duration: Long,
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
 )
 
 fun Music.toMusicUpload(): MusicUpload =
@@ -23,4 +25,6 @@ fun Music.toMusicUpload(): MusicUpload =
         duration = duration,
         nbPlayed = nbPlayed,
         isInQuickAccess = isInQuickAccess,
+        addedDateMillis = addedDate.toEpochMilliseconds(),
+        userUpdatedAtMillis = userUpdatedAt.toEpochMilliseconds(),
     )

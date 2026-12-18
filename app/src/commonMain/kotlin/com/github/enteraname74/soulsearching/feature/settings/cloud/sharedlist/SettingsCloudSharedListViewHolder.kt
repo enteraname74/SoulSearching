@@ -1,26 +1,29 @@
 package com.github.enteraname74.soulsearching.feature.settings.cloud.sharedlist
 
-import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewModelScope
-import com.github.enteraname74.soulsearching.domain.model.SoulResult
-import com.github.enteraname74.soulsearching.domain.repository.PlayerRepository
-import com.github.enteraname74.soulsearching.domain.usecase.player.JoinSharedPlayedListUseCase
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cancel
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.delete
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_delete_filled
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shared_list_delete_text
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shared_list_delete_title
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulAlertDialog
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.domain.model.SoulResult
+import com.github.enteraname74.soulsearching.domain.repository.PlayerRepository
+import com.github.enteraname74.soulsearching.domain.usecase.player.JoinSharedPlayedListUseCase
 import com.github.enteraname74.soulsearching.domain.utils.DateUiUtils
 import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.Uuid
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
-import com.github.enteraname74.soulsearching.coreui.strings.SoulTexts
 
 class SettingsCloudSharedListViewHolder(
     private val playerRepository: PlayerRepository,
@@ -28,16 +31,9 @@ class SettingsCloudSharedListViewHolder(
     private val feedbackPopUpManager: FeedbackPopUpManager,
     private val joinSharedPlayedListUseCase: JoinSharedPlayedListUseCase,
 ) : SoulViewModelHolder<
-        SettingsCloudSharedListActions,
-        SettingsCloudSharedListNavScope,
-        SettingsCloudSharedListState,
-        >(
-            initialState = SettingsCloudSharedListState(
-                previews = emptyList(),
-                dialog = null,
-            )
-        ), SettingsCloudSharedListActions {
-    override val actions: SettingsCloudSharedListActions = this
+    SettingsCloudSharedListNavScope,
+    SettingsCloudSharedListState,
+    >() {
 
     init {
         fetchData()
@@ -79,10 +75,6 @@ class SettingsCloudSharedListViewHolder(
         }
     }
 
-    override fun toJoin() {
-        navigate { toJoin() }
-    }
-
     private fun showDeleteDialog(listId: Uuid) {
         updateState {
             copy(
@@ -116,17 +108,19 @@ class SettingsCloudSharedListViewHolder(
         }
     }
 
-    override fun navigateBack() {
-        navigate { navigateBack() }
-    }
+    override fun getInitialState(): SettingsCloudSharedListState =
+        SettingsCloudSharedListState(
+            previews = emptyList(),
+            dialog = null,
+            navigateBack = { navigate { navigateBack() } },
+            toJoin = { navigate { toJoin() } }
+        )
 
     @Composable
     override fun Content(
-        actions: SettingsCloudSharedListActions,
         state: SettingsCloudSharedListState
     ) {
         SettingsCloudSharedListScreen(
-            actions = actions,
             state = state,
         )
     }

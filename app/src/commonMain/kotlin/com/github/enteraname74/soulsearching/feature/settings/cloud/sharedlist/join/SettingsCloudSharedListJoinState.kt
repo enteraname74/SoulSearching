@@ -4,4 +4,6 @@ import com.github.enteraname74.soulsearching.coreui.textfield.SoulTextFieldHolde
 
 data class SettingsCloudSharedListJoinState(
     val codeField: SoulTextFieldHolder,
+    val navigateBack: () -> Unit,
+    val join: () -> Unit,
 )

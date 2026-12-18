@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -21,6 +22,7 @@ import com.github.enteraname74.soulsearching.coreui.ext.chainIf
 import com.github.enteraname74.soulsearching.coreui.ext.combinedClickableWithRightClick
 import com.github.enteraname74.soulsearching.di.injectElement
 import com.github.enteraname74.soulsearching.domain.model.types.BottomSheetStates
+import com.github.enteraname74.soulsearching.feature.player.domain.CoverUiInformation
 import com.github.enteraname74.soulsearching.feature.player.domain.model.PlayerViewManager
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 import com.github.enteraname74.soulsearching.util.CoverUtils
@@ -30,9 +32,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun PlayerMusicCover(
-    imageSize: Dp,
-    horizontalPadding: Dp,
-    topPadding: Dp,
+    coverUiInformation: CoverUiInformation,
     onLongClick: (() -> Unit)?,
     canSwipeCover: Boolean,
     aroundSongs: List<Music>,
@@ -62,10 +62,10 @@ fun PlayerMusicCover(
     ) {
         Box(
             modifier = Modifier
-                .padding(top = topPadding)
+                .padding(top = coverUiInformation.topPadding)
                 .chainIf(!canUsePager) {
                     Modifier.padding(
-                        horizontal = horizontalPadding,
+                        horizontal = coverUiInformation.horizontalPadding,
                     )
                 }
         ) {
@@ -90,9 +90,9 @@ fun PlayerMusicCover(
                     modifier = Modifier
                         .fillMaxWidth(),
                     state = pagerState,
-                    pageSpacing = horizontalPadding + 64.dp,
+                    pageSpacing = coverUiInformation.horizontalPadding + 64.dp,
                     contentPadding = PaddingValues(
-                        horizontal = horizontalPadding,
+                        horizontal = coverUiInformation.horizontalPadding,
                     ),
                     userScrollEnabled = playerViewManager.currentValue == BottomSheetStates.EXPANDED,
                 ) { currentSongPos ->
@@ -102,14 +102,14 @@ fun PlayerMusicCover(
                     MusicCover(
                         modifier = imageModifier,
                         cover = song?.cover,
-                        size = imageSize,
+                        size = coverUiInformation.size,
                         offset = playerViewManager.offset,
                     )
                 }
             } else {
                 MusicCover(
                     cover = currentMusic.cover,
-                    size = imageSize,
+                    size = coverUiInformation.size,
                     offset = playerViewManager.offset,
                     modifier = imageModifier,
                 )
@@ -129,8 +129,10 @@ private fun MusicCover(
         modifier = modifier,
         cover = cover,
         size = size,
-        roundedPercent = (offset / 100).roundToInt()
-            .coerceIn(3, 10),
+        shape = RoundedCornerShape(
+            percent = (offset / 100).roundToInt()
+                .coerceIn(3, 10)
+        ),
         builderOptions = {
             this.size(CoverUtils.IMAGE_SIZE)
         }

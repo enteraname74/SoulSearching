@@ -1,7 +1,11 @@
 package com.github.enteraname74.soulsearching.feature.settings.cloud.sharedlist
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -13,32 +17,35 @@ import com.github.enteraname74.soulsearching.coreui.button.SoulButtonColors
 import com.github.enteraname74.soulsearching.coreui.button.SoulChoiceButtonData
 import com.github.enteraname74.soulsearching.coreui.button.SoulChoiceIconButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_shared_list_join_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_shared_list_title
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_sharedlist_join_text
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.delete
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_groups_filled
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.join_shared_list_button
 import com.github.enteraname74.soulsearching.coreui.list.ShapeListStyle
 import com.github.enteraname74.soulsearching.coreui.menu.SoulMenuElement
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 @Composable
 fun SettingsCloudSharedListScreen(
-    actions: SettingsCloudSharedListActions,
     state: SettingsCloudSharedListState,
 ) {
     state.dialog?.Dialog()
 
     SettingPage(
         title = CoreRes.string.cloud_shared_list_title.toTextSpec(),
-        navigateBack = actions::navigateBack,
+        navigateBack = state.navigateBack,
         verticalPadding = UiConstants.Spacing.small,
     ) {
         item {
             SoulMenuElement(
                 title = CoreRes.string.cloud_shared_list_join_title.toTextSpec(),
                 subTitle = CoreRes.string.cloud_sharedlist_join_text.toTextSpec(),
-                onClick = actions::toJoin,
+                onClick = state.toJoin,
                 leadIcon = CoreRes.drawable.ic_groups_filled,
             )
         }
@@ -68,7 +75,7 @@ private fun PreviewCard(
             .fillMaxWidth()
             .padding(horizontal = UiConstants.Spacing.large)
             .clip(style.shape())
-            .background(SoulSearchingColorTheme.colorScheme.secondary)
+            .background(SoulSearchingColorTheme.colorScheme.surface)
             .padding(all = UiConstants.Spacing.large),
         horizontalArrangement = Arrangement.spacedBy(UiConstants.Spacing.medium),
         verticalAlignment = Alignment.CenterVertically,
@@ -80,7 +87,7 @@ private fun PreviewCard(
         )
         SoulChoiceIconButton(
             buttonColors = SoulButtonColors(
-                contentColor = SoulSearchingColorTheme.colorScheme.onSecondary,
+                contentColor = SoulSearchingColorTheme.colorScheme.text,
                 containerColor = Color.Transparent,
             ),
             onClick = { it.invoke() },
@@ -117,17 +124,17 @@ private fun CardContent(
     ) {
         SoulText(
             text = preview.date,
-            color = SoulSearchingColorTheme.colorScheme.onSecondary,
+            color = SoulSearchingColorTheme.colorScheme.text,
             style = UiConstants.Typography.titleSmall,
         )
         SoulText(
             text = preview.allUsers,
-            color = SoulSearchingColorTheme.colorScheme.onSecondary,
+            color = SoulSearchingColorTheme.colorScheme.text,
             style = UiConstants.Typography.body,
         )
         SoulText(
             text = preview.connectedUsers,
-            color = SoulSearchingColorTheme.colorScheme.onSecondary,
+            color = SoulSearchingColorTheme.colorScheme.text,
             style = UiConstants.Typography.body.copy(fontWeight = FontWeight.Bold),
         )
     }

@@ -3,14 +3,13 @@ package com.github.enteraname74.soulsearching.composables.dialog
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,7 +32,8 @@ class CreateCollectionDialog(
 ) : SoulDialog {
     @Composable
     override fun Dialog() {
-        var collectionName by rememberSaveable { mutableStateOf("") }
+        val collectionNameState = rememberTextFieldState()
+        val collectionName = collectionNameState.text.toString()
         val focusManager = LocalFocusManager.current
         val focusRequester = remember { FocusRequester() }
 
@@ -62,17 +62,14 @@ class CreateCollectionDialog(
                             .fillMaxWidth()
                             .focusRequester(focusRequester)
                             .onGloballyPositioned { textFieldHeight = it.size.height.toFloat() },
-                        value = collectionName,
-                        onValueChange = { collectionName = it },
+                        state = collectionNameState,
                         labelName = CoreRes.string.collection_name.toTextSpec(),
                         focusManager = focusManager,
-                        keyboardActions = KeyboardActions(
-                            onDone = {
-                                focusRequester.freeFocus()
-                                focusManager.clearFocus()
-                                onConfirm(collectionName.trim())
-                            }
-                        ),
+                        onKeyboardAction = {
+                            focusRequester.freeFocus()
+                            focusManager.clearFocus()
+                            onConfirm(collectionName.trim())
+                        },
                         style = SoulTextFieldStyle.Unique,
                         error = CoreRes.string.field_cannot_be_empty.toTextSpec(),
                         isInError = collectionName.isBlank(),

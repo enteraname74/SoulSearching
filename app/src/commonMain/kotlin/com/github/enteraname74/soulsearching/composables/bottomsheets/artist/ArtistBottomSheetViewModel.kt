@@ -26,6 +26,7 @@ import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.
 import com.github.enteraname74.soulsearching.coreui.dialog.SoulDialog
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
 import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
+import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.domain.ext.gridCoverWithEmpty
 import com.github.enteraname74.soulsearching.feature.multiselection.MultiSelectionManager
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
@@ -176,6 +177,7 @@ class ArtistBottomSheetViewModel(
                     CoreRes.string.delete_selected_artists.toTextSpec()
                 },
                 onClick = ::showDeleteDialog,
+                color = { SoulSearchingColorTheme.colorScheme.danger },
             )
         )
     }

@@ -42,6 +42,7 @@ data class RoomCompleteMusic(
             remotePath = music.remotePath,
             lastUpdatedMillis = music.lastUpdateMillis,
             scope = music.scope,
+            userUpdatedAt = music.userUpdatedAt,
         )
 
     fun toMusicStats(): ListeningStatistics.MusicStats {

@@ -131,6 +131,8 @@ interface MusicLocalDataSource {
 
     suspend fun getAllMusicsFromCollection(collectionId: Uuid): List<Music>
 
+    suspend fun getAllMusicsFromCollection(collectionId: Uuid, page: Int, pageSize: Int): List<Music>
+
     suspend fun getAllMusicFromPlaylist(playlistId: Uuid, page: Int, pageSize: Int): List<Music>
 
     suspend fun getAllMusicFromMonth(month: String): List<Music>
@@ -179,4 +181,16 @@ interface MusicLocalDataSource {
     fun observeDataChanged(): Flow<Unit>
 
     suspend fun getAllRemoteToLocalIds(): Map<String, Uuid>
+
+    /**
+     * Retrieves a flow of the total of songs shown in the library (hidden songs excluded).
+     */
+    fun getTotal(): Flow<Int>
+
+    /**
+     * Retrieves a flow of the total of music folders shown in the library.
+     */
+    fun getTotalMusicFolders(): Flow<Int>
+
+    suspend fun incrementNbPlayed(musicId: Uuid)
 }

@@ -6,8 +6,8 @@ android {
     namespace = "com.github.soulsearching"
     defaultConfig {
         applicationId = "com.github.enteraname74.soulsearching"
-        versionCode = 43
-        versionName = "0.17.3"
+        versionCode = 44
+        versionName = "0.18.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

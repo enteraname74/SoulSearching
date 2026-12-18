@@ -7,5 +7,10 @@ import kotlin.uuid.Uuid
 data class AddToCollectionBottomSheetState(
     val dialogState: SoulDialog? = null,
     val selectedCollectionIds: Set<Uuid> = emptySet(),
-    val collections: List<CollectionPreview> = emptyList(),
-)
+    val collectionsHolder: List<CollectionHolder> = emptyList(),
+) {
+    data class CollectionHolder(
+        val collection: CollectionPreview,
+        val elementAlreadyAdded: Boolean,
+    )
+}

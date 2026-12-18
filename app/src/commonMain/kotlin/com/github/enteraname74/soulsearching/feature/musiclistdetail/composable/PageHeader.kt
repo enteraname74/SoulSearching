@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,14 +41,14 @@ fun PageHeader(
                 contentScale = ContentScale.Crop,
                 cover = data.cover,
                 size = UiConstants.ImageSize.huge,
-                roundedPercent = 5,
+                shape = RoundedCornerShape(percent = 5),
                 onSuccess = data.onCoverLoaded,
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(UiConstants.Spacing.small)
             ) {
                 SoulText(
-                    color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                     text = data.title,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -56,7 +57,7 @@ fun PageHeader(
                 )
                 SoulText(
                     modifier = Modifier.optionalClickable(data.onSubtitleClicked),
-                    color = SoulSearchingColorTheme.colorScheme.subPrimaryText,
+                    color = SoulSearchingColorTheme.colorScheme.textSecondary,
                     text = data.subTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -85,7 +86,7 @@ fun PageHeader(
                 } else {
                     225.dp
                 },
-                roundedPercent = 5,
+                shape = RoundedCornerShape(percent = 5),
                 onSuccess = data.onCoverLoaded,
             )
             Column(
@@ -94,7 +95,7 @@ fun PageHeader(
             ) {
                 SoulText(
                     textAlign = TextAlign.Center,
-                    color = SoulSearchingColorTheme.colorScheme.onPrimary,
+                    color = SoulSearchingColorTheme.colorScheme.text,
                     text = data.title,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
@@ -104,7 +105,7 @@ fun PageHeader(
                 SoulText(
                     modifier = Modifier.optionalClickable(data.onSubtitleClicked),
                     textAlign = TextAlign.Center,
-                    color = SoulSearchingColorTheme.colorScheme.subPrimaryText,
+                    color = SoulSearchingColorTheme.colorScheme.textSecondary,
                     text = data.subTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

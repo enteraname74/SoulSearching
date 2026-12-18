@@ -7,7 +7,8 @@ import com.github.enteraname74.soulsearching.feature.settings.shortcuts.ext.desc
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
 
 data class SettingsShortcutsState(
-    val shortcuts: List<Shortcut> = buildShortcuts()
+    val shortcuts: List<Shortcut> = buildShortcuts(),
+    val navigateBack: () -> Unit,
 ) {
     data class Shortcut(
         val commands: StringArrayResource,

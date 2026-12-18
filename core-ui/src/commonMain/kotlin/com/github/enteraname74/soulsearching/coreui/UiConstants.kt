@@ -14,7 +14,6 @@ import com.github.enteraname74.soulsearching.coreui.utils.rememberWindowSize
  * Constants used throughout the application.
  */
 object UiConstants {
-
     object Player {
         val playerPlayerButtonSize: Dp = 78.dp
     }
@@ -102,6 +101,10 @@ object UiConstants {
             fontWeight = FontWeight.ExtraBold,
             fontSize = 36.sp
         )
+        val title: TextStyle = TextStyle(
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 30.sp
+        )
         val titleSmall: TextStyle = TextStyle(
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp
@@ -115,6 +118,9 @@ object UiConstants {
         )
         val bodyLarge: TextStyle = TextStyle(
             fontSize = 17.sp,
+        )
+        val bodyMedium: TextStyle = TextStyle(
+            fontSize = 16.sp,
         )
         val body: TextStyle = TextStyle(
             fontSize = 15.sp,

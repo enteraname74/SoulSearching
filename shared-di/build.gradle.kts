@@ -9,13 +9,11 @@ kotlin {
     android.namespace = "com.github.enteraname74.soulsearching.shareddi"
 
     sourceSets {
-        desktopMain.dependencies {
+        jvmMain.dependencies {
             implementation(libs.coroutines.core.swing)
         }
-        val jvmMain by getting {
-            dependencies {
-                implementation(libs.jaudiotagger)
-            }
+        getByName("jvmCommonMain").dependencies {
+            implementation(libs.jaudiotagger)
         }
         commonMain.dependencies {
             implementation(libs.koin.core)

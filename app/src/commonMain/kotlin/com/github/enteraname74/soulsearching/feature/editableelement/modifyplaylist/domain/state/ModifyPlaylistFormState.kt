@@ -21,7 +21,7 @@ sealed interface ModifyPlaylistFormState {
             )
         )
 
-        fun getPlaylistName(): String = textFields.first().value
+        fun getPlaylistName(): String = textFields.first().value.trim()
 
         fun isFormValid(): Boolean = textFields.all { it.isValid() }
 

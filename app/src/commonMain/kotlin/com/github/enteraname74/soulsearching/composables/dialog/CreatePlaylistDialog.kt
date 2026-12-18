@@ -3,10 +3,10 @@ package com.github.enteraname74.soulsearching.composables.dialog
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -30,9 +30,8 @@ class CreatePlaylistDialog(
 
     @Composable
     override fun Dialog() {
-        var playlistName by rememberSaveable {
-            mutableStateOf("")
-        }
+        val playlistNameState = rememberTextFieldState()
+        val playlistName = playlistNameState.text.toString()
         val focusManager = LocalFocusManager.current
         val focusRequester = remember { FocusRequester() }
 
@@ -65,17 +64,14 @@ class CreatePlaylistDialog(
                             .onGloballyPositioned {
                                 textFieldHeight = it.size.height.toFloat()
                             },
-                        value = playlistName,
-                        onValueChange = { playlistName = it },
+                        state = playlistNameState,
                         labelName = CoreRes.string.playlist_name.toTextSpec(),
                         focusManager = focusManager,
-                        keyboardActions = KeyboardActions(
-                            onDone = {
-                                focusRequester.freeFocus()
-                                focusManager.clearFocus()
-                                onConfirm(playlistName.trim())
-                            }
-                        ),
+                        onKeyboardAction = {
+                            focusRequester.freeFocus()
+                            focusManager.clearFocus()
+                            onConfirm(playlistName.trim())
+                        },
                         style = SoulTextFieldStyle.Unique,
                         error = CoreRes.string.field_cannot_be_empty.toTextSpec(),
                         isInError = playlistName.isBlank(),

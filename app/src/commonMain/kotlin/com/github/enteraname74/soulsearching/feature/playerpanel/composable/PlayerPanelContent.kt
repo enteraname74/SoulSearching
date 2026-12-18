@@ -77,6 +77,7 @@ fun PlayerPanelContent(
                     onSwiped = onSwiped,
                     onClickOnMusic = onClickOnMusic,
                     getUserTag = playerState::getUserTag,
+                    greyOutPastSongs = playerState.greyOutPastSongs,
                 )
             }
         ),

@@ -1,8 +1,5 @@
 package com.github.enteraname74.soulsearching.composables
 
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -23,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -34,9 +32,12 @@ import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_drag_handle
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_more_vertical
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.more_button
 import com.github.enteraname74.soulsearching.coreui.ext.chainIf
 import com.github.enteraname74.soulsearching.coreui.ext.optionalClickable
 import com.github.enteraname74.soulsearching.coreui.image.SoulIcon
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.coreui.utils.WindowSize
 import com.github.enteraname74.soulsearching.domain.model.Music
@@ -52,7 +53,7 @@ fun MusicItemComposable(
     music: Music,
     onClick: ((Music) -> Unit)?,
     onMoreClicked: (() -> Unit)?,
-    textColor: Color = SoulSearchingColorTheme.colorScheme.onPrimary,
+    textColor: Color = SoulSearchingColorTheme.colorScheme.text,
     selectedIconColors: SoulSelectedIconColors = SoulSelectedIconDefaults.secondary(),
     isPlayedMusic: Boolean,
     onLongClick: (() -> Unit)? = null,
@@ -63,6 +64,7 @@ fun MusicItemComposable(
     padding: PaddingValues = PaddingValues(UiConstants.Spacing.medium),
     leadingSpec: MusicItemLeadingSpec = MusicItemLeadingSpec.Cover,
     userTag: UserTag? = null,
+    disabledLook: Boolean = false,
 ) {
     BoxWithConstraints(
         modifier = modifier,
@@ -98,6 +100,9 @@ fun MusicItemComposable(
 
 
                 FlippableContent(
+                    modifier = Modifier.chainIf(disabledLook) {
+                        Modifier.alpha(UiConstants.ALPHA_DISABLED)
+                    },
                     shouldRotate = isSelected,
                     selectedIconColors = selectedIconColors,
                 ) {
@@ -131,6 +136,9 @@ fun MusicItemComposable(
                 when {
                     this@BoxWithConstraints.maxWidth > WindowSize.Medium.maxValue -> {
                         MusicInformationWideView(
+                            modifier = Modifier.chainIf(disabledLook) {
+                                Modifier.alpha(UiConstants.ALPHA_DISABLED)
+                            },
                             music = music,
                             textColor = textColor,
                             fontWeight = fontWeight,
@@ -139,6 +147,9 @@ fun MusicItemComposable(
 
                     else -> {
                         MusicInformationDefaultView(
+                            modifier = Modifier.chainIf(disabledLook) {
+                                Modifier.alpha(UiConstants.ALPHA_DISABLED)
+                            },
                             music = music,
                             textColor = textColor,
                             fontWeight = fontWeight,
@@ -146,7 +157,14 @@ fun MusicItemComposable(
                     }
                 }
 
-                userTag?.let { UserTagView(it) }
+                userTag?.let {
+                    UserTagView(
+                        modifier = Modifier.chainIf(disabledLook) {
+                            Modifier.alpha(UiConstants.ALPHA_DISABLED)
+                        },
+                        userTag = it,
+                    )
+                }
 
                 if (reorderableModifier != null) {
                     SoulIcon(
@@ -171,10 +189,11 @@ fun MusicItemComposable(
 
 @Composable
 fun UserTagView(
-    userTag: UserTag
+    userTag: UserTag,
+    modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .size(UiConstants.ImageSize.smallPlus)
             .background(
                 color = userTag.containerColor,
@@ -195,9 +214,10 @@ private fun RowScope.MusicInformationDefaultView(
     music: Music,
     textColor: Color,
     fontWeight: FontWeight,
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .height(UiConstants.CoverSize.small)
             .weight(1f),
         verticalArrangement = Arrangement.Center
@@ -226,9 +246,10 @@ private fun RowScope.MusicInformationWideView(
     music: Music,
     textColor: Color,
     fontWeight: FontWeight,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .height(UiConstants.CoverSize.small)
             .weight(1f),
         verticalAlignment = Alignment.CenterVertically,
@@ -271,6 +292,7 @@ private fun RowScope.MusicInformationWideView(
 private fun FlippableContent(
     shouldRotate: Boolean,
     selectedIconColors: SoulSelectedIconColors,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     val rotation by animateFloatAsState(
@@ -281,7 +303,7 @@ private fun FlippableContent(
     )
 
     Box(
-        modifier = Modifier
+        modifier = modifier
             .graphicsLayer {
                 rotationY = rotation
                 cameraDistance = PERSPECTIVE_RATIO * density

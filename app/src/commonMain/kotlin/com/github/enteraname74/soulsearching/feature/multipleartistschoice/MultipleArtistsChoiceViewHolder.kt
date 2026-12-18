@@ -12,7 +12,7 @@ import com.github.enteraname74.soulsearching.features.musicmanager.fetching.Musi
 import com.github.enteraname74.soulsearching.features.musicmanager.multipleartists.AddNewSongsMultipleArtistManagerImpl
 import com.github.enteraname74.soulsearching.features.musicmanager.multipleartists.FetchAllMultipleArtistManagerImpl
 import com.github.enteraname74.soulsearching.features.musicmanager.multipleartists.RepositoryMultipleArtistManagerImpl
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -26,7 +26,7 @@ class MultipleArtistsChoiceViewHolder(
     destination: MultipleArtistsChoiceDestination,
     private val workDispatcher: WorkDispatcher,
     private val saveInitialFetchedMusicsUseCase: SaveInitialFetchedMusicsUseCase,
-) : SoulViewModelHolderV2<MultipleArtistsChoiceNavScope, MultipleArtistChoiceState>() {
+) : SoulViewModelHolder<MultipleArtistsChoiceNavScope, MultipleArtistChoiceState>() {
 
     override fun getInitialState(): MultipleArtistChoiceState = MultipleArtistChoiceState.Loading
 
@@ -62,9 +62,9 @@ class MultipleArtistsChoiceViewHolder(
                     optimizedCachedData = musicFetcher.optimizedCachedData,
                 ).getPotentialMultipleArtists()
                 is MultipleArtistsChoiceMode.NewSongs -> mode.multipleArtists
-            }.sortedBy {
-                it.artistName
-            }.map {
+            }.sortedWith(
+                compareBy(String.CASE_INSENSITIVE_ORDER) { it.artistName }
+            ).map {
                 ArtistChoice(artist = it)
             }
         }

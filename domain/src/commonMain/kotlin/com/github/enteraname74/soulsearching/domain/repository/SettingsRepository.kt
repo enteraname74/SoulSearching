@@ -4,8 +4,9 @@ import com.github.enteraname74.soulsearching.domain.model.CoverFolderRetriever
 import com.github.enteraname74.soulsearching.domain.model.Release
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
-import com.github.enteraname74.soulsearching.domain.model.settings.ColorThemeType
 import com.github.enteraname74.soulsearching.domain.model.settings.CloudSoulSearchingSettings
+import com.github.enteraname74.soulsearching.domain.model.settings.ColorThemeType
+import com.github.enteraname74.soulsearching.domain.model.settings.PlayerViewLaunchInitialPosition
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingSettings
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingTheme
 import kotlinx.coroutines.flow.Flow
@@ -21,22 +22,22 @@ interface SettingsRepository {
     suspend fun upsertCloudSettings(settings: CloudSoulSearchingSettings): CloudSoulSearchingSettings
     suspend fun applyCloudSettings(settings: CloudSoulSearchingSettings, lastSettingsSyncMillis: Long)
 
-    fun observePlayer() = observeSettings().map { it.playerSettings }.distinctUntilChanged()
-    fun observeColorTheme() = observeSettings().map { it.colorTheme }.distinctUntilChanged()
-    fun observeMainPage() = observeSettings().map { it.mainPage }.distinctUntilChanged()
-    fun observeRelease() = observeSettings().map { it.release }.distinctUntilChanged()
+    fun observePlayer(): Flow<SoulSearchingSettings.PlayerSettings> = observeSettings().map { it.playerSettings }.distinctUntilChanged()
+    fun observeColorTheme(): Flow<SoulSearchingSettings.ColorTheme> = observeSettings().map { it.colorTheme }.distinctUntilChanged()
+    fun observeMainPage(): Flow<SoulSearchingSettings.MainPage> = observeSettings().map { it.mainPage }.distinctUntilChanged()
+    fun observeRelease(): Flow<SoulSearchingSettings.ReleaseSettings> = observeSettings().map { it.release }.distinctUntilChanged()
 
     suspend fun setHasMusicsBeenFetched(value: Boolean)
     suspend fun setMusicFileModification(value: Boolean)
-    suspend fun setMusicSortType(value: SortType)
+    suspend fun setMusicSortType(value: SortType.Music)
     suspend fun setMusicSortDirection(value: SortDirection)
-    suspend fun setAlbumSortType(value: SortType)
+    suspend fun setAlbumSortType(value: SortType.Album)
     suspend fun setAlbumSortDirection(value: SortDirection)
-    suspend fun setArtistSortType(value: SortType)
+    suspend fun setArtistSortType(value: SortType.Artist)
     suspend fun setArtistSortDirection(value: SortDirection)
-    suspend fun setPlaylistSortType(value: SortType)
+    suspend fun setPlaylistSortType(value: SortType.Playlist)
     suspend fun setPlaylistSortDirection(value: SortDirection)
-    suspend fun setCollectionSortType(value: SortType)
+    suspend fun setCollectionSortType(value: SortType.Collection)
     suspend fun setCollectionSortDirection(value: SortDirection)
     suspend fun setPlayerSwipeEnabled(value: Boolean)
     suspend fun setSoulMixTotalByList(value: Int)
@@ -72,4 +73,6 @@ interface SettingsRepository {
     suspend fun markLatestReleaseViewed(tag: String)
     suspend fun clearLatestRelease()
     suspend fun setShowTrackPositionInAlbumView(value: Boolean)
+    suspend fun setLaunchInitialPosition(initialPosition: PlayerViewLaunchInitialPosition)
+    suspend fun setGreyOutPastSongs(greyOutPastSongs: Boolean)
 }

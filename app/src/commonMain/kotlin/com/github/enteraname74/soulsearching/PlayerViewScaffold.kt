@@ -3,14 +3,13 @@ package com.github.enteraname74.soulsearching
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
 import com.github.enteraname74.soulsearching.composables.bottomsheets.music.main.MusicBottomSheetDestination
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.di.injectElement
+import com.github.enteraname74.soulsearching.domain.model.MusicListDetailId
 import com.github.enteraname74.soulsearching.feature.editableelement.modifymusic.presentation.ModifyMusicDestination
 import com.github.enteraname74.soulsearching.feature.musiclistdetail.MusicListDetailDestination
 import com.github.enteraname74.soulsearching.feature.player.domain.PlayerViewModel
@@ -22,7 +21,6 @@ import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableView
 import com.github.enteraname74.soulsearching.navigation.Navigator
 import org.koin.compose.viewmodel.koinViewModel
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun PlayerViewScaffold(
     navigator: Navigator,
@@ -38,7 +36,7 @@ fun PlayerViewScaffold(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                color = SoulSearchingColorTheme.colorScheme.primary
+                color = SoulSearchingColorTheme.colorScheme.background
             )
     ) {
         val constraintsScope = this

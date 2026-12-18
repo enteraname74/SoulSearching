@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.github.enteraname74.soulsearching.coreui.UiConstants
+import com.github.enteraname74.soulsearching.coreui.button.SoulButtonDefaults
 import com.github.enteraname74.soulsearching.coreui.button.SoulFilledButton
 import com.github.enteraname74.soulsearching.feature.settings.cloud.user.data.composable.SettingsCloudUserDataUserStorageView
 import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
@@ -49,6 +50,7 @@ internal fun SettingsCloudUserDataScreen(
                 SoulFilledButton(
                     text = CoreRes.string.clear_user_storage_button.toTextSpec(),
                     onClick = state.onClearData,
+                    colors = SoulButtonDefaults.dangerColors(),
                 )
             }
         }

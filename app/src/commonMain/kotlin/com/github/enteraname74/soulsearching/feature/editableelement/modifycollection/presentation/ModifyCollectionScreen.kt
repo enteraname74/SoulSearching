@@ -1,9 +1,15 @@
 package com.github.enteraname74.soulsearching.feature.editableelement.modifycollection.presentation
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.bottomsheet.SoulBottomSheet
 import com.github.enteraname74.soulsearching.coreui.screen.SoulLoadingScreen
 import com.github.enteraname74.soulsearching.feature.editableelement.composable.EditableElementView
@@ -12,7 +18,10 @@ import com.github.enteraname74.soulsearching.feature.editableelement.modifycolle
 import com.github.enteraname74.soulsearching.feature.editableelement.modifycollection.domain.state.ModifyCollectionNavigationState
 import com.github.enteraname74.soulsearching.feature.editableelement.modifycollection.domain.state.ModifyCollectionState
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
+import com.github.enteraname74.soulsearching.domain.utils.DateUiUtils
 
 @Composable
 fun ModifyCollectionRoute(
@@ -44,7 +53,28 @@ fun ModifyCollectionRoute(
                         (state as ModifyCollectionState.Data).coverEditMode.isValid()
                 },
                 textFields = (formState as ModifyCollectionFormState.Data).textFields,
-                coverEditMode = (state as ModifyCollectionState.Data).coverEditMode
+                coverEditMode = (state as ModifyCollectionState.Data).coverEditMode,
+                extraFormTopContent = {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(
+                                bottom = UiConstants.Spacing.medium,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(UiConstants.Spacing.small)
+                    ) {
+                        SoulText(
+                            text = CoreRes.string.collection_creation_date.toTextSpec(
+                                DateUiUtils.formatToReadableDate(
+                                    (state as ModifyCollectionState.Data).initialCollection.collection.addedDate
+                                        .toEpochMilliseconds()
+                                )
+                            ),
+                            style = UiConstants.Typography.bodyVerySmall,
+                            color = SoulSearchingColorTheme.colorScheme.textSecondary,
+                        )
+                    }
+                }
             )
         }
         state is ModifyCollectionState.Loading -> SoulLoadingScreen(navigateBack = viewModel::navigateBack)

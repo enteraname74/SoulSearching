@@ -13,14 +13,15 @@ import androidx.compose.ui.platform.LocalFocusManager
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulFilledButton
 import com.github.enteraname74.soulsearching.coreui.button.SoulTextButton
-import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_connection
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_no_account
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.cloud_sign_in
 import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
 
 @Composable
 fun SettingsCloudSignInScreen(
-    actions: SettingsCloudSignInActions,
     state: SettingsCloudSignInState
 ) {
     val focusManager = LocalFocusManager.current
@@ -34,7 +35,7 @@ fun SettingsCloudSignInScreen(
                     }
                 )
             },
-        navigateBack = actions::navigateBack,
+        navigateBack = state.navigateBack,
         contentPadding = PaddingValues(all = UiConstants.Spacing.large),
         title = CoreRes.string.cloud_connection.toTextSpec(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -65,7 +66,7 @@ fun SettingsCloudSignInScreen(
                 enabled = state.isValid(),
                 onClick = {
                     focusManager.clearFocus()
-                    actions.signIn()
+                    state.signIn()
                 },
             )
         }
@@ -78,7 +79,7 @@ fun SettingsCloudSignInScreen(
                 text = CoreRes.string.cloud_no_account.toTextSpec(),
                 onClick = {
                     focusManager.clearFocus()
-                    actions.toSignUp()
+                    state.toSignUp()
                 },
             )
         }

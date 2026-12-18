@@ -14,7 +14,9 @@ data class PlaylistUpload(
     val nbPlayed: Int,
     val isInQuickAccess: Boolean,
     val musicIds: List<String>,
-    val coverMode: CoverMode? = null,
+    val addedDateMillis: Long,
+    val userUpdatedAtMillis: Long,
+    val coverMode: CoverMode?,
 )
 
 fun PlaylistWithMusics.toPlaylistUpload(): PlaylistUpload =
@@ -26,4 +28,6 @@ fun PlaylistWithMusics.toPlaylistUpload(): PlaylistUpload =
         isInQuickAccess = playlist.isInQuickAccess,
         musicIds = musics.mapNotNull { it.remoteId },
         coverMode = playlist.cover.toCoverMode(),
+        addedDateMillis = playlist.addedDate.toEpochMilliseconds(),
+        userUpdatedAtMillis = playlist.userUpdatedAt.toEpochMilliseconds(),
     )

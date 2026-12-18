@@ -8,6 +8,7 @@ import com.github.enteraname74.soulsearching.domain.model.Release
 import com.github.enteraname74.soulsearching.domain.model.SortDirection
 import com.github.enteraname74.soulsearching.domain.model.SortType
 import com.github.enteraname74.soulsearching.domain.model.settings.ColorThemeType
+import com.github.enteraname74.soulsearching.domain.model.settings.PlayerViewLaunchInitialPosition
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingSettings
 import com.github.enteraname74.soulsearching.domain.model.settings.SoulSearchingTheme
 
@@ -35,16 +36,43 @@ data class RoomSoulSearchingSettings(
     }
 
     fun toDomain(): SoulSearchingSettings = SoulSearchingSettings(
-        updatedAtMillis, hasMusicsBeenFetched, isMusicFileModificationOn, musicSort.toDomain(), albumSort.toDomain(),
-        artistSort.toDomain(), playlistSort.toDomain(), collectionSort.toDomain(), player.toDomain(),
-        colorTheme.toDomain(), mainPage.toDomain(), cover.toDomain(), desktop.toDomain(),
-        release.toDomain(), album.toDomain(),
+        updatedAtMillis = updatedAtMillis,
+        hasMusicsBeenFetched = hasMusicsBeenFetched,
+        isMusicFileModificationOn = isMusicFileModificationOn,
+        musicSortSetup = SoulSearchingSettings.SortSetup(
+            type = musicSort.type as? SortType.Music ?: SortType.DEFAULT,
+            direction = musicSort.direction,
+        ),
+        albumSortSetup = SoulSearchingSettings.SortSetup(
+            type = albumSort.type as? SortType.Album ?: SortType.DEFAULT,
+            direction = albumSort.direction,
+        ),
+        artistSortSetup = SoulSearchingSettings.SortSetup(
+            type = artistSort.type as? SortType.Artist ?: SortType.DEFAULT,
+            direction = artistSort.direction,
+        ),
+        playlistSortSetup = SoulSearchingSettings.SortSetup(
+            type = playlistSort.type as? SortType.Playlist ?: SortType.DEFAULT,
+            direction = playlistSort.direction,
+        ),
+        collectionSortSetup = SoulSearchingSettings.SortSetup(
+            type = collectionSort.type as? SortType.Collection ?: SortType.DEFAULT,
+            direction = collectionSort.direction,
+        ),
+        playerSettings = player.toDomain(),
+        colorTheme = colorTheme.toDomain(),
+        mainPage = mainPage.toDomain(),
+        cover = cover.toDomain(),
+        desktop = desktop.toDomain(),
+        release = release.toDomain(),
+        album = album.toDomain(),
     )
 }
 
-data class RoomSortSetup(val type: SortType = SortType.DEFAULT, val direction: SortDirection = SortDirection.DEFAULT) {
-    fun toDomain(): SoulSearchingSettings.SortSetup = SoulSearchingSettings.SortSetup(type, direction)
-}
+data class RoomSortSetup(
+    val type: SortType = SortType.DEFAULT,
+    val direction: SortDirection = SortDirection.DEFAULT,
+)
 
 data class RoomPlayerSettings(
     val isPlayerSwipeEnabled: Boolean = true,
@@ -54,15 +82,19 @@ data class RoomPlayerSettings(
     val playerVolume: Float = 1f,
     val isRemoteLyricsFetchEnabled: Boolean = false,
     val sharedPlayedListMusicUpdateMillis: Long = 0L,
+    val launchInitialPosition: PlayerViewLaunchInitialPosition = PlayerViewLaunchInitialPosition.Expanded,
+    val greyOutPastSongs: Boolean = false,
 ) {
     fun toDomain(): SoulSearchingSettings.PlayerSettings = SoulSearchingSettings.PlayerSettings(
-        isPlayerSwipeEnabled,
-        soulMixTotalByList,
-        isRewindEnabled,
-        isMinimisedSongProgressionShown,
-        playerVolume,
-        isRemoteLyricsFetchEnabled,
-        sharedPlayedListMusicUpdateMillis
+        isPlayerSwipeEnabled = isPlayerSwipeEnabled,
+        soulMixTotalByList = soulMixTotalByList,
+        isRewindEnabled = isRewindEnabled,
+        isMinimisedSongProgressionShown = isMinimisedSongProgressionShown,
+        playerVolume = playerVolume,
+        isRemoteLyricsFetchEnabled = isRemoteLyricsFetchEnabled,
+        sharedPlayedListMusicUpdateMillis = sharedPlayedListMusicUpdateMillis,
+        launchInitialPosition = launchInitialPosition,
+        greyOutPastSongs = greyOutPastSongs,
     )
 }
 
@@ -179,13 +211,15 @@ fun SoulSearchingSettings.toRoom(): RoomSoulSearchingSettings = RoomSoulSearchin
     playlistSort = RoomSortSetup(playlistSortSetup.type, playlistSortSetup.direction),
     collectionSort = RoomSortSetup(collectionSortSetup.type, collectionSortSetup.direction),
     player = RoomPlayerSettings(
-        playerSettings.isPlayerSwipeEnabled,
-        playerSettings.soulMixTotalByList,
-        playerSettings.isRewindEnabled,
-        playerSettings.isMinimisedSongProgressionShown,
-        playerSettings.playerVolume,
-        playerSettings.isRemoteLyricsFetchEnabled,
-        playerSettings.sharedPlayedListMusicUpdateMillis
+        isPlayerSwipeEnabled = playerSettings.isPlayerSwipeEnabled,
+        soulMixTotalByList = playerSettings.soulMixTotalByList,
+        isRewindEnabled = playerSettings.isRewindEnabled,
+        isMinimisedSongProgressionShown = playerSettings.isMinimisedSongProgressionShown,
+        playerVolume = playerSettings.playerVolume,
+        isRemoteLyricsFetchEnabled = playerSettings.isRemoteLyricsFetchEnabled,
+        sharedPlayedListMusicUpdateMillis = playerSettings.sharedPlayedListMusicUpdateMillis,
+        launchInitialPosition = playerSettings.launchInitialPosition,
+        greyOutPastSongs = playerSettings.greyOutPastSongs,
     ),
     colorTheme = RoomColorThemeSettings(
         colorTheme.type,

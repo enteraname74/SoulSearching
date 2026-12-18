@@ -3,6 +3,7 @@ package com.github.enteraname74.localdb.dao
 import androidx.paging.PagingSource
 import androidx.room3.Dao
 import androidx.room3.Query
+import androidx.room3.RewriteQueriesToDropUnusedColumns
 import androidx.room3.Transaction
 import androidx.room3.Update
 import androidx.room3.Upsert
@@ -17,12 +18,14 @@ import kotlin.uuid.Uuid
 @Dao
 interface PlayerMusicDao {
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         "SELECT * FROM CurrentPlayerMusicsView"
     )
     suspend fun getAll(): List<RoomPlayerMusic>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         "SELECT * FROM CurrentPlayerMusicsView"
@@ -35,6 +38,7 @@ interface PlayerMusicDao {
     )
     fun getSize(): Flow<Int>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         """
@@ -43,6 +47,7 @@ interface PlayerMusicDao {
     )
     fun getAllPaginated(): PagingSource<Int, RoomCompletePlayerMusic>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         """
@@ -53,6 +58,7 @@ interface PlayerMusicDao {
     )
     fun getCurrentMusic(): Flow<RoomCompletePlayerMusic?>
 
+    @RewriteQueriesToDropUnusedColumns
     @Query(
         """
             SELECT * FROM CurrentPlayerMusicsView 
@@ -75,6 +81,7 @@ interface PlayerMusicDao {
         playedListId: Uuid,
     ): Flow<RoomCompletePlayerMusic?>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         """
@@ -85,6 +92,7 @@ interface PlayerMusicDao {
     )
     fun getCurrentMusicPaged(): PagingSource<Int, RoomCompletePlayerMusic>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         """
@@ -99,6 +107,7 @@ interface PlayerMusicDao {
         musicIdsToSkip: List<Uuid>,
     ): Flow<RoomCompletePlayerMusic?>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         """
@@ -110,6 +119,7 @@ interface PlayerMusicDao {
     )
     fun getPreviousMusic(order: Double): Flow<RoomCompletePlayerMusic?>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         """
@@ -120,6 +130,7 @@ interface PlayerMusicDao {
     )
     fun getLast(): Flow<RoomCompletePlayerMusic?>
 
+    @RewriteQueriesToDropUnusedColumns
     @Transaction
     @Query(
         """

@@ -24,5 +24,6 @@ data class RoomCompleteAlbum(
             remoteId = roomAlbum.remoteId,
             lastUpdateMillis = roomAlbum.lastUpdatedMillis,
             scope = roomAlbum.scope,
+            userUpdatedAt = roomAlbum.userUpdatedAt,
         )
 }
