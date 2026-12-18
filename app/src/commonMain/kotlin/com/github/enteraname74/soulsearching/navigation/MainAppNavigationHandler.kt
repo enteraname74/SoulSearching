@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
@@ -40,7 +41,8 @@ fun MainAppNavigationHandler(
     )
     val isLoading: Boolean by loadingManager.state.collectAsStateWithLifecycle()
     val bottomSheetStrategy = remember { BottomSheetSceneStrategy<NavKey>() }
-    val overlaySceneStrategy = remember { OverlaySceneStrategy<NavKey>() }
+    val hostLifecycleOwner = LocalLifecycleOwner.current
+    val overlaySceneStrategy = remember(hostLifecycleOwner) { OverlaySceneStrategy<NavKey>(hostLifecycleOwner) }
 
     NavDisplay(
         modifier = Modifier

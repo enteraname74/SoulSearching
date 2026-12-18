@@ -52,7 +52,7 @@ fun NavigationPanel(
                 )
             }
             items(
-                key = { it.title },
+                key = { it.key },
                 contentType = { NAVIGATION_CONTENT_TYPE },
                 items = rows
             ) { row ->
