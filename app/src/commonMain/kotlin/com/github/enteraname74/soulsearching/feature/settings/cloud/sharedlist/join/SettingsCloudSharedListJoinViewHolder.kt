@@ -25,7 +25,10 @@ class SettingsCloudSharedListJoinViewHolder(
         loadingManager.withLoadingOnScope(viewModelScope) {
             when (val result = joinSharedPlayedListUseCase(code = currentState.codeField.value.trim())) {
                 is SoulResult.Error -> feedbackPopUpManager.showErrorIfAny(result)
-                is SoulResult.Success -> currentState.codeField.onValueChanged("")
+                is SoulResult.Success -> {
+                    savedStateHandle[CODE_FIELD_ID] = ""
+                    currentState.codeField.updateValue("")
+                }
             }
         }
     }

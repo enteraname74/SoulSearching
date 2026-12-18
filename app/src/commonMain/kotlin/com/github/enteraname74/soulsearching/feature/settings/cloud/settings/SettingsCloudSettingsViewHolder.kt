@@ -28,7 +28,8 @@ class SettingsCloudSettingsViewHolder(
         viewModelScope.launch {
             val url = commonCloudPreferencesUseCase.observeUrl().firstOrNull()
             url?.let {
-                currentState.urlField.onValueChanged(it)
+                savedStateHandle[URL_FIELD_ID] = it
+                currentState.urlField.updateValue(it)
             }
         }
     }
