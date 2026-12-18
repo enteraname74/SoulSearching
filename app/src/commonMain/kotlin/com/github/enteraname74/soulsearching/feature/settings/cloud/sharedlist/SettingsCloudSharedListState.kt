@@ -7,6 +7,8 @@ import kotlin.uuid.Uuid
 data class SettingsCloudSharedListState(
     val previews: List<UiListPreview>,
     val dialog: SoulDialog?,
+    val navigateBack: () -> Unit,
+    val toJoin: () -> Unit,
 )
 
 data class UiListPreview(

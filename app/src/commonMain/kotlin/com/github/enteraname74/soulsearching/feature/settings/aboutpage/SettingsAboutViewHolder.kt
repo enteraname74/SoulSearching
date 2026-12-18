@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewModelScope
 import com.github.enteraname74.soulsearching.coreui.feedbackmanager.FeedbackPopUpManager
 import com.github.enteraname74.soulsearching.domain.usecase.release.CommonReleaseUseCase
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
@@ -15,7 +15,7 @@ import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 class SettingsAboutViewHolder(
     private val commonReleaseUseCase: CommonReleaseUseCase,
     private val feedbackPopUpManager: FeedbackPopUpManager,
-) : SoulViewModelHolderV2<SettingsAboutNavScope, SettingsAboutState>() {
+) : SoulViewModelHolder<SettingsAboutNavScope, SettingsAboutState>() {
     private var clickCount: Int = 0
 
     override fun getInitialState(): SettingsAboutState =

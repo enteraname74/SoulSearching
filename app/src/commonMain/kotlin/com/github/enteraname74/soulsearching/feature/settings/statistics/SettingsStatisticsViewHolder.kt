@@ -18,7 +18,7 @@ import com.github.enteraname74.soulsearching.feature.settings.statistics.model.t
 import com.github.enteraname74.soulsearching.feature.swipeableview.SwipeableViewManager
 import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveState
 import com.github.enteraname74.soulsearching.navigation.overlay.OverlayAdaptiveView
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -29,7 +29,7 @@ import kotlinx.coroutines.launch
 
 class SettingsStatisticsViewHolder(
     private val listeningStatisticsRepository: ListeningStatisticsRepository,
-) : SoulViewModelHolderV2<SettingsStatisticsNavScope, SettingsStatisticsState>() {
+) : SoulViewModelHolder<SettingsStatisticsNavScope, SettingsStatisticsState>() {
     val swipeableViewManager: SwipeableViewManager = SwipeableViewManager()
 
     private val selectedMusicsChoiceType: MutableStateFlow<ListStatistics.Choices.Type.Musics> =

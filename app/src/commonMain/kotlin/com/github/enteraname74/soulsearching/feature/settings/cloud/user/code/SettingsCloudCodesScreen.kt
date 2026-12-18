@@ -1,35 +1,40 @@
 package com.github.enteraname74.soulsearching.feature.settings.cloud.user.code
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import com.github.enteraname74.soulsearching.domain.model.user.UserInscriptionCode
 import com.github.enteraname74.soulsearching.coreui.UiConstants
 import com.github.enteraname74.soulsearching.coreui.button.SoulButtonDefaults
 import com.github.enteraname74.soulsearching.coreui.button.SoulFilledButton
 import com.github.enteraname74.soulsearching.coreui.button.SoulIconButton
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.generate_code_button
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.ic_delete_filled
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.inscription_code_settings_title
 import com.github.enteraname74.soulsearching.coreui.ext.clickableWithHandCursor
 import com.github.enteraname74.soulsearching.coreui.list.ShapeListStyle
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
+import com.github.enteraname74.soulsearching.domain.model.user.UserInscriptionCode
 import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
 import com.github.enteraname74.soulsearching.util.rememberClipboardController
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 
 @Composable
 fun SettingsCloudCodesScreen(
-    actions: SettingsCloudCodesActions,
     state: SettingsCloudCodeState,
 ) {
     SettingPage(
-        navigateBack = actions::navigateBack,
+        navigateBack = state.navigateBack,
         title = CoreRes.string.inscription_code_settings_title.toTextSpec(),
         verticalPadding = UiConstants.Spacing.small,
         contentPadding = PaddingValues(all = UiConstants.Spacing.large),
@@ -46,7 +51,7 @@ fun SettingsCloudCodesScreen(
                 ),
                 code = code,
                 onDelete = {
-                    actions.deleteCode(code)
+                    state.deleteCode(code)
                 }
             )
         }
@@ -62,7 +67,7 @@ fun SettingsCloudCodesScreen(
                             top = UiConstants.Spacing.medium,
                         ),
                     text = CoreRes.string.generate_code_button.toTextSpec(),
-                    onClick = actions::generateCode,
+                    onClick = state.generateCode,
                 )
             }
         }

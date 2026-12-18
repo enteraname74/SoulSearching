@@ -6,7 +6,7 @@ import com.github.enteraname74.soulsearching.domain.repository.SettingsRepositor
 import com.github.enteraname74.soulsearching.domain.usecase.folder.CommonFolderUseCase
 import com.github.enteraname74.soulsearching.domain.util.WorkDispatcher
 import com.github.enteraname74.soulsearching.features.musicmanager.fetching.MusicFetcher
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -15,7 +15,7 @@ class AppInitSongFetchingViewHolder(
     private val workDispatcher: WorkDispatcher,
     private val commonFolderUseCase: CommonFolderUseCase,
     private val settingsRepository: SettingsRepository,
-) : SoulViewModelHolderV2<AppInitSongFetchingNavScope, AppInitSongFetchingState>() {
+) : SoulViewModelHolder<AppInitSongFetchingNavScope, AppInitSongFetchingState>() {
     override fun getInitialState(): AppInitSongFetchingState =
         AppInitSongFetchingState(
             currentProgression = 0f,

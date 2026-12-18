@@ -12,13 +12,7 @@ class SettingsCloudViewHolder(
     private val commonCloudPreferencesUseCase: CommonCloudPreferencesUseCase,
     private val commonUserUseCase: CommonUserUseCase,
 ) :
-    SoulViewModelHolder<SettingsCloudActions, SettingsCloudNavScope, SettingsCloudState>(
-        initialState = SettingsCloudState(
-            user = null,
-            hasUrl = null,
-        )
-    ),
-    SettingsCloudActions {
+    SoulViewModelHolder<SettingsCloudNavScope, SettingsCloudState>() {
 
     init {
         viewModelScope.launch {
@@ -38,9 +32,7 @@ class SettingsCloudViewHolder(
         }
     }
 
-    override val actions: SettingsCloudActions = this
-
-    override fun onUserClick() {
+    private fun onUserClick() {
         if (currentState.user == null) {
             navigate { toConnection() }
         } else {
@@ -48,37 +40,24 @@ class SettingsCloudViewHolder(
         }
     }
 
-    override fun toSettings() {
-        navigate { toSettings() }
-    }
-
-    override fun navigateBack() {
-        navigate { navigateBack() }
-    }
-
-    override fun toSync() {
-        navigate { toSync() }
-    }
-
-    override fun toSharedList() {
-        navigate { toSharedList() }
-    }
-
-    override fun toUsers() {
-        navigate { toUsers() }
-    }
-
-    override fun toExplanations() {
-        navigate { toExplanations() }
-    }
+    override fun getInitialState(): SettingsCloudState =
+        SettingsCloudState(
+            user = null,
+            hasUrl = null,
+            onUserClick = ::onUserClick,
+            toSettings = { navigate { toSettings() } },
+            toSync = { navigate { toSync() } },
+            toSharedList = { navigate { toSharedList() } },
+            toExplanations = { navigate { toExplanations() } },
+            toUsers = { navigate { toUsers() } },
+            navigateBack = { navigate { navigateBack() } },
+        )
 
     @Composable
     override fun Content(
-        actions: SettingsCloudActions,
         state: SettingsCloudState
     ) {
         SettingsCloudScreen(
-            actions = actions,
             state = state,
         )
     }

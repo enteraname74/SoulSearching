@@ -1,6 +1,5 @@
 package com.github.enteraname74.soulsearching.feature.settings.shortcuts
 
-import org.jetbrains.compose.resources.stringArrayResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,21 +12,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import com.github.enteraname74.soulsearching.coreui.UiConstants
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shortcut_player_category
+import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.shortcuts_title
+import com.github.enteraname74.soulsearching.coreui.strings.SoulText
+import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 import com.github.enteraname74.soulsearching.coreui.theme.color.SoulSearchingColorTheme
 import com.github.enteraname74.soulsearching.feature.settings.presentation.composable.SettingPage
-import com.github.enteraname74.soulsearching.coreui.strings.SoulText
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
-import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.CoreRes
-import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
+import org.jetbrains.compose.resources.stringArrayResource
 
 @Composable
 fun SettingsShortcutsScreen(
     state: SettingsShortcutsState,
-    actions: SettingsShortcutsActions,
 ) {
     SettingPage(
         title = CoreRes.string.shortcuts_title.toTextSpec(),
-        navigateBack = actions::navigateBack,
+        navigateBack = state.navigateBack,
     ) {
         stickyHeader {
             SoulText(

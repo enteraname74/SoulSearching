@@ -14,7 +14,7 @@ import com.github.enteraname74.soulsearching.coreui.loading.LoadingManager
 import com.github.enteraname74.soulsearching.features.musicmanager.fetching.MusicFetcher
 import com.github.enteraname74.soulsearching.features.musicmanager.multipleartists.FetchAllMultipleArtistManagerImpl
 import com.github.enteraname74.soulsearching.features.playback.manager.PlaybackManager
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -35,7 +35,7 @@ class ManageFoldersViewHolder(
     private val mode: ManageFoldersDestination.Mode,
     private val saveInitialFetchedMusicsUseCase: SaveInitialFetchedMusicsUseCase,
     workDispatcher: WorkDispatcher,
-) : SoulViewModelHolderV2<ManageFoldersNavScope, ManageFoldersState>() {
+) : SoulViewModelHolder<ManageFoldersNavScope, ManageFoldersState>() {
     private val workScope = CoroutineScope(workDispatcher.dispatcher)
     private val folderPathSelectionState: MutableStateFlow<Map<String, Boolean>> = MutableStateFlow(mapOf())
 

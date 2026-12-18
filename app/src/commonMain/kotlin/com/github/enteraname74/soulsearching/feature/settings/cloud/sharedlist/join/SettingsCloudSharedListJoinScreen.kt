@@ -26,7 +26,6 @@ import com.github.enteraname74.soulsearching.coreui.utils.PlayerMinimisedHeight
 
 @Composable
 fun SettingsCloudSharedListJoinScreen(
-    actions: SettingsCloudSharedListJoinActions,
     state: SettingsCloudSharedListJoinState,
 ) {
     SoulScreen {
@@ -36,7 +35,7 @@ fun SettingsCloudSharedListJoinScreen(
             SoulAdaptiveTopBar(
                 title = CoreRes.string.cloud_shared_list_title.toTextSpec(),
                 leftAction = SoulTopBarAction.navigation(
-                    onClick = actions::navigateBack,
+                    onClick = state.navigateBack,
                 ),
             )
             Column(
@@ -63,7 +62,7 @@ fun SettingsCloudSharedListJoinScreen(
                     enabled = state.codeField.value.isNotBlank(),
                     onClick = {
                         focusManager.clearFocus()
-                        actions.join()
+                        state.join()
                     },
                 )
             }

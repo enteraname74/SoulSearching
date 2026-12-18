@@ -6,7 +6,7 @@ import com.github.enteraname74.soulsearching.domain.usecase.cloud.CloudBackgroun
 import com.github.enteraname74.soulsearching.domain.usecase.cloud.CommonCloudPreferencesUseCase
 import com.github.enteraname74.soulsearching.domain.usecase.music.SyncDataWithCloudUseCase
 import com.github.enteraname74.soulsearching.domain.utils.DateUiUtils
-import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolderV2
+import com.github.enteraname74.soulsearching.viewholder.SoulViewModelHolder
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import com.github.enteraname74.soulsearching.coreui.core_ui.generated.resources.*
@@ -16,7 +16,7 @@ import com.github.enteraname74.soulsearching.coreui.strings.toTextSpec
 class SettingsCloudSyncViewHolder(
     private val cloudBackgroundSyncJob: CloudBackgroundSyncJob,
     private val commonCloudPreferencesUseCase: CommonCloudPreferencesUseCase,
-) : SoulViewModelHolderV2<SettingsCloudSyncNavScope, SettingsCloudSyncState>() {
+) : SoulViewModelHolder<SettingsCloudSyncNavScope, SettingsCloudSyncState>() {
 
     init {
         viewModelScope.launch {
