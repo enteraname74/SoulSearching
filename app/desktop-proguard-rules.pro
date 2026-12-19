@@ -1,3 +1,7 @@
+# ProGuard narrows parameter types (e.g. rememberSerializable's KSerializer -> NavBackStackSerializer)
+# without fixing the caller's stack map frames, causing a VerifyError at runtime in navigation3.
+-optimizations !method/specialization/parametertype
+
 # FileKit
 -keep class com.sun.jna.** { *; }
 -keep class * implements com.sun.jna.** { *; }
